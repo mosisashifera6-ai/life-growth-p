@@ -1,0 +1,602 @@
+/* =========================================================
+   SAVINGS GOALS
+   Dark Premium Finance Design
+   ========================================================= */
+
+.savings-goals-page {
+  width: 100%;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.savings-goals-page .page-header {
+  margin-bottom: 28px;
+}
+
+.savings-goals-page .page-header h1 {
+  margin: 4px 0 8px;
+}
+
+/* =========================================================
+   STATISTICS
+   ========================================================= */
+
+.savings-goals-page .dashboard-grid {
+  margin-bottom: 28px;
+}
+
+/* =========================================================
+   CREATE GOAL FORM
+   ========================================================= */
+
+.savings-goal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.savings-goal-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.savings-goal-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.savings-goal-form label {
+  color: #a7a7bd;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.savings-goal-form input,
+.savings-goal-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+
+  border: 1px solid #292941;
+  border-radius: 10px;
+
+  background: #10101d;
+  color: #ffffff;
+
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.savings-goal-form input::placeholder {
+  color: #66667b;
+}
+
+.savings-goal-form input:focus,
+.savings-goal-form select:focus {
+  border-color: #7667ff;
+  box-shadow: 0 0 0 3px rgba(118, 103, 255, 0.12);
+  background: #121222;
+}
+
+.savings-goal-form input[type="date"] {
+  color-scheme: dark;
+}
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.savings-goal-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.secondary-button {
+  padding: 12px 18px;
+
+  border: 1px solid #303047;
+  border-radius: 10px;
+
+  background: #151522;
+  color: #d7d7e8;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.secondary-button:hover {
+  background: #1b1b2b;
+  border-color: #44445f;
+}
+
+.secondary-button:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   GOALS HEADER
+   ========================================================= */
+
+.savings-goals-section {
+  margin-top: 28px;
+}
+
+.savings-goals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.savings-goals-header h2 {
+  margin: 0;
+}
+
+/* =========================================================
+   FILTER
+   ========================================================= */
+
+.savings-goals-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.savings-goals-filters button {
+  padding: 8px 14px;
+
+  border: 1px solid #2b2b42;
+  border-radius: 999px;
+
+  background: #11111e;
+  color: #9292a8;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.savings-goals-filters button:hover {
+  color: #ffffff;
+  border-color: #41415b;
+}
+
+.savings-goals-filters button.active {
+  background: #6d5dfc;
+  border-color: #6d5dfc;
+  color: #ffffff;
+}
+
+/* =========================================================
+   GOALS GRID
+   ========================================================= */
+
+.savings-goals-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================================================
+   GOAL CARD
+   ========================================================= */
+
+.goal-card {
+  position: relative;
+
+  padding: 22px;
+
+  border: 1px solid #25253a;
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(25, 25, 43, 0.96),
+      rgba(14, 14, 25, 0.98)
+    );
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.goal-card:hover {
+  transform: translateY(-2px);
+  border-color: #353552;
+
+  box-shadow:
+    0 16px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================================
+   GOAL CARD HEADER
+   ========================================================= */
+
+.goal-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.goal-card-title {
+  min-width: 0;
+}
+
+.goal-card-title h3 {
+  margin: 0 0 7px;
+
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.goal-target-date {
+  color: #85859c;
+  font-size: 12px;
+}
+
+/* =========================================================
+   GOAL ACTIONS
+   ========================================================= */
+
+.goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.goal-edit-button,
+.goal-delete-button {
+  width: 34px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.goal-edit-button {
+  border: 1px solid #303049;
+  background: #151522;
+  color: #aaaac0;
+}
+
+.goal-edit-button:hover {
+  background: #202035;
+  border-color: #4b4b68;
+  color: #ffffff;
+}
+
+.goal-delete-button {
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  background: rgba(239, 68, 68, 0.07);
+  color: #f87171;
+}
+
+.goal-delete-button:hover {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #ff8b8b;
+}
+
+/* =========================================================
+   MONEY VALUES
+   ========================================================= */
+
+.goal-money {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.goal-current {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.goal-target {
+  color: #77778e;
+  font-size: 13px;
+}
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.goal-progress-section {
+  margin-top: 10px;
+}
+
+.goal-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.goal-progress-header span {
+  color: #9191a8;
+  font-size: 12px;
+}
+
+.goal-progress-header strong {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.goal-progress {
+  width: 100%;
+  height: 9px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #242437;
+}
+
+.goal-progress-bar {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #6657e8,
+    #8b7cff
+  );
+
+  transition: width 0.35s ease;
+}
+
+/* =========================================================
+   PROGRESS STATUS COLORS
+   ========================================================= */
+
+.goal-card.completed .goal-progress-bar {
+  background: linear-gradient(
+    90deg,
+    #16a34a,
+    #4ade80
+  );
+}
+
+.goal-card.completed {
+  border-color: rgba(34, 197, 94, 0.28);
+}
+
+.goal-card.overdue {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.goal-card.overdue .goal-progress-bar {
+  background: linear-gradient(
+    90deg,
+    #dc2626,
+    #fb7185
+  );
+}
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.goal-status {
+  display: inline-flex;
+  align-items: center;
+
+  margin-top: 14px;
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.goal-status.active {
+  background: rgba(118, 103, 255, 0.12);
+  color: #9b91ff;
+}
+
+.goal-status.completed {
+  background: rgba(34, 197, 94, 0.1);
+  color: #4ade80;
+}
+
+.goal-status.overdue {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.savings-goals-page .empty-state {
+  padding: 50px 20px;
+
+  border: 1px dashed #303047;
+  border-radius: 14px;
+
+  text-align: center;
+
+  background: rgba(15, 15, 27, 0.55);
+}
+
+.savings-goals-page .empty-state h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.savings-goals-page .empty-state p {
+  margin: 0;
+  color: #77778e;
+}
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+
+.savings-goals-summary {
+  margin-top: 28px;
+}
+
+.savings-goals-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.savings-summary-item {
+  padding: 16px;
+
+  border: 1px solid #292940;
+  border-radius: 12px;
+
+  background: #11111e;
+}
+
+.savings-summary-item span {
+  display: block;
+  margin-bottom: 7px;
+
+  color: #85859c;
+  font-size: 12px;
+}
+
+.savings-summary-item strong {
+  color: #ffffff;
+  font-size: 20px;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .savings-goals-list {
+    grid-template-columns: 1fr;
+  }
+
+  .savings-goal-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .savings-goals-page .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .savings-goals-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .goal-card {
+    padding: 17px;
+  }
+
+  .goal-card-header {
+    gap: 10px;
+  }
+
+  .goal-card-title h3 {
+    font-size: 16px;
+  }
+
+  .goal-current {
+    font-size: 22px;
+  }
+
+  .savings-goals-summary-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .savings-goal-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .savings-goal-form-actions button {
+    width: 100%;
+  }
+
+  .savings-goals-filters {
+    width: 100%;
+  }
+
+  .savings-goals-filters button {
+    flex: 1;
+  }
+}
+
+/* =========================================================
+   VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 400px) {
+  .goal-card-header {
+    flex-direction: column;
+  }
+
+  .goal-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .goal-money {
+    flex-wrap: wrap;
+  }
+}

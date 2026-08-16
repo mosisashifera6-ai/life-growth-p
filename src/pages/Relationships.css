@@ -1,0 +1,265 @@
+/* =====================================================
+   RELATIONSHIPS PAGE
+   ===================================================== */
+
+.relationships-page {
+  width: 100%;
+}
+
+
+/* =====================================================
+   FORM
+   ===================================================== */
+
+.relationship-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.relationship-form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+
+/* =====================================================
+   SEARCH
+   ===================================================== */
+
+.relationship-search {
+  margin-bottom: 24px;
+}
+
+
+.relationship-search input {
+  width: 100%;
+}
+
+
+/* =====================================================
+   LIST
+   ===================================================== */
+
+.relationship-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+.relationship-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 20px;
+
+  border: 1px solid #242438;
+  border-radius: 16px;
+
+  background: #10101d;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.relationship-item:hover {
+  transform: translateY(-2px);
+  border-color: #45456a;
+  background: #141425;
+}
+
+
+/* =====================================================
+   INFO
+   ===================================================== */
+
+.relationship-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+
+  min-width: 0;
+  flex: 1;
+}
+
+
+.relationship-avatar {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #25254a;
+  color: #ffffff;
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+
+.relationship-info h3 {
+  margin: 0 0 7px;
+
+  font-size: 17px;
+  color: #ffffff;
+}
+
+
+.relationship-info p {
+  margin: 10px 0 0;
+
+  color: #9696ad;
+  line-height: 1.6;
+
+  word-break: break-word;
+}
+
+
+/* =====================================================
+   META
+   ===================================================== */
+
+.relationship-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+
+.relationship-meta span {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  background: #1b1b2c;
+
+  color: #aaaac0;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   ACTIONS
+   ===================================================== */
+
+.relationship-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+}
+
+
+.edit-button {
+  border: 1px solid #343454;
+
+  background: transparent;
+
+  color: #aaaad0;
+
+  padding: 8px 13px;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+
+.edit-button:hover {
+  background: #1c1c31;
+  border-color: #55557b;
+}
+
+
+/* =====================================================
+   EMPTY
+   ===================================================== */
+
+.relationships-page .empty-state {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+
+.relationships-page .empty-state h3 {
+  margin-bottom: 8px;
+}
+
+
+.relationships-page .empty-state p {
+  color: #8888a0;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .relationship-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+
+  .relationship-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+
+  .relationship-info {
+    width: 100%;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .relationship-item {
+    padding: 16px;
+  }
+
+
+  .relationship-avatar {
+    width: 42px;
+    height: 42px;
+
+    font-size: 16px;
+  }
+
+
+  .relationship-info h3 {
+    font-size: 16px;
+  }
+
+}

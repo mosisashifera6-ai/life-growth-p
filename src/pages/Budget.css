@@ -1,0 +1,563 @@
+/* =====================================================
+   BUDGET PAGE
+   ===================================================== */
+
+.budget-page {
+  width: 100%;
+}
+
+
+/* =====================================================
+   MONTH SELECTOR
+   ===================================================== */
+
+.budget-month-card {
+  margin-bottom: 24px;
+}
+
+.budget-month-card .section-header {
+  align-items: center;
+}
+
+.budget-month-card input[type="month"] {
+  min-width: 180px;
+}
+
+
+/* =====================================================
+   BUDGET FORM
+   ===================================================== */
+
+.budget-form {
+  display: grid;
+  grid-template-columns:
+    minmax(180px, 1fr)
+    minmax(180px, 1fr)
+    auto auto;
+
+  gap: 16px;
+  align-items: end;
+}
+
+.budget-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.budget-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #a6a6bd;
+}
+
+.budget-form input,
+.budget-form select,
+.budget-month-card input[type="month"] {
+  width: 100%;
+  min-height: 46px;
+
+  padding: 0 14px;
+
+  border: 1px solid #292940;
+  border-radius: 12px;
+
+  background: #10101d;
+  color: #ffffff;
+
+  font-size: 14px;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.budget-form input::placeholder {
+  color: #62627a;
+}
+
+.budget-form input:focus,
+.budget-form select:focus,
+.budget-month-card input[type="month"]:focus {
+  border-color: #7567ff;
+
+  background: #131326;
+
+  box-shadow:
+    0 0 0 3px rgba(117, 103, 255, 0.12);
+}
+
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
+.budget-form .primary-button,
+.budget-form .secondary-button {
+  min-height: 46px;
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   BUDGET DANGER
+   ===================================================== */
+
+.budget-danger {
+  color: #ff5c7a !important;
+}
+
+
+/* =====================================================
+   PROGRESS BAR
+   ===================================================== */
+
+.budget-page .progress-bar {
+  width: 100%;
+  height: 8px;
+
+  margin-top: 12px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #202033;
+}
+
+.budget-page .progress-bar > div {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #7165ff,
+    #9a7cff
+  );
+
+  transition:
+    width 0.35s ease,
+    background 0.25s ease;
+}
+
+
+/* =====================================================
+   BUDGET LIST
+   ===================================================== */
+
+.budget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* =====================================================
+   BUDGET ITEM
+   ===================================================== */
+
+.budget-item {
+  padding: 20px;
+
+  border: 1px solid #292940;
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(24, 24, 42, 0.96),
+      rgba(14, 14, 26, 0.96)
+    );
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.budget-item:hover {
+  transform: translateY(-2px);
+
+  border-color: #393957;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+
+/* =====================================================
+   CATEGORY STATUS BORDER
+   ===================================================== */
+
+.budget-item.normal {
+  border-left: 3px solid #55d98a;
+}
+
+.budget-item.warning {
+  border-left: 3px solid #f4c95d;
+}
+
+.budget-item.danger {
+  border-left: 3px solid #ff5c7a;
+}
+
+
+/* =====================================================
+   ITEM HEADER
+   ===================================================== */
+
+.budget-item-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.budget-item-header h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.budget-item-header p {
+  margin: 7px 0 0;
+
+  color: #85859d;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   ACTIONS
+   ===================================================== */
+
+.budget-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.budget-item-actions button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.budget-item-actions .edit-button {
+  min-height: 34px;
+
+  padding: 0 12px;
+
+  border: 1px solid #343451;
+  border-radius: 9px;
+
+  background: #17172a;
+  color: #aaa8ff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.budget-item-actions .edit-button:hover {
+  background: #22223c;
+  border-color: #7567ff;
+}
+
+
+/* =====================================================
+   DELETE BUTTON
+   ===================================================== */
+
+.budget-item-actions .delete-button {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #382533;
+  border-radius: 9px;
+
+  background: #1a1118;
+  color: #ff6682;
+
+  font-size: 20px;
+  line-height: 1;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.budget-item-actions .delete-button:hover {
+  background: #2b151f;
+  border-color: #ff5c7a;
+}
+
+
+/* =====================================================
+   PROGRESS HEADER
+   ===================================================== */
+
+.budget-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 18px;
+
+  font-size: 13px;
+}
+
+.budget-progress-header span {
+  color: #a9a8c0;
+}
+
+.budget-progress-header strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   STATUS COLORS
+   ===================================================== */
+
+.budget-item.normal .budget-progress-header span {
+  color: #55d98a;
+}
+
+.budget-item.warning .budget-progress-header span {
+  color: #f4c95d;
+}
+
+.budget-item.danger .budget-progress-header span {
+  color: #ff5c7a;
+}
+
+
+/* =====================================================
+   STATUS PROGRESS
+   ===================================================== */
+
+.budget-item.normal .progress-bar > div {
+  background: linear-gradient(
+    90deg,
+    #36c878,
+    #55e39a
+  );
+}
+
+.budget-item.warning .progress-bar > div {
+  background: linear-gradient(
+    90deg,
+    #d9a72f,
+    #f4c95d
+  );
+}
+
+.budget-item.danger .progress-bar > div {
+  background: linear-gradient(
+    90deg,
+    #e33e63,
+    #ff6682
+  );
+}
+
+
+/* =====================================================
+   BUDGET STATUS MESSAGE
+   ===================================================== */
+
+.budget-status {
+  margin-top: 12px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.budget-item.normal .budget-status {
+  color: #55d98a;
+}
+
+.budget-item.warning .budget-status {
+  color: #f4c95d;
+}
+
+.budget-item.danger .budget-status {
+  color: #ff6682;
+}
+
+
+/* =====================================================
+   EMPTY STATE
+   ===================================================== */
+
+.budget-page .empty-state {
+  padding: 50px 20px;
+
+  text-align: center;
+
+  border: 1px dashed #303049;
+  border-radius: 14px;
+
+  background: rgba(15, 15, 27, 0.5);
+}
+
+.budget-page .empty-state h3 {
+  margin: 0 0 8px;
+
+  color: #ffffff;
+
+  font-size: 17px;
+}
+
+.budget-page .empty-state p {
+  margin: 0;
+
+  color: #77778f;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .budget-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .budget-form .primary-button,
+  .budget-form .secondary-button {
+    width: 100%;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 640px) {
+
+  .budget-month-card .section-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .budget-month-card input[type="month"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+
+  /* FORM */
+
+  .budget-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .budget-form input,
+  .budget-form select {
+    min-height: 48px;
+  }
+
+
+  /* BUDGET ITEM */
+
+  .budget-item {
+    padding: 16px;
+
+    border-radius: 14px;
+  }
+
+  .budget-item-header {
+    gap: 12px;
+  }
+
+  .budget-item-header h3 {
+    font-size: 16px;
+  }
+
+
+  /* ACTIONS */
+
+  .budget-item-actions {
+    flex-shrink: 0;
+  }
+
+  .budget-item-actions .edit-button {
+    min-height: 32px;
+    padding: 0 10px;
+  }
+
+  .budget-item-actions .delete-button {
+    width: 32px;
+    height: 32px;
+  }
+
+
+  /* PROGRESS */
+
+  .budget-progress-header {
+    margin-top: 16px;
+
+    gap: 12px;
+  }
+
+  .budget-progress-header strong {
+    text-align: right;
+  }
+
+
+  /* STATUS */
+
+  .budget-status {
+    font-size: 11px;
+  }
+
+}
+
+
+/* =====================================================
+   VERY SMALL MOBILE
+   ===================================================== */
+
+@media (max-width: 400px) {
+
+  .budget-item-header {
+    flex-direction: column;
+  }
+
+  .budget-item-actions {
+    width: 100%;
+  }
+
+  .budget-item-actions .edit-button {
+    flex: 1;
+  }
+
+  .budget-item-actions .delete-button {
+    flex-shrink: 0;
+  }
+
+}

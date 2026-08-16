@@ -1,0 +1,1228 @@
+/* =========================================================
+   LIFE GROWTH PLANNER
+   ACHIEVEMENTS
+   PREMIUM MODERN DARK UI
+   ========================================================= */
+
+
+/* =========================================================
+   ROOT
+   ========================================================= */
+
+.achievements-page {
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 32px;
+
+  box-sizing: border-box;
+
+  color: #f7f7fb;
+
+  background:
+    radial-gradient(
+      circle at 85% 5%,
+      rgba(124, 92, 255, 0.10),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 10% 30%,
+      rgba(72, 104, 255, 0.06),
+      transparent 25%
+    ),
+    #08090d;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.achievements-header {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-bottom: 28px;
+}
+
+.achievements-eyebrow,
+.section-eyebrow,
+.hero-label {
+  display: inline-block;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+
+  color: #8d7cff;
+
+  margin-bottom: 9px;
+}
+
+.achievements-header h1 {
+  margin: 0;
+
+  font-size: clamp(32px, 4vw, 46px);
+
+  line-height: 1.05;
+
+  letter-spacing: -0.035em;
+}
+
+.achievements-header p {
+  margin: 12px 0 0;
+
+  max-width: 650px;
+
+  color: #8e919c;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   HEADER BADGE
+   ========================================================= */
+
+.achievement-header-badge {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 150px;
+
+  padding: 13px 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.22);
+
+  backdrop-filter: blur(14px);
+}
+
+.header-badge-icon {
+  display: grid;
+
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 12px;
+
+  background: rgba(124, 92, 255, 0.13);
+
+  font-size: 20px;
+}
+
+.achievement-header-badge strong {
+  display: block;
+
+  font-size: 18px;
+
+  line-height: 1;
+}
+
+.achievement-header-badge span:not(.header-badge-icon) {
+  color: #737782;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.achievement-hero {
+  position: relative;
+
+  overflow: hidden;
+
+  min-height: 240px;
+
+  margin-bottom: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(124, 92, 255, 0.16),
+      rgba(12, 13, 19, 0.96) 48%
+    );
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.35);
+}
+
+.achievement-hero::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.025),
+      transparent
+    );
+}
+
+.achievement-hero-glow {
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  right: -100px;
+  top: -150px;
+
+  border-radius: 50%;
+
+  background: rgba(124, 92, 255, 0.16);
+
+  filter: blur(50px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  min-height: 240px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 40px;
+
+  padding: 38px;
+}
+
+.hero-left {
+  display: flex;
+
+  align-items: center;
+
+  gap: 24px;
+
+  max-width: 650px;
+}
+
+.level-orb {
+  flex-shrink: 0;
+
+  width: 112px;
+  height: 112px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    conic-gradient(
+      #8d7cff,
+      #5f75ff,
+      #a78bfa,
+      #8d7cff
+    );
+
+  box-shadow:
+    0 0 0 8px rgba(124, 92, 255, 0.06),
+    0 0 45px rgba(124, 92, 255, 0.22);
+}
+
+.level-orb-inner {
+  width: 92px;
+  height: 92px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #0c0d12;
+
+  box-shadow:
+    inset 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+.level-orb-inner span {
+  color: #858895;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+.level-orb-inner strong {
+  margin-top: 2px;
+
+  font-size: 32px;
+
+  line-height: 1;
+
+  letter-spacing: -0.05em;
+}
+
+.hero-text h2 {
+  margin: 0;
+
+  font-size: clamp(22px, 3vw, 30px);
+
+  letter-spacing: -0.025em;
+}
+
+.hero-text p {
+  margin: 10px 0 0;
+
+  max-width: 520px;
+
+  color: #858892;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+.hero-progress {
+  width: min(340px, 100%);
+}
+
+.hero-progress-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 10px;
+
+  color: #9799a4;
+
+  font-size: 12px;
+}
+
+.hero-progress-header strong {
+  color: #ffffff;
+
+  font-size: 13px;
+}
+
+.hero-progress > p {
+  margin: 10px 0 0;
+
+  color: #666a75;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.progress-track {
+  width: 100%;
+
+  height: 7px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.progress-track.small {
+  height: 6px;
+}
+
+.progress-track.tiny {
+  height: 5px;
+}
+
+.progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #705cff,
+      #9b8cff
+    );
+
+  box-shadow:
+    0 0 16px rgba(124, 92, 255, 0.25);
+
+  transition:
+    width 0.45s ease;
+}
+
+.progress-fill.complete {
+  background:
+    linear-gradient(
+      90deg,
+      #36c98f,
+      #64e2ac
+    );
+
+  box-shadow:
+    0 0 16px rgba(54, 201, 143, 0.22);
+}
+
+
+/* =========================================================
+   STAT GRID
+   ========================================================= */
+
+.achievement-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-bottom: 20px;
+}
+
+.achievement-stat-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-height: 105px;
+
+  padding: 18px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: 18px;
+
+  background: rgba(17, 18, 24, 0.82);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.achievement-stat-card:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(141, 124, 255, 0.18);
+
+  background: rgba(21, 22, 30, 0.95);
+}
+
+.stat-icon {
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 14px;
+
+  font-size: 19px;
+}
+
+.stat-icon.purple {
+  background: rgba(124, 92, 255, 0.12);
+}
+
+.stat-icon.blue {
+  background: rgba(79, 132, 255, 0.11);
+}
+
+.stat-icon.green {
+  background: rgba(54, 201, 143, 0.11);
+}
+
+.stat-icon.orange {
+  background: rgba(255, 163, 76, 0.10);
+}
+
+.stat-content span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #747783;
+
+  font-size: 11px;
+}
+
+.stat-content strong {
+  display: block;
+
+  font-size: 23px;
+
+  line-height: 1;
+
+  letter-spacing: -0.03em;
+}
+
+.stat-content small {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #5f626d;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   NEXT ACHIEVEMENT
+   ========================================================= */
+
+.next-achievement-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 34px;
+
+  padding: 22px;
+
+  border: 1px solid rgba(124, 92, 255, 0.14);
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(124, 92, 255, 0.075),
+      rgba(17, 18, 24, 0.88)
+    );
+}
+
+.next-achievement-icon {
+  flex-shrink: 0;
+
+  width: 68px;
+  height: 68px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 18px;
+
+  background: rgba(124, 92, 255, 0.10);
+
+  border: 1px solid rgba(124, 92, 255, 0.13);
+
+  font-size: 28px;
+}
+
+.next-achievement-info {
+  flex: 1;
+}
+
+.next-achievement-top {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  gap: 16px;
+}
+
+.next-achievement-top h3 {
+  margin: 0;
+
+  font-size: 20px;
+
+  letter-spacing: -0.02em;
+}
+
+.next-achievement-info > p {
+  margin: 7px 0 15px;
+
+  color: #777a86;
+
+  font-size: 12px;
+}
+
+.next-progress-label {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 7px;
+
+  color: #696c77;
+
+  font-size: 10px;
+}
+
+.next-progress-label strong {
+  color: #aaaeba;
+}
+
+
+/* =========================================================
+   RARITY
+   ========================================================= */
+
+.rarity-badge {
+  flex-shrink: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rarity-badge.common {
+  color: #9ca1ad;
+
+  background: rgba(156, 161, 173, 0.08);
+}
+
+.rarity-badge.rare {
+  color: #72a9ff;
+
+  background: rgba(72, 133, 255, 0.09);
+}
+
+.rarity-badge.epic {
+  color: #b395ff;
+
+  background: rgba(139, 92, 246, 0.10);
+}
+
+.rarity-badge.legendary {
+  color: #f2c76d;
+
+  background: rgba(242, 199, 109, 0.09);
+}
+
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
+
+.achievements-section,
+.goal-milestones-section {
+  margin-top: 34px;
+}
+
+.section-title-row {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 17px;
+}
+
+.section-title-row h2 {
+  margin: 0;
+
+  font-size: 22px;
+
+  letter-spacing: -0.025em;
+}
+
+.section-title-row p {
+  margin: 7px 0 0;
+
+  color: #747783;
+
+  font-size: 12px;
+}
+
+.collection-progress {
+  width: 190px;
+}
+
+.collection-progress-text {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 7px;
+
+  font-size: 10px;
+
+  color: #696c77;
+}
+
+.collection-progress-text strong {
+  color: #aaaeba;
+}
+
+
+/* =========================================================
+   ACHIEVEMENT GRID
+   ========================================================= */
+
+.achievement-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.achievement-card {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-height: 250px;
+
+  overflow: hidden;
+
+  padding: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: 19px;
+
+  background: rgba(17, 18, 24, 0.82);
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.achievement-card.unlocked:hover {
+  transform: translateY(-3px);
+
+  border-color: rgba(124, 92, 255, 0.18);
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+.achievement-card.locked {
+  opacity: 0.72;
+}
+
+.achievement-card-top {
+  display: flex;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+}
+
+.achievement-icon {
+  width: 56px;
+  height: 56px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 17px;
+
+  font-size: 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.achievement-icon.common {
+  background: rgba(156, 161, 173, 0.08);
+}
+
+.achievement-icon.rare {
+  background: rgba(72, 133, 255, 0.09);
+}
+
+.achievement-icon.epic {
+  background: rgba(139, 92, 246, 0.10);
+}
+
+.achievement-icon.legendary {
+  background: rgba(242, 199, 109, 0.09);
+}
+
+.achievement-card-body {
+  margin-top: 18px;
+
+  flex: 1;
+}
+
+.achievement-category {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #686b77;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+.achievement-card-body h3 {
+  margin: 0;
+
+  font-size: 17px;
+
+  letter-spacing: -0.02em;
+}
+
+.achievement-card-body p {
+  margin: 7px 0 0;
+
+  color: #777a86;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+}
+
+.achievement-card-footer {
+  margin-top: 18px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.achievement-earned {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #62dca7;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+.earned-check {
+  width: 19px;
+  height: 19px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(54, 201, 143, 0.12);
+}
+
+.requirement-row {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 8px;
+
+  color: #666a75;
+
+  font-size: 10px;
+}
+
+.requirement-row strong {
+  color: #9da0ab;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   GOAL MILESTONES
+   ========================================================= */
+
+.goal-milestones-card {
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: 19px;
+
+  background: rgba(17, 18, 24, 0.82);
+}
+
+.goal-milestone {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 18px 20px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.goal-milestone:last-child {
+  border-bottom: none;
+}
+
+.goal-milestone-icon {
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+
+  place-items: center;
+
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  color: #aaaeba;
+
+  font-size: 16px;
+}
+
+.goal-milestone-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.goal-milestone-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 9px;
+}
+
+.goal-milestone-header strong {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: #d9dae1;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.goal-milestone-header span {
+  flex-shrink: 0;
+
+  color: #9d9fab;
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.goal-milestone-meta {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 7px;
+
+  color: #5f626d;
+
+  font-size: 9px;
+}
+
+.completed-label {
+  color: #5edaa4;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.achievement-empty {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-height: 330px;
+
+  margin-top: 25px;
+
+  padding: 40px;
+
+  text-align: center;
+
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.empty-icon {
+  width: 76px;
+  height: 76px;
+
+  display: grid;
+
+  place-items: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 22px;
+
+  background: rgba(124, 92, 255, 0.09);
+
+  font-size: 34px;
+}
+
+.achievement-empty h2 {
+  margin: 0;
+
+  font-size: 22px;
+
+  letter-spacing: -0.025em;
+}
+
+.achievement-empty p {
+  max-width: 430px;
+
+  margin: 9px 0 0;
+
+  color: #70737e;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .achievement-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .achievement-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 850px) {
+
+  .achievements-page {
+    padding: 24px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 30px;
+  }
+
+  .hero-progress {
+    width: 100%;
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .achievements-page {
+    padding: 18px;
+  }
+
+  .achievements-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .achievement-header-badge {
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+  .achievement-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 24px;
+  }
+
+  .hero-left {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .level-orb {
+    width: 88px;
+    height: 88px;
+  }
+
+  .level-orb-inner {
+    width: 72px;
+    height: 72px;
+  }
+
+  .level-orb-inner strong {
+    font-size: 25px;
+  }
+
+  .next-achievement-card {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .next-achievement-top {
+    flex-direction: column;
+  }
+
+  .section-title-row {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .collection-progress {
+    width: 100%;
+  }
+
+  .goal-milestone {
+    padding: 16px;
+  }
+
+}
+
+
+@media (max-width: 420px) {
+
+  .achievements-header h1 {
+    font-size: 31px;
+  }
+
+  .achievement-card {
+    min-height: 235px;
+  }
+
+  .goal-milestone-icon {
+    width: 34px;
+    height: 34px;
+
+    font-size: 14px;
+  }
+
+  .goal-milestone {
+    gap: 11px;
+  }
+
+}

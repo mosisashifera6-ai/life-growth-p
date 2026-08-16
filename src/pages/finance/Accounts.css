@@ -1,0 +1,525 @@
+/* =====================================================
+   ACCOUNTS PAGE
+   DARK PREMIUM FINANCE DESIGN
+   ===================================================== */
+
+.accounts-page {
+  width: 100%;
+}
+
+
+/* =====================================================
+   FORM
+   ===================================================== */
+
+.account-form {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 18px;
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #a7a7bb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.account-tools input,
+.account-tools select {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 13px 14px;
+
+  border: 1px solid #292940;
+  border-radius: 10px;
+
+  background: #11111f;
+  color: #ffffff;
+
+  font-size: 14px;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-group input::placeholder,
+.account-tools input::placeholder {
+  color: #66667b;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.account-tools input:focus,
+.account-tools select:focus {
+  border-color: #7c5cff;
+  background: #141427;
+
+  box-shadow:
+    0 0 0 3px rgba(124, 92, 255, 0.12);
+}
+
+
+/* =====================================================
+   FORM ACTIONS
+   ===================================================== */
+
+.account-form-actions {
+  grid-column: 1 / -1;
+
+  display: flex;
+  gap: 12px;
+
+  margin-top: 4px;
+}
+
+
+/* =====================================================
+   ACCOUNT TOOLS
+   ===================================================== */
+
+.account-tools {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   ACCOUNT LIST
+   ===================================================== */
+
+.accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+/* =====================================================
+   ACCOUNT ITEM
+   ===================================================== */
+
+.account-item {
+  display: grid;
+
+  grid-template-columns:
+    48px
+    minmax(150px, 1fr)
+    auto
+    auto;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 17px;
+
+  border: 1px solid #25253a;
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.025),
+      rgba(255, 255, 255, 0.008)
+    );
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.account-item:hover {
+  transform: translateY(-2px);
+
+  border-color: #38385a;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(124, 92, 255, 0.07),
+      rgba(255, 255, 255, 0.015)
+    );
+}
+
+
+/* =====================================================
+   ACCOUNT ICON
+   ===================================================== */
+
+.account-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #18182a;
+  border: 1px solid #2b2b43;
+
+  font-size: 22px;
+}
+
+
+/* =====================================================
+   ACCOUNT INFO
+   ===================================================== */
+
+.account-info {
+  min-width: 0;
+}
+
+.account-info h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 650;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-meta {
+  display: flex;
+  align-items: center;
+
+  margin-top: 5px;
+}
+
+.account-meta span {
+  color: #77778d;
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   BALANCE
+   ===================================================== */
+
+.account-balance {
+  font-size: 16px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.account-balance.positive {
+  color: #4ade80;
+}
+
+.account-balance.negative {
+  color: #fb7185;
+}
+
+
+/* =====================================================
+   ACCOUNT ACTIONS
+   ===================================================== */
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* =====================================================
+   EDIT BUTTON
+   ===================================================== */
+
+.edit-button {
+  border: 1px solid #30304a;
+
+  background: #171725;
+  color: #b9b9cc;
+
+  padding: 8px 12px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.edit-button:hover {
+  background: #202038;
+  color: #ffffff;
+  border-color: #4a4a68;
+}
+
+
+/* =====================================================
+   DELETE BUTTON
+   ===================================================== */
+
+.account-actions .delete-button {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid #3b2630;
+  border-radius: 8px;
+
+  background: #1b1117;
+  color: #fb7185;
+
+  font-size: 19px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.account-actions .delete-button:hover {
+  background: #32151f;
+  border-color: #7f3045;
+  color: #ff9aaa;
+}
+
+
+/* =====================================================
+   EMPTY STATE
+   ===================================================== */
+
+.accounts-page .empty-state {
+  padding: 55px 20px;
+
+  text-align: center;
+
+  border: 1px dashed #2c2c43;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.accounts-page .empty-state h3 {
+  margin: 0 0 8px;
+
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.accounts-page .empty-state p {
+  margin: 0;
+
+  color: #77778d;
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   PREMIUM CARD HOVER
+   ===================================================== */
+
+.accounts-page .dashboard-card {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.accounts-page .dashboard-card:hover {
+  border-color: #292942;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .account-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .account-form .form-group:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .account-form-actions {
+    grid-column: 1 / -1;
+  }
+
+  .account-item {
+    grid-template-columns:
+      46px
+      minmax(120px, 1fr)
+      auto;
+  }
+
+  .account-actions {
+    grid-column: 2 / -1;
+    justify-content: flex-end;
+  }
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .account-form {
+    grid-template-columns: 1fr;
+  }
+
+  .account-form .form-group:first-child {
+    grid-column: auto;
+  }
+
+  .account-form-actions {
+    grid-column: auto;
+    flex-direction: column;
+  }
+
+  .account-form-actions button {
+    width: 100%;
+  }
+
+  .account-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .account-item {
+    grid-template-columns:
+      44px
+      1fr
+      auto;
+
+    gap: 12px;
+  }
+
+  .account-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .account-balance {
+    font-size: 14px;
+  }
+
+  .account-actions {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+  }
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  .accounts-page {
+    padding-bottom: 30px;
+  }
+
+  .account-item {
+    display: grid;
+
+    grid-template-columns:
+      42px
+      1fr;
+
+    gap: 12px;
+
+    padding: 14px;
+  }
+
+  .account-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .account-info {
+    align-self: center;
+  }
+
+  .account-balance {
+    grid-column: 1 / -1;
+
+    padding-top: 10px;
+
+    border-top: 1px solid #25253a;
+
+    font-size: 16px;
+  }
+
+  .account-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    width: 100%;
+  }
+
+  .account-actions .edit-button {
+    flex: 1;
+  }
+
+  .account-actions .delete-button {
+    width: 40px;
+    height: 36px;
+  }
+
+  .account-tools {
+    gap: 10px;
+  }
+
+  .account-form {
+    gap: 14px;
+  }
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+   ===================================================== */
+
+.account-item button:focus-visible,
+.account-form button:focus-visible,
+.account-tools input:focus-visible,
+.account-tools select:focus-visible {
+  outline: 2px solid #7c5cff;
+  outline-offset: 2px;
+}

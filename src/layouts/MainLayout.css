@@ -1,0 +1,1368 @@
+/* =========================================================
+   LIFE GROWTH — MAIN LAYOUT
+   PREMIUM PERSONAL LIFE OS
+   MODERN SAAS / PRODUCTIVITY UI
+   ========================================================= */
+
+
+/* =========================================================
+   1. DESIGN TOKENS
+   ========================================================= */
+
+:root {
+  --lg-bg: #070910;
+  --lg-bg-soft: #0a0d16;
+  --lg-surface: #0d111c;
+  --lg-surface-2: #111624;
+  --lg-surface-3: #151b2b;
+
+  --lg-border: rgba(255, 255, 255, 0.075);
+  --lg-border-strong: rgba(255, 255, 255, 0.12);
+
+  --lg-text: #f7f8fc;
+  --lg-text-soft: #b4b9c9;
+  --lg-text-muted: #70778b;
+
+  --lg-primary: #7c6cff;
+  --lg-primary-light: #9b8fff;
+  --lg-primary-dark: #5d4df0;
+
+  --lg-blue: #4f8cff;
+  --lg-cyan: #35c9ff;
+
+  --lg-success: #35d39a;
+
+  --lg-sidebar-width: 258px;
+  --lg-header-height: 94px;
+
+  --lg-radius-sm: 10px;
+  --lg-radius-md: 14px;
+  --lg-radius-lg: 20px;
+
+  --lg-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.32);
+
+  --lg-transition:
+    180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================================
+   2. GLOBAL RESET
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--lg-bg);
+  color: var(--lg-text);
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+
+/* =========================================================
+   3. APP LAYOUT
+   ========================================================= */
+
+.app-layout {
+  position: relative;
+
+  display: flex;
+
+  width: 100%;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 75% 10%,
+      rgba(103, 86, 255, 0.055),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 20% 85%,
+      rgba(50, 120, 255, 0.035),
+      transparent 25%
+    ),
+    var(--lg-bg);
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   4. SIDEBAR
+   ========================================================= */
+
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: var(--lg-sidebar-width);
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 100;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(13, 17, 28, 0.98),
+      rgba(8, 11, 18, 0.99)
+    );
+
+  border-right: 1px solid var(--lg-border);
+
+  box-shadow:
+    18px 0 50px rgba(0, 0, 0, 0.16);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SIDEBAR TOP GLOW
+   ========================================================= */
+
+.sidebar::before {
+  content: "";
+
+  position: absolute;
+
+  top: -120px;
+  left: -100px;
+
+  width: 260px;
+  height: 260px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124, 108, 255, 0.13),
+      transparent 68%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   5. LOGO
+   ========================================================= */
+
+.logo {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 94px;
+
+  padding: 20px 18px;
+
+  border-bottom: 1px solid var(--lg-border);
+}
+
+
+/* =========================================================
+   LOGO ICON
+   ========================================================= */
+
+.logo-icon {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 42px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 13px;
+
+  color: white;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  background:
+    linear-gradient(
+      145deg,
+      #8c7cff,
+      #5c4de5
+    );
+
+  box-shadow:
+    0 8px 25px rgba(108, 91, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.logo-icon::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 1px;
+
+  border-radius: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   LOGO TEXT
+   ========================================================= */
+
+.logo-text {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.logo-text h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+
+  white-space: nowrap;
+}
+
+.logo-text span {
+  color: var(--lg-text-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 0.04em;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SIDEBAR CLOSE
+   ========================================================= */
+
+.sidebar-close {
+  display: none;
+
+  margin-left: auto;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid var(--lg-border);
+
+  border-radius: 10px;
+
+  color: var(--lg-text-soft);
+
+  background: rgba(255, 255, 255, 0.035);
+
+  cursor: pointer;
+
+  transition:
+    transform var(--lg-transition),
+    background var(--lg-transition),
+    color var(--lg-transition);
+}
+
+.sidebar-close:hover {
+  color: white;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  transform: rotate(4deg);
+}
+
+
+/* =========================================================
+   6. SIDEBAR NAV
+   ========================================================= */
+
+.sidebar-nav {
+  flex: 1;
+
+  min-height: 0;
+
+  padding: 18px 12px 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    rgba(255, 255, 255, 0.10)
+    transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+}
+
+
+/* =========================================================
+   7. NAV SECTION TITLE
+   ========================================================= */
+
+.nav-title {
+  margin: 17px 10px 7px;
+
+  color: #555d71;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.nav-title:first-child {
+  margin-top: 0;
+}
+
+
+/* =========================================================
+   8. NAV LINK
+   ========================================================= */
+
+.nav-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 42px;
+
+  padding: 9px 11px;
+
+  margin: 2px 0;
+
+  border: 1px solid transparent;
+
+  border-radius: 11px;
+
+  color: #858c9f;
+
+  background: transparent;
+
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 550;
+
+  transition:
+    color var(--lg-transition),
+    background var(--lg-transition),
+    border-color var(--lg-transition),
+    transform var(--lg-transition),
+    box-shadow var(--lg-transition);
+}
+
+.nav-link:hover {
+  color: #e9ebf5;
+
+  background:
+    rgba(255, 255, 255, 0.045);
+
+  border-color:
+    rgba(255, 255, 255, 0.045);
+
+  transform: translateX(2px);
+}
+
+
+/* =========================================================
+   ACTIVE NAV
+   ========================================================= */
+
+.nav-link.active {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(124, 108, 255, 0.16),
+      rgba(124, 108, 255, 0.055)
+    );
+
+  border-color:
+    rgba(124, 108, 255, 0.14);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+
+/* ACTIVE LEFT INDICATOR */
+
+.nav-link.active::before {
+  content: "";
+
+  position: absolute;
+
+  left: -1px;
+  top: 9px;
+
+  width: 3px;
+  height: 24px;
+
+  border-radius: 0 4px 4px 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--lg-primary-light),
+      var(--lg-primary-dark)
+    );
+
+  box-shadow:
+    0 0 12px rgba(124, 108, 255, 0.6);
+}
+
+
+/* =========================================================
+   NAV ICON
+   ========================================================= */
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+
+  flex: 0 0 24px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 7px;
+
+  color: #737b91;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  font-size: 14px;
+
+  transition:
+    color var(--lg-transition),
+    background var(--lg-transition),
+    transform var(--lg-transition);
+}
+
+.nav-link:hover .nav-icon {
+  color: #c7caff;
+
+  background:
+    rgba(124, 108, 255, 0.08);
+}
+
+.nav-link.active .nav-icon {
+  color: #b9b0ff;
+
+  background:
+    rgba(124, 108, 255, 0.12);
+
+  transform: scale(1.04);
+}
+
+
+/* =========================================================
+   9. SIDEBAR SETTINGS
+   ========================================================= */
+
+.sidebar-settings {
+  padding: 12px;
+
+  border-top: 1px solid var(--lg-border);
+
+  background:
+    rgba(5, 7, 12, 0.3);
+}
+
+.sidebar-settings .nav-link {
+  margin: 0;
+}
+
+
+/* =========================================================
+   10. MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+  width: calc(100% - var(--lg-sidebar-width));
+
+  min-height: 100vh;
+
+  margin-left: var(--lg-sidebar-width);
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  background:
+    radial-gradient(
+      circle at 65% 0%,
+      rgba(124, 108, 255, 0.035),
+      transparent 30%
+    );
+}
+
+
+/* =========================================================
+   11. TOP HEADER
+   ========================================================= */
+
+.top-header {
+  position: sticky;
+
+  top: 0;
+
+  z-index: 60;
+
+  min-height: var(--lg-header-height);
+
+  display: flex;
+  align-items: center;
+
+  gap: 24px;
+
+  padding: 18px 30px;
+
+  border-bottom: 1px solid var(--lg-border);
+
+  background:
+    rgba(7, 9, 16, 0.82);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+
+/* =========================================================
+   12. HEADER PAGE INFO
+   ========================================================= */
+
+.header-page-info {
+  min-width: 210px;
+
+  flex: 1;
+}
+
+
+/* SYSTEM LABEL */
+
+.header-system-label {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 7px;
+
+  color: #646c80;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.17em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   STATUS PULSE
+   ========================================================= */
+
+.status-pulse {
+  position: relative;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--lg-success);
+
+  box-shadow:
+    0 0 0 4px rgba(53, 211, 154, 0.08),
+    0 0 12px rgba(53, 211, 154, 0.6);
+}
+
+.status-pulse::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -3px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(53, 211, 154, 0.35);
+
+  animation: pulseStatus 2.4s ease-out infinite;
+}
+
+@keyframes pulseStatus {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+
+  70% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   PAGE TITLE ROW
+   ========================================================= */
+
+.header-page-row {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+}
+
+.header-page-row h1 {
+  margin: 0;
+
+  color: #f5f6fa;
+
+  font-size: 20px;
+  font-weight: 700;
+
+  letter-spacing: -0.035em;
+}
+
+.header-divider {
+  width: 1px;
+  height: 17px;
+
+  background:
+    rgba(255, 255, 255, 0.12);
+}
+
+.header-mode {
+  color: #646c80;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   13. MOTIVATION ORBIT
+   ========================================================= */
+
+.motivation-orbit {
+  position: relative;
+
+  width: 52px;
+  height: 52px;
+
+  flex: 0 0 52px;
+
+  display: grid;
+  place-items: center;
+}
+
+
+/* RINGS */
+
+.orbit-ring {
+  position: absolute;
+
+  inset: 2px;
+
+  border: 1px solid
+    rgba(124, 108, 255, 0.22);
+
+  border-radius: 50%;
+}
+
+.orbit-ring-one {
+  animation:
+    orbitRotate 7s linear infinite;
+}
+
+.orbit-ring-two {
+  inset: 8px;
+
+  border-color:
+    rgba(53, 201, 255, 0.2);
+
+  animation:
+    orbitRotateReverse 5s linear infinite;
+}
+
+.orbit-ring-one::after,
+.orbit-ring-two::after {
+  content: "";
+
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  top: 2px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background: var(--lg-primary-light);
+
+  box-shadow:
+    0 0 10px rgba(124, 108, 255, 0.8);
+}
+
+.orbit-ring-two::after {
+  background: var(--lg-cyan);
+
+  box-shadow:
+    0 0 10px rgba(53, 201, 255, 0.8);
+}
+
+@keyframes orbitRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitRotateReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+
+/* =========================================================
+   MOTIVATION CORE
+   ========================================================= */
+
+.motivation-core {
+  position: relative;
+
+  width: 27px;
+  height: 27px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #a59aff,
+      #5b4be8 70%
+    );
+
+  box-shadow:
+    0 0 25px rgba(124, 108, 255, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+
+  z-index: 2;
+}
+
+.core-glow {
+  position: absolute;
+
+  inset: -8px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124, 108, 255, 0.18),
+      transparent 68%
+    );
+
+  filter: blur(4px);
+
+  z-index: -1;
+}
+
+.core-symbol {
+  color: white;
+
+  font-size: 11px;
+
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+
+/* =========================================================
+   14. MOTIVATION CONTENT
+   ========================================================= */
+
+.motivation-content {
+  width: min(370px, 32vw);
+
+  min-width: 180px;
+}
+
+.motivation-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 5px;
+}
+
+.motivation-label > span {
+  color: #646c80;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.17em;
+
+  text-transform: uppercase;
+}
+
+.quote-refresh {
+  width: 25px;
+  height: 25px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--lg-border);
+
+  border-radius: 7px;
+
+  color: #777f94;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+  transition:
+    color var(--lg-transition),
+    background var(--lg-transition),
+    transform var(--lg-transition),
+    border-color var(--lg-transition);
+}
+
+.quote-refresh:hover {
+  color: #ffffff;
+
+  border-color:
+    rgba(124, 108, 255, 0.28);
+
+  background:
+    rgba(124, 108, 255, 0.10);
+
+  transform: rotate(35deg);
+}
+
+.motivation-quote {
+  margin: 0;
+
+  color: #b8bdcb;
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.motivation-author {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #626a7e;
+
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   15. PROFILE
+   ========================================================= */
+
+.profile {
+  position: relative;
+
+  width: 40px;
+  height: 40px;
+
+  flex: 0 0 40px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--lg-border-strong);
+
+  border-radius: 12px;
+
+  color: #b8bdd0;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  cursor: pointer;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  transition:
+    transform var(--lg-transition),
+    border-color var(--lg-transition),
+    background var(--lg-transition);
+}
+
+.profile:hover {
+  transform: translateY(-1px);
+
+  border-color:
+    rgba(124, 108, 255, 0.3);
+
+  background:
+    rgba(124, 108, 255, 0.08);
+}
+
+.profile span {
+  font-size: 17px;
+}
+
+
+/* =========================================================
+   16. PAGE CONTENT
+   ========================================================= */
+
+.page-content {
+  flex: 1;
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 30px;
+
+  animation:
+    pageEnter 350ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   17. MOBILE MENU BUTTON
+   ========================================================= */
+
+.mobile-menu-button {
+  display: none;
+
+  position: fixed;
+
+  top: 15px;
+  left: 15px;
+
+  z-index: 150;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.10);
+
+  border-radius: 12px;
+
+  background:
+    rgba(12, 16, 26, 0.92);
+
+  backdrop-filter: blur(14px);
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-menu-button span {
+  display: block;
+
+  width: 17px;
+  height: 2px;
+
+  margin: 4px auto;
+
+  border-radius: 10px;
+
+  background: #dce0eb;
+
+  transition:
+    transform var(--lg-transition),
+    opacity var(--lg-transition);
+}
+
+.mobile-menu-button:hover {
+  border-color:
+    rgba(124, 108, 255, 0.3);
+
+  background:
+    rgba(124, 108, 255, 0.10);
+}
+
+
+/* =========================================================
+   18. SIDEBAR OVERLAY
+   ========================================================= */
+
+.sidebar-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 90;
+
+  background:
+    rgba(0, 0, 0, 0.65);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+
+/* =========================================================
+   19. TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  :root {
+    --lg-sidebar-width: 230px;
+  }
+
+  .top-header {
+    gap: 17px;
+
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .page-content {
+    padding: 24px;
+  }
+
+  .motivation-content {
+    width: min(300px, 30vw);
+  }
+
+  .motivation-quote {
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================================
+   20. TABLET / MOBILE SIDEBAR
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .mobile-menu-button {
+    display: block;
+  }
+
+  .sidebar {
+    width: 275px;
+
+    transform: translateX(-105%);
+
+    transition:
+      transform 300ms
+      cubic-bezier(0.22, 1, 0.36, 1);
+
+    box-shadow:
+      20px 0 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close {
+    display: grid;
+    place-items: center;
+  }
+
+  .main-content {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+  .top-header {
+    padding-left: 72px;
+  }
+
+  .motivation-content {
+    width: min(320px, 35vw);
+  }
+}
+
+
+/* =========================================================
+   21. MOBILE
+   ========================================================= */
+
+@media (max-width: 680px) {
+
+  :root {
+    --lg-header-height: 76px;
+  }
+
+  .top-header {
+    min-height: 76px;
+
+    gap: 12px;
+
+    padding:
+      12px
+      14px
+      12px
+      68px;
+  }
+
+  .header-page-info {
+    min-width: 0;
+  }
+
+  .header-system-label {
+    font-size: 7px;
+
+    letter-spacing: 0.12em;
+  }
+
+  .header-page-row {
+    gap: 8px;
+  }
+
+  .header-page-row h1 {
+    font-size: 17px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-divider,
+  .header-mode {
+    display: none;
+  }
+
+  .motivation-orbit {
+    width: 38px;
+    height: 38px;
+
+    flex: 0 0 38px;
+  }
+
+  .motivation-core {
+    width: 21px;
+    height: 21px;
+  }
+
+  .core-symbol {
+    font-size: 9px;
+  }
+
+  .motivation-content {
+    display: none;
+  }
+
+  .profile {
+    width: 36px;
+    height: 36px;
+
+    flex: 0 0 36px;
+  }
+
+  .profile span {
+    font-size: 15px;
+  }
+
+  .page-content {
+    padding: 18px 14px 28px;
+  }
+}
+
+
+/* =========================================================
+   22. VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .top-header {
+    padding-left: 64px;
+  }
+
+  .header-system-label {
+    display: none;
+  }
+
+  .header-page-row h1 {
+    font-size: 16px;
+  }
+
+  .motivation-orbit {
+    display: none;
+  }
+
+  .page-content {
+    padding:
+      15px
+      12px
+      24px;
+  }
+}
+
+
+/* =========================================================
+   23. ACCESSIBILITY
+   ========================================================= */
+
+.nav-link:focus-visible,
+.profile:focus-visible,
+.quote-refresh:focus-visible,
+.mobile-menu-button:focus-visible,
+.sidebar-close:focus-visible {
+  outline: 2px solid
+    rgba(124, 108, 255, 0.8);
+
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   24. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   25. LIGHT TEXT SELECTION
+   ========================================================= */
+
+::selection {
+  color: #ffffff;
+
+  background:
+    rgba(124, 108, 255, 0.35);
+}

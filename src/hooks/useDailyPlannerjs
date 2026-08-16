@@ -1,0 +1,477 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+export const DAILY_PLANNER_STORAGE_KEY =
+  "lifeGrowth_dailyPlanner";
+
+const MONTH_LENGTHS = [
+  30, 30, 30, 30, 30, 30,
+  30, 30, 30, 30, 30, 30,
+  5,
+];
+
+export function getDayOfYear(date = new Date()) {
+  const start = new Date(
+    date.getFullYear(),
+    0,
+    1
+  );
+
+  const diff = Math.floor(
+    (date - start) / (1000 * 60 * 60 * 24)
+  );
+
+  return Math.min(
+    Math.max(diff + 1, 1),
+    365
+  );
+}
+
+export function getTomorrowDayNumber(
+  date = new Date()
+) {
+  const tomorrow = new Date(date);
+
+  tomorrow.setDate(
+    tomorrow.getDate() + 1
+  );
+
+  return getDayOfYear(tomorrow);
+}
+
+function normalizeData(data) {
+  if (!data || typeof data !== "object") {
+    return {};
+  }
+
+  return data;
+}
+
+export function useDailyPlanner() {
+  const [plannerData, setPlannerData] =
+    useState(() => {
+      try {
+        const saved = localStorage.getItem(
+          DAILY_PLANNER_STORAGE_KEY
+        );
+
+        if (!saved) {
+          return {};
+        }
+
+        return normalizeData(
+          JSON.parse(saved)
+        );
+      } catch (error) {
+        console.error(
+          "Failed to load Daily Planner:",
+          error
+        );
+
+        return {};
+      }
+    });
+
+  /*
+   * -------------------------------------------------------
+   * SAVE
+   * -------------------------------------------------------
+   */
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        DAILY_PLANNER_STORAGE_KEY,
+        JSON.stringify(plannerData)
+      );
+    } catch (error) {
+      console.error(
+        "Failed to save Daily Planner:",
+        error
+      );
+    }
+  }, [plannerData]);
+
+  /*
+   * -------------------------------------------------------
+   * CURRENT DATE
+   * -------------------------------------------------------
+   */
+
+  const [currentDate, setCurrentDate] =
+    useState(() => new Date());
+
+  /*
+   * Check periodically so an app left open overnight
+   * automatically switches to the new day.
+   */
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date();
+
+      setCurrentDate((previous) => {
+        if (
+          previous.toDateString() !==
+          now.toDateString()
+        ) {
+          return now;
+        }
+
+        return previous;
+      });
+    }, 30000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  /*
+   * -------------------------------------------------------
+   * TODAY
+   * -------------------------------------------------------
+   */
+
+  const todayNumber = useMemo(
+    () => getDayOfYear(currentDate),
+    [currentDate]
+  );
+
+  /*
+   * -------------------------------------------------------
+   * TOMORROW
+   * -------------------------------------------------------
+   */
+
+  const tomorrowNumber = useMemo(
+    () => getTomorrowDayNumber(currentDate),
+    [currentDate]
+  );
+
+  /*
+   * -------------------------------------------------------
+   * GET DAY
+   * -------------------------------------------------------
+   */
+
+  const getDay = useCallback(
+    (dayNumber) => {
+      return (
+        plannerData[dayNumber] || {
+          plans: [],
+        }
+      );
+    },
+    [plannerData]
+  );
+
+  /*
+   * -------------------------------------------------------
+   * TODAY DATA
+   * -------------------------------------------------------
+   */
+
+  const todayData = useMemo(
+    () => getDay(todayNumber),
+    [getDay, todayNumber]
+  );
+
+  /*
+   * -------------------------------------------------------
+   * TOMORROW DATA
+   * -------------------------------------------------------
+   */
+
+  const tomorrowData = useMemo(
+    () => getDay(tomorrowNumber),
+    [getDay, tomorrowNumber]
+  );
+
+  /*
+   * -------------------------------------------------------
+   * TODAY PLANS
+   * -------------------------------------------------------
+   */
+
+  const todayPlans = useMemo(
+    () => todayData.plans || [],
+    [todayData]
+  );
+
+  /*
+   * -------------------------------------------------------
+   * TODAY TASKS
+   *
+   * Every task comes from today's Daily Planner plans.
+   * -------------------------------------------------------
+   */
+
+  const todayTasks = useMemo(() => {
+    return todayPlans.flatMap((plan) =>
+      (plan.tasks || []).map((task) => ({
+        ...task,
+
+        planId: plan.id,
+
+        planTitle: plan.title,
+
+        priority: plan.priority,
+
+        startTime: plan.startTime || "",
+
+        endTime: plan.endTime || "",
+
+        location: plan.location || "",
+      }))
+    );
+  }, [todayPlans]);
+
+  /*
+   * -------------------------------------------------------
+   * TODAY HABITS
+   *
+   * Every habit comes from today's Daily Planner plans.
+   * -------------------------------------------------------
+   */
+
+  const todayHabits = useMemo(() => {
+    return todayPlans.flatMap((plan) =>
+      (plan.habits || []).map((habit) => ({
+        ...habit,
+
+        planId: plan.id,
+
+        planTitle: plan.title,
+      }))
+    );
+  }, [todayPlans]);
+
+  /*
+   * -------------------------------------------------------
+   * TODAY SCHEDULE
+   * -------------------------------------------------------
+   */
+
+  const todaySchedule = useMemo(() => {
+    return todayPlans
+      .filter(
+        (plan) =>
+          plan.startTime ||
+          plan.endTime ||
+          plan.title
+      )
+      .sort((a, b) => {
+        const aTime =
+          a.startTime || "23:59";
+
+        const bTime =
+          b.startTime || "23:59";
+
+        return aTime.localeCompare(bTime);
+      });
+  }, [todayPlans]);
+
+  /*
+   * -------------------------------------------------------
+   * TODAY STATS
+   * -------------------------------------------------------
+   */
+
+  const todayStats = useMemo(() => {
+    const totalTasks =
+      todayTasks.length;
+
+    const completedTasks =
+      todayTasks.filter(
+        (task) => task.completed
+      ).length;
+
+    const totalHabits =
+      todayHabits.length;
+
+    const completedHabits =
+      todayHabits.filter(
+        (habit) => habit.completed
+      ).length;
+
+    const totalItems =
+      totalTasks + totalHabits;
+
+    const completedItems =
+      completedTasks +
+      completedHabits;
+
+    const percent =
+      totalItems === 0
+        ? 0
+        : Math.round(
+            (completedItems /
+              totalItems) *
+              100
+          );
+
+    return {
+      totalTasks,
+      completedTasks,
+
+      totalHabits,
+      completedHabits,
+
+      totalItems,
+      completedItems,
+
+      percent,
+    };
+  }, [todayTasks, todayHabits]);
+
+  /*
+   * -------------------------------------------------------
+   * UPDATE PLANNER DATA
+   * -------------------------------------------------------
+   */
+
+  const updatePlannerData = useCallback(
+    (updater) => {
+      setPlannerData((previous) => {
+        const next =
+          typeof updater === "function"
+            ? updater(previous)
+            : updater;
+
+        return normalizeData(next);
+      });
+    },
+    []
+  );
+
+  /*
+   * -------------------------------------------------------
+   * TOGGLE TASK FROM DASHBOARD
+   *
+   * Dashboard changes are written directly back into
+   * Daily Planner storage.
+   * -------------------------------------------------------
+   */
+
+  const toggleTask = useCallback(
+    (taskId) => {
+      updatePlannerData((previous) => {
+        const day =
+          previous[todayNumber] || {
+            plans: [],
+          };
+
+        const plans = (
+          day.plans || []
+        ).map((plan) => ({
+          ...plan,
+
+          tasks: (
+            plan.tasks || []
+          ).map((task) =>
+            task.id === taskId
+              ? {
+                  ...task,
+                  completed:
+                    !task.completed,
+                }
+              : task
+          ),
+
+          updatedAt:
+            new Date().toISOString(),
+        }));
+
+        return {
+          ...previous,
+
+          [todayNumber]: {
+            ...day,
+            plans,
+          },
+        };
+      });
+    },
+    [todayNumber, updatePlannerData]
+  );
+
+  /*
+   * -------------------------------------------------------
+   * TOGGLE HABIT FROM DASHBOARD
+   * -------------------------------------------------------
+   */
+
+  const toggleHabit = useCallback(
+    (habitId) => {
+      updatePlannerData((previous) => {
+        const day =
+          previous[todayNumber] || {
+            plans: [],
+          };
+
+        const plans = (
+          day.plans || []
+        ).map((plan) => ({
+          ...plan,
+
+          habits: (
+            plan.habits || []
+          ).map((habit) =>
+            habit.id === habitId
+              ? {
+                  ...habit,
+                  completed:
+                    !habit.completed,
+                }
+              : habit
+          ),
+
+          updatedAt:
+            new Date().toISOString(),
+        }));
+
+        return {
+          ...previous,
+
+          [todayNumber]: {
+            ...day,
+            plans,
+          },
+        };
+      });
+    },
+    [todayNumber, updatePlannerData]
+  );
+
+  return {
+    plannerData,
+
+    todayNumber,
+
+    tomorrowNumber,
+
+    currentDate,
+
+    todayData,
+
+    tomorrowData,
+
+    todayPlans,
+
+    todayTasks,
+
+    todayHabits,
+
+    todaySchedule,
+
+    todayStats,
+
+    getDay,
+
+    updatePlannerData,
+
+    toggleTask,
+
+    toggleHabit,
+  };
+}
+
+export default useDailyPlanner;

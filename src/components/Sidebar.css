@@ -1,0 +1,40 @@
+/* =====================================================
+   LEARNING CHILD ITEM
+   ===================================================== */
+
+.nav-sub-item {
+  margin-left: 24px;
+  width: calc(100% - 24px);
+  padding-left: 14px;
+  font-size: 14px;
+  position: relative;
+}
+
+
+/* Vertical connection line */
+
+.nav-sub-item::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 2px;
+  height: 24px;
+  transform: translateY(-50%);
+  background: #6c63ff;
+  border-radius: 4px;
+}
+
+
+/* Focus icon */
+
+.nav-sub-item span:first-child {
+  font-size: 15px;
+}
+
+
+/* Active Focus */
+
+.nav-sub-item.active {
+  margin-left: 24px;
+}

@@ -1,0 +1,438 @@
+/* =========================================================
+   SAVINGS GOALS PAGE
+   ========================================================= */
+
+.savings-goals-page {
+  width: 100%;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.savings-goal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.savings-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.savings-goal-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.savings-goal-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #a7a7bd;
+}
+
+.savings-goal-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+
+  background: #10101d;
+  border: 1px solid #292940;
+  border-radius: 10px;
+
+  color: #ffffff;
+  font-size: 14px;
+
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.savings-goal-form input::placeholder {
+  color: #626277;
+}
+
+.savings-goal-form input:focus {
+  border-color: #7c5cff;
+  background: #131326;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.12);
+}
+
+
+/* =========================================================
+   DATE INPUT
+   ========================================================= */
+
+.savings-goal-form input[type="date"] {
+  color-scheme: dark;
+}
+
+.savings-form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+
+/* =========================================================
+   GOALS LIST
+   ========================================================= */
+
+.savings-goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* =========================================================
+   GOAL CARD
+   ========================================================= */
+
+.savings-goal-item {
+  padding: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(22, 22, 38, 0.96),
+      rgba(14, 14, 26, 0.96)
+    );
+
+  border: 1px solid #292940;
+  border-radius: 16px;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.savings-goal-item:hover {
+  transform: translateY(-2px);
+  border-color: #3b3b5a;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+
+/* =========================================================
+   GOAL HEADER
+   ========================================================= */
+
+.savings-goal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.savings-goal-header h3 {
+  margin: 0 0 8px;
+
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.savings-goal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  color: #85859b;
+  font-size: 13px;
+}
+
+.savings-goal-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-button {
+  border: 1px solid #34344d;
+  background: #171727;
+  color: #b7b7cb;
+
+  padding: 7px 12px;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.edit-button:hover {
+  background: #20203a;
+  border-color: #4a4a68;
+  color: #ffffff;
+}
+
+.savings-goal-item .delete-button {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #3a2935;
+  border-radius: 8px;
+
+  background: #17121a;
+  color: #e97891;
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.savings-goal-item .delete-button:hover {
+  background: #2a1620;
+  border-color: #704052;
+  color: #ff8da4;
+}
+
+
+/* =========================================================
+   MONEY INFORMATION
+   ========================================================= */
+
+.goal-money-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.goal-money-row > div {
+  padding: 14px;
+
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid #252538;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.goal-money-row span {
+  color: #77778d;
+  font-size: 12px;
+}
+
+.goal-money-row strong {
+  color: #f2f2f7;
+  font-size: 15px;
+}
+
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.goal-progress {
+  width: 100%;
+  height: 10px;
+
+  margin-top: 20px;
+
+  overflow: hidden;
+
+  background: #242436;
+  border-radius: 999px;
+}
+
+.goal-progress > div {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #6d4aff,
+      #9b7cff
+    );
+
+  transition: width 0.35s ease;
+}
+
+
+/* =========================================================
+   COMPLETED GOAL
+   ========================================================= */
+
+.savings-goal-item.goal-completed {
+  border-color: rgba(46, 204, 113, 0.35);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(18, 40, 30, 0.9),
+      rgba(14, 24, 22, 0.96)
+    );
+}
+
+.savings-goal-item.goal-completed .goal-progress > div {
+  background:
+    linear-gradient(
+      90deg,
+      #20b66a,
+      #4ade80
+    );
+}
+
+.goal-success {
+  margin-top: 14px;
+
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  background: rgba(46, 204, 113, 0.08);
+  border: 1px solid rgba(46, 204, 113, 0.18);
+
+  color: #5ee89a;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.savings-goals-page .empty-state {
+  padding: 50px 20px;
+  text-align: center;
+
+  border: 1px dashed #303049;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.savings-goals-page .empty-state h3 {
+  margin: 0 0 8px;
+
+  color: #eeeeF5;
+  font-size: 18px;
+}
+
+.savings-goals-page .empty-state p {
+  margin: 0;
+
+  color: #77778d;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .savings-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .savings-form-row .form-group:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .savings-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .savings-form-row .form-group:last-child {
+    grid-column: auto;
+  }
+
+  .savings-goal-header {
+    flex-direction: column;
+  }
+
+  .goal-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .goal-money-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .savings-goal-item {
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .savings-goal-header h3 {
+    font-size: 16px;
+  }
+
+  .savings-goal-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .goal-actions {
+    justify-content: stretch;
+  }
+
+  .goal-actions .edit-button {
+    flex: 1;
+  }
+
+  .savings-goal-item .delete-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .savings-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .savings-form-actions button {
+    width: 100%;
+  }
+}

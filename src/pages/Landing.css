@@ -1,0 +1,1960 @@
+/* =========================================================
+   LIFE GROWTH
+   LANDING PAGE
+   PREMIUM MODERN SAAS / LIFE OS DESIGN
+   ========================================================= */
+
+/* =========================================================
+   1. DESIGN TOKENS
+   ========================================================= */
+
+:root {
+  --landing-bg: #06070b;
+  --landing-bg-soft: #0a0c12;
+  --landing-surface: rgba(15, 17, 27, 0.78);
+  --landing-surface-strong: #10131d;
+
+  --landing-border: rgba(255, 255, 255, 0.08);
+  --landing-border-strong: rgba(255, 255, 255, 0.13);
+
+  --landing-text: #f7f8ff;
+  --landing-text-soft: #b5b8c9;
+  --landing-text-muted: #777c91;
+
+  --landing-primary: #7c5cff;
+  --landing-primary-light: #9a82ff;
+  --landing-primary-dark: #5b3df5;
+
+  --landing-blue: #4f8cff;
+  --landing-cyan: #49d7ff;
+
+  --landing-success: #45e0a1;
+
+  --landing-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.42);
+
+  --landing-glow:
+    0 0 80px rgba(124, 92, 255, 0.16);
+
+  --landing-radius-sm: 12px;
+  --landing-radius-md: 18px;
+  --landing-radius-lg: 28px;
+  --landing-radius-xl: 36px;
+
+  --landing-max-width: 1380px;
+
+  --landing-transition:
+    220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+/* =========================================================
+   2. RESET
+   ========================================================= */
+
+.landing-page,
+.landing-page * {
+  box-sizing: border-box;
+}
+
+.landing-page {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--landing-text);
+
+  background:
+    radial-gradient(
+      circle at 75% 10%,
+      rgba(92, 68, 255, 0.11),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 10% 30%,
+      rgba(58, 115, 255, 0.055),
+      transparent 25%
+    ),
+    var(--landing-bg);
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  overflow-x: hidden;
+
+  position: relative;
+}
+
+
+/* =========================================================
+   3. GLOBAL BACKGROUND GRID
+   ========================================================= */
+
+.landing-page::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 0;
+
+  opacity: 0.3;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    80px 80px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      black,
+      transparent 75%
+    );
+}
+
+
+/* =========================================================
+   4. COMMON
+   ========================================================= */
+
+.landing-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing-page button,
+.landing-page select {
+  font: inherit;
+}
+
+.landing-page main,
+.landing-navbar,
+.landing-footer {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   5. SCREEN READER ONLY
+   ========================================================= */
+
+.sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* =========================================================
+   6. NAVBAR
+   ========================================================= */
+
+.landing-navbar {
+  width: min(
+    calc(100% - 48px),
+    var(--landing-max-width)
+  );
+
+  height: 76px;
+
+  margin: 18px auto 0;
+
+  padding: 0 10px 0 18px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 24px;
+
+  border:
+    1px solid var(--landing-border);
+
+  border-radius: 20px;
+
+  background:
+    rgba(9, 10, 16, 0.72);
+
+  backdrop-filter: blur(24px);
+
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 16px 60px rgba(0, 0, 0, 0.22);
+
+  position: sticky;
+
+  top: 18px;
+
+  z-index: 100;
+}
+
+
+/* =========================================================
+   7. LOGO
+   ========================================================= */
+
+.landing-logo {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  flex-shrink: 0;
+}
+
+.landing-logo-mark {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 13px;
+
+  color: white;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8d73ff,
+      #5b43ec
+    );
+
+  box-shadow:
+    0 10px 30px rgba(108, 76, 255, 0.32);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.landing-logo-mark::after {
+  content: "";
+
+  position: absolute;
+
+  width: 20px;
+  height: 70px;
+
+  background:
+    rgba(255, 255, 255, 0.2);
+
+  transform:
+    rotate(35deg)
+    translateX(-35px);
+
+  transition:
+    transform 600ms ease;
+}
+
+.landing-logo:hover
+.landing-logo-mark::after {
+  transform:
+    rotate(35deg)
+    translateX(55px);
+}
+
+.landing-logo-text {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.landing-logo-text strong {
+  font-size: 13px;
+
+  letter-spacing: 0.12em;
+
+  font-weight: 800;
+
+  color: #ffffff;
+}
+
+.landing-logo-text span {
+  font-size: 10px;
+
+  color: var(--landing-text-muted);
+
+  letter-spacing: 0.04em;
+}
+
+
+/* =========================================================
+   8. NAVIGATION
+   ========================================================= */
+
+.landing-nav-links {
+  display: flex;
+
+  align-items: center;
+
+  gap: 34px;
+
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.landing-nav-links a {
+  position: relative;
+
+  color: #9296aa;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  transition:
+    color var(--landing-transition);
+}
+
+.landing-nav-links a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: -9px;
+
+  width: 0;
+  height: 1px;
+
+  transform: translateX(-50%);
+
+  background:
+    var(--landing-primary-light);
+
+  transition:
+    width var(--landing-transition);
+}
+
+.landing-nav-links a:hover {
+  color: #ffffff;
+}
+
+.landing-nav-links a:hover::after {
+  width: 22px;
+}
+
+
+/* =========================================================
+   9. NAVBAR ACTIONS
+   ========================================================= */
+
+.landing-navbar-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   10. LANGUAGE SELECTOR
+   ========================================================= */
+
+.landing-language {
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 0 10px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 12px;
+
+  background:
+    rgba(255, 255, 255, 0.035);
+
+  transition:
+    border-color var(--landing-transition),
+    background var(--landing-transition);
+}
+
+.landing-language:hover {
+  border-color:
+    rgba(255, 255, 255, 0.15);
+
+  background:
+    rgba(255, 255, 255, 0.055);
+}
+
+.landing-language-icon {
+  font-size: 14px;
+
+  opacity: 0.8;
+}
+
+.landing-language-select {
+  appearance: none;
+
+  border: 0;
+
+  outline: 0;
+
+  color: #d7d9e7;
+
+  background: transparent;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  padding-right: 3px;
+}
+
+.landing-language-select option {
+  color: #11131b;
+
+  background: #ffffff;
+}
+
+
+/* =========================================================
+   11. NAV BUTTON
+   ========================================================= */
+
+.landing-nav-button {
+  height: 42px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 0 17px;
+
+  border-radius: 12px;
+
+  color: #ffffff;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8063ff,
+      #6246e9
+    );
+
+  box-shadow:
+    0 8px 24px rgba(103, 73, 244, 0.22);
+
+  transition:
+    transform var(--landing-transition),
+    box-shadow var(--landing-transition);
+}
+
+.landing-nav-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 34px rgba(103, 73, 244, 0.35);
+}
+
+
+/* =========================================================
+   12. HERO
+   ========================================================= */
+
+.landing-hero {
+  width: min(
+    calc(100% - 48px),
+    var(--landing-max-width)
+  );
+
+  min-height: 720px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.88fr)
+    minmax(500px, 1.12fr);
+
+  align-items: center;
+
+  gap: 30px;
+
+  padding:
+    72px 20px
+    70px;
+}
+
+
+/* =========================================================
+   13. HERO CONTENT
+   ========================================================= */
+
+.hero-content {
+  max-width: 670px;
+
+  position: relative;
+
+  z-index: 5;
+}
+
+
+/* =========================================================
+   14. HERO BADGE
+   ========================================================= */
+
+.hero-badge {
+  width: fit-content;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding:
+    8px 13px;
+
+  margin-bottom: 24px;
+
+  border:
+    1px solid rgba(124, 92, 255, 0.2);
+
+  border-radius: 999px;
+
+  color: #a99cff;
+
+  background:
+    rgba(124, 92, 255, 0.07);
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.07em;
+
+  text-transform: uppercase;
+}
+
+.hero-badge span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--landing-success);
+
+  box-shadow:
+    0 0 14px rgba(69, 224, 161, 0.8);
+
+  animation:
+    landing-pulse 2s infinite;
+}
+
+@keyframes landing-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.75);
+  }
+}
+
+
+/* =========================================================
+   15. HERO TITLE
+   ========================================================= */
+
+.hero-content h1 {
+  max-width: 720px;
+
+  margin: 0;
+
+  color: #f7f7fb;
+
+  font-size:
+    clamp(48px, 5.5vw, 82px);
+
+  line-height: 0.98;
+
+  letter-spacing: -0.055em;
+
+  font-weight: 800;
+}
+
+.hero-content h1 span {
+  display: inline-block;
+
+  background:
+    linear-gradient(
+      100deg,
+      #ffffff 5%,
+      #9f8cff 45%,
+      #6d55ff 80%
+    );
+
+  -webkit-background-clip: text;
+
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
+}
+
+
+/* =========================================================
+   16. HERO DESCRIPTION
+   ========================================================= */
+
+.hero-description {
+  max-width: 600px;
+
+  margin:
+    27px 0 0;
+
+  color:
+    var(--landing-text-soft);
+
+  font-size:
+    clamp(15px, 1.4vw, 17px);
+
+  line-height: 1.75;
+
+  letter-spacing: -0.01em;
+}
+
+
+/* =========================================================
+   17. HERO ACTIONS
+   ========================================================= */
+
+.hero-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 34px;
+}
+
+
+/* =========================================================
+   18. PRIMARY BUTTON
+   ========================================================= */
+
+.hero-primary-button {
+  min-height: 52px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 22px;
+
+  padding:
+    0 20px 0 22px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 14px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8367ff,
+      #6046e8
+    );
+
+  box-shadow:
+    0 15px 38px rgba(100, 70, 230, 0.26);
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  transition:
+    transform var(--landing-transition),
+    box-shadow var(--landing-transition),
+    filter var(--landing-transition);
+}
+
+.hero-primary-button:hover {
+  transform: translateY(-3px);
+
+  filter: brightness(1.08);
+
+  box-shadow:
+    0 20px 45px rgba(100, 70, 230, 0.38);
+}
+
+.hero-primary-button span:last-child {
+  font-size: 19px;
+
+  transition:
+    transform var(--landing-transition);
+}
+
+.hero-primary-button:hover
+span:last-child {
+  transform: translateX(4px);
+}
+
+
+/* =========================================================
+   19. SECONDARY BUTTON
+   ========================================================= */
+
+.hero-secondary-button {
+  min-height: 52px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding:
+    0 21px;
+
+  border:
+    1px solid var(--landing-border);
+
+  border-radius: 14px;
+
+  color: #c7c9d7;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  backdrop-filter: blur(10px);
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  transition:
+    color var(--landing-transition),
+    border-color var(--landing-transition),
+    background var(--landing-transition),
+    transform var(--landing-transition);
+}
+
+.hero-secondary-button:hover {
+  color: white;
+
+  border-color:
+    rgba(255, 255, 255, 0.16);
+
+  background:
+    rgba(255, 255, 255, 0.055);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   20. HERO TRUST / PROCESS
+   ========================================================= */
+
+.hero-trust {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0;
+
+  margin-top: 52px;
+
+  width: fit-content;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.07);
+
+  padding-top: 18px;
+}
+
+.hero-trust > div {
+  min-width: 105px;
+
+  padding-right: 24px;
+
+  margin-right: 24px;
+
+  border-right:
+    1px solid rgba(255, 255, 255, 0.07);
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.hero-trust > div:last-child {
+  border-right: 0;
+
+  margin-right: 0;
+
+  padding-right: 0;
+}
+
+.hero-trust strong {
+  color: #767b91;
+
+  font-size: 10px;
+
+  letter-spacing: 0.1em;
+}
+
+.hero-trust span {
+  color: #c6c8d5;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   21. 3D HERO
+   ========================================================= */
+
+.hero-3d {
+  height: 650px;
+
+  min-width: 0;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.hero-3d-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(105, 79, 255, 0.24) 0%,
+      rgba(79, 72, 210, 0.11) 32%,
+      transparent 70%
+    );
+
+  filter: blur(15px);
+
+  pointer-events: none;
+}
+
+.hero-3d-canvas {
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   22. LANDING SECTION
+   ========================================================= */
+
+.landing-section {
+  width: min(
+    calc(100% - 48px),
+    var(--landing-max-width)
+  );
+
+  margin: 0 auto;
+
+  padding:
+    130px 20px;
+}
+
+
+/* =========================================================
+   23. SECTION INTRO
+   ========================================================= */
+
+.section-intro {
+  max-width: 720px;
+
+  margin: 0 auto 65px;
+
+  text-align: center;
+}
+
+.section-intro > span,
+.how-header > span,
+.philosophy-card > span,
+.landing-cta > span {
+  display: inline-block;
+
+  margin-bottom: 14px;
+
+  color: #8f7cff;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+.section-intro h2,
+.how-header h2 {
+  margin: 0;
+
+  color: #f4f5fa;
+
+  font-size:
+    clamp(34px, 4vw, 55px);
+
+  line-height: 1.06;
+
+  letter-spacing: -0.045em;
+
+  font-weight: 780;
+}
+
+.section-intro p {
+  max-width: 610px;
+
+  margin: 22px auto 0;
+
+  color: var(--landing-text-muted);
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   24. FEATURE GRID
+   ========================================================= */
+
+.feature-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+
+/* =========================================================
+   25. FEATURE CARD
+   ========================================================= */
+
+.feature-card {
+  min-height: 255px;
+
+  padding: 28px;
+
+  border:
+    1px solid var(--landing-border);
+
+  border-radius:
+    var(--landing-radius-lg);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20, 22, 34, 0.82),
+      rgba(11, 13, 20, 0.72)
+    );
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition:
+    transform 280ms ease,
+    border-color 280ms ease,
+    background 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.feature-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  top: -100px;
+  right: -100px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(124, 92, 255, 0.09);
+
+  filter: blur(35px);
+
+  transition:
+    transform 400ms ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+
+  border-color:
+    rgba(124, 92, 255, 0.25);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(24, 26, 40, 0.92),
+      rgba(12, 14, 22, 0.85)
+    );
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.28);
+}
+
+.feature-card:hover::before {
+  transform: scale(1.5);
+}
+
+
+/* =========================================================
+   26. FEATURE ICON
+   ========================================================= */
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+
+  place-items: center;
+
+  margin-bottom: 28px;
+
+  border:
+    1px solid rgba(124, 92, 255, 0.18);
+
+  border-radius: 14px;
+
+  color: #a391ff;
+
+  background:
+    rgba(124, 92, 255, 0.08);
+
+  font-size: 19px;
+
+  box-shadow:
+    inset 0 0 20px rgba(124, 92, 255, 0.04);
+}
+
+.feature-card h3 {
+  margin: 0 0 11px;
+
+  color: #f3f4fa;
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  letter-spacing: -0.02em;
+}
+
+.feature-card p {
+  margin: 0;
+
+  color: #81869a;
+
+  font-size: 13px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   27. HOW SECTION
+   ========================================================= */
+
+.how-section {
+  width: 100%;
+
+  padding:
+    130px max(24px, calc((100vw - 1340px) / 2));
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.045);
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.045);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.012),
+      rgba(255, 255, 255, 0)
+    );
+}
+
+.how-header {
+  max-width: 720px;
+
+  margin-bottom: 65px;
+}
+
+
+/* =========================================================
+   28. STEPS
+   ========================================================= */
+
+.steps {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 0;
+}
+
+.step-card {
+  min-height: 230px;
+
+  padding:
+    0 34px;
+
+  border-left:
+    1px solid rgba(255, 255, 255, 0.07);
+}
+
+.step-card:first-child {
+  padding-left: 0;
+
+  border-left: 0;
+}
+
+.step-number {
+  display: inline-block;
+
+  margin-bottom: 42px;
+
+  color: #686d80;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+
+  font-size: 11px;
+
+  letter-spacing: 0.12em;
+}
+
+.step-card h3 {
+  margin: 0 0 13px;
+
+  color: #eceef5;
+
+  font-size: 18px;
+
+  letter-spacing: -0.025em;
+}
+
+.step-card p {
+  max-width: 240px;
+
+  margin: 0;
+
+  color: #777c90;
+
+  font-size: 13px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   29. PHILOSOPHY
+   ========================================================= */
+
+.philosophy-section {
+  width: min(
+    calc(100% - 48px),
+    var(--landing-max-width)
+  );
+
+  margin: 0 auto;
+
+  padding:
+    140px 20px;
+}
+
+.philosophy-card {
+  min-height: 520px;
+
+  padding:
+    80px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  border:
+    1px solid rgba(124, 92, 255, 0.15);
+
+  border-radius:
+    var(--landing-radius-xl);
+
+  background:
+    radial-gradient(
+      circle at 75% 35%,
+      rgba(103, 79, 255, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 70%,
+      rgba(58, 122, 255, 0.07),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #0f111b,
+      #090b11
+    );
+
+  box-shadow:
+    var(--landing-shadow);
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+.philosophy-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  top: -300px;
+  right: -150px;
+
+  border-radius: 50%;
+
+  border:
+    1px solid rgba(124, 92, 255, 0.09);
+
+  box-shadow:
+    0 0 0 60px rgba(124, 92, 255, 0.02),
+    0 0 0 120px rgba(124, 92, 255, 0.015);
+
+  pointer-events: none;
+}
+
+.philosophy-card h2 {
+  max-width: 900px;
+
+  margin: 0;
+
+  color: #f4f5fa;
+
+  font-size:
+    clamp(38px, 5vw, 72px);
+
+  line-height: 1.02;
+
+  letter-spacing: -0.055em;
+
+  font-weight: 800;
+}
+
+.philosophy-card h2 br + * {
+  color: #8e79ff;
+}
+
+.philosophy-card p {
+  max-width: 620px;
+
+  margin:
+    30px 0 0;
+
+  color: #8b8fa2;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   30. FINAL CTA
+   ========================================================= */
+
+.landing-cta {
+  min-height: 560px;
+
+  padding:
+    120px 24px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.landing-cta::before {
+  content: "";
+
+  position: absolute;
+
+  width: 650px;
+  height: 300px;
+
+  left: 50%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(103, 77, 255, 0.16),
+      transparent 68%
+    );
+
+  filter: blur(20px);
+
+  pointer-events: none;
+}
+
+.landing-cta > * {
+  position: relative;
+
+  z-index: 2;
+}
+
+.landing-cta h2 {
+  max-width: 850px;
+
+  margin:
+    0 0 35px;
+
+  color: #f7f7fb;
+
+  font-size:
+    clamp(42px, 5.5vw, 76px);
+
+  line-height: 0.98;
+
+  letter-spacing: -0.055em;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   31. FOOTER
+   ========================================================= */
+
+.landing-footer {
+  width: min(
+    calc(100% - 48px),
+    var(--landing-max-width)
+  );
+
+  min-height: 90px;
+
+  margin: 0 auto;
+
+  padding:
+    25px 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.06);
+
+  color: #606579;
+
+  font-size: 11px;
+}
+
+.landing-footer div:last-child {
+  text-align: right;
+}
+
+
+/* =========================================================
+   32. TEXT SELECTION
+   ========================================================= */
+
+.landing-page ::selection {
+  color: white;
+
+  background:
+    rgba(124, 92, 255, 0.45);
+}
+
+
+/* =========================================================
+   33. FOCUS ACCESSIBILITY
+   ========================================================= */
+
+.landing-page
+a:focus-visible,
+.landing-page
+button:focus-visible,
+.landing-page
+select:focus-visible {
+  outline:
+    2px solid #8f7cff;
+
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   34. RESPONSIVE — 1200px
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+  .landing-hero {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(430px, 1fr);
+
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .hero-content h1 {
+    font-size:
+      clamp(45px, 5.2vw, 68px);
+  }
+
+  .hero-3d {
+    height: 590px;
+  }
+
+  .landing-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .philosophy-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+
+/* =========================================================
+   35. RESPONSIVE — 980px
+   ========================================================= */
+
+@media (max-width: 980px) {
+
+  .landing-navbar {
+    width: calc(100% - 32px);
+  }
+
+  .landing-nav-links {
+    display: none;
+  }
+
+  .landing-hero {
+    width: calc(100% - 32px);
+
+    grid-template-columns: 1fr;
+
+    min-height: auto;
+
+    padding:
+      80px 0 70px;
+
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 800px;
+
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-trust {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-3d {
+    height: 590px;
+
+    margin-top: -10px;
+  }
+
+  .feature-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 50px 0;
+  }
+
+  .step-card:nth-child(3) {
+    padding-left: 0;
+
+    border-left: 0;
+  }
+
+  .step-card:nth-child(2),
+  .step-card:nth-child(4) {
+    border-left:
+      1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .philosophy-card {
+    padding: 60px;
+  }
+}
+
+
+/* =========================================================
+   36. RESPONSIVE — 700px
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .landing-navbar {
+    width: calc(100% - 20px);
+
+    height: 66px;
+
+    margin-top: 10px;
+
+    padding-left: 10px;
+
+    border-radius: 17px;
+
+    top: 10px;
+  }
+
+  .landing-logo-mark {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 11px;
+  }
+
+  .landing-logo-text strong {
+    font-size: 11px;
+  }
+
+  .landing-logo-text span {
+    font-size: 8px;
+  }
+
+  .landing-navbar-actions {
+    gap: 6px;
+  }
+
+  .landing-language {
+    height: 38px;
+
+    padding: 0 8px;
+  }
+
+  .landing-language-icon {
+    display: none;
+  }
+
+  .landing-language-select {
+    font-size: 10px;
+  }
+
+  .landing-nav-button {
+    height: 38px;
+
+    padding: 0 11px;
+
+    font-size: 10px;
+  }
+
+  .landing-hero {
+    width: calc(100% - 28px);
+
+    padding-top: 65px;
+  }
+
+  .hero-content h1 {
+    font-size:
+      clamp(42px, 13vw, 64px);
+
+    line-height: 1;
+  }
+
+  .hero-description {
+    font-size: 14px;
+
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .hero-primary-button,
+  .hero-secondary-button {
+    width: min(100%, 330px);
+  }
+
+  .hero-trust {
+    width: 100%;
+
+    justify-content: center;
+
+    margin-top: 42px;
+  }
+
+  .hero-trust > div {
+    min-width: auto;
+
+    flex: 1;
+
+    padding:
+      0 12px;
+
+    margin: 0;
+  }
+
+  .hero-3d {
+    height: 470px;
+
+    margin-top: 0;
+  }
+
+  .hero-3d-glow {
+    width: 330px;
+    height: 330px;
+  }
+
+  .landing-section {
+    width: calc(100% - 28px);
+
+    padding:
+      90px 0;
+  }
+
+  .section-intro {
+    margin-bottom: 42px;
+  }
+
+  .section-intro h2,
+  .how-header h2 {
+    font-size: 36px;
+  }
+
+  .section-intro p {
+    font-size: 14px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .feature-card {
+    min-height: auto;
+
+    padding: 24px;
+  }
+
+  .how-section {
+    padding:
+      90px 20px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+  .step-card,
+  .step-card:nth-child(2),
+  .step-card:nth-child(3),
+  .step-card:nth-child(4) {
+    min-height: auto;
+
+    padding:
+      0 0 38px;
+
+    margin-bottom: 38px;
+
+    border-left: 0;
+
+    border-bottom:
+      1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .step-card:last-child {
+    margin-bottom: 0;
+
+    padding-bottom: 0;
+
+    border-bottom: 0;
+  }
+
+  .step-number {
+    margin-bottom: 20px;
+  }
+
+  .philosophy-section {
+    width: calc(100% - 28px);
+
+    padding:
+      90px 0;
+  }
+
+  .philosophy-card {
+    min-height: 430px;
+
+    padding: 40px 28px;
+
+    border-radius: 26px;
+  }
+
+  .philosophy-card h2 {
+    font-size: 40px;
+  }
+
+  .philosophy-card p {
+    font-size: 14px;
+  }
+
+  .landing-cta {
+    min-height: 470px;
+
+    padding:
+      90px 20px;
+  }
+
+  .landing-cta h2 {
+    font-size: 44px;
+  }
+
+  .landing-footer {
+    width: calc(100% - 28px);
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding:
+      25px 0;
+  }
+
+  .landing-footer div:last-child {
+    text-align: center;
+  }
+}
+
+
+/* =========================================================
+   37. RESPONSIVE — 480px
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  .landing-logo-text {
+    display: none;
+  }
+
+  .landing-navbar {
+    padding-right: 7px;
+  }
+
+  .landing-navbar-actions {
+    margin-left: auto;
+  }
+
+  .landing-language {
+    max-width: 105px;
+  }
+
+  .landing-language-select {
+    max-width: 80px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+  }
+
+  .landing-nav-button {
+    padding: 0 10px;
+  }
+
+  .hero-3d {
+    height: 390px;
+  }
+
+  .hero-trust span {
+    font-size: 10px;
+  }
+
+  .hero-trust strong {
+    font-size: 9px;
+  }
+
+  .feature-card {
+    border-radius: 22px;
+  }
+
+  .philosophy-card h2 {
+    font-size: 35px;
+  }
+
+  .landing-cta h2 {
+    font-size: 38px;
+  }
+}
+
+
+/* =========================================================
+   38. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .landing-page *,
+  .landing-page *::before,
+  .landing-page *::after {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,260 @@
+/* =========================================================
+   LIFE GROWTH GLOBAL THEME SYSTEM
+   ========================================================= */
+
+:root {
+  --bg-primary: #08090d;
+  --bg-secondary: #0d0e13;
+  --bg-card: #111219;
+  --bg-card-hover: #15161e;
+
+  --text-primary: #f6f6fa;
+  --text-secondary: #a5a8b3;
+  --text-muted: #70737e;
+
+  --border-color: rgba(255, 255, 255, 0.065);
+  --border-hover: rgba(124, 92, 255, 0.20);
+
+  --accent: #7c5cff;
+  --accent-light: #a99cff;
+
+  --success: #54d99d;
+  --danger: #ff637d;
+
+  --shadow:
+    0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   DARK
+   ========================================================= */
+
+:root[data-theme="dark"] {
+  --bg-primary: #08090d;
+  --bg-secondary: #0d0e13;
+  --bg-card: #111219;
+  --bg-card-hover: #15161e;
+
+  --text-primary: #f6f6fa;
+  --text-secondary: #a5a8b3;
+  --text-muted: #70737e;
+
+  --border-color: rgba(255, 255, 255, 0.065);
+  --border-hover: rgba(124, 92, 255, 0.20);
+
+  --accent: #7c5cff;
+  --accent-light: #a99cff;
+
+  --success: #54d99d;
+  --danger: #ff637d;
+}
+
+
+/* =========================================================
+   LIGHT
+   ========================================================= */
+
+:root[data-theme="light"] {
+  --bg-primary: #f5f6fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8f8fc;
+
+  --text-primary: #171821;
+  --text-secondary: #555866;
+  --text-muted: #777b89;
+
+  --border-color: rgba(20, 23, 35, 0.09);
+  --border-hover: rgba(102, 82, 220, 0.24);
+
+  --accent: #6652dc;
+  --accent-light: #806ce8;
+
+  --success: #199f6b;
+  --danger: #dc405c;
+
+  --shadow:
+    0 15px 45px rgba(30, 34, 50, 0.08);
+}
+
+
+/* =========================================================
+   GLOBAL BODY
+   ========================================================= */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background: var(--bg-primary);
+}
+
+body {
+  margin: 0;
+
+  background: var(--bg-primary);
+
+  color: var(--text-primary);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+
+/* =========================================================
+   COMMON APP ELEMENTS
+   ========================================================= */
+
+.page {
+  color: var(--text-primary);
+
+  background: var(--bg-primary);
+}
+
+.dashboard-card {
+  background: var(--bg-card);
+
+  border-color: var(--border-color);
+
+  color: var(--text-primary);
+
+  box-shadow: var(--shadow);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.dashboard-card:hover {
+  border-color: var(--border-hover);
+}
+
+.page-header h1,
+.page-header h2,
+.page-header h3,
+.section-header h1,
+.section-header h2,
+.section-header h3 {
+  color: var(--text-primary);
+}
+
+.page-header p,
+.dashboard-subtitle,
+.section-header p {
+  color: var(--text-muted);
+}
+
+
+/* =========================================================
+   LIGHT THEME OVERRIDES
+   ========================================================= */
+
+[data-theme="light"] .settings-page {
+  background:
+    radial-gradient(
+      circle at 85% 0%,
+      rgba(124, 92, 255, 0.07),
+      transparent 30%
+    ),
+    var(--bg-primary);
+}
+
+[data-theme="light"] .settings-card,
+[data-theme="light"] .settings-side-card {
+  background: rgba(255, 255, 255, 0.92);
+
+  border-color: rgba(20, 23, 35, 0.08);
+
+  box-shadow:
+    0 15px 45px rgba(30, 34, 50, 0.06);
+}
+
+[data-theme="light"] .setting-row {
+  border-color: rgba(20, 23, 35, 0.07);
+}
+
+[data-theme="light"] .setting-row-content strong {
+  color: #22242e;
+}
+
+[data-theme="light"] .setting-row-content span {
+  color: #777b88;
+}
+
+[data-theme="light"] .setting-row-icon {
+  background: rgba(20, 23, 35, 0.045);
+
+  color: #656977;
+}
+
+[data-theme="light"] .theme-option,
+[data-theme="light"] .language-option {
+  background: rgba(20, 23, 35, 0.025);
+
+  border-color: rgba(20, 23, 35, 0.08);
+
+  color: #676b78;
+}
+
+[data-theme="light"] .theme-option.active,
+[data-theme="light"] .language-option.active {
+  background: rgba(102, 82, 220, 0.08);
+
+  border-color: rgba(102, 82, 220, 0.25);
+
+  color: #5d49cf;
+}
+
+[data-theme="light"] .storage-status {
+  background: rgba(25, 159, 107, 0.045);
+
+  border-color: rgba(25, 159, 107, 0.12);
+}
+
+[data-theme="light"] .danger-card {
+  border-color: rgba(220, 64, 92, 0.12);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  color: #f5f5f7;
+  background: #080812;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #080812;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
