@@ -4,16 +4,14 @@ import "./DailyPlanner.css";
 
 /* =========================================================
    STORAGE
-   ========================================================= */
+========================================================= */
 
 const STORAGE_KEY = "lifeGrowth_dailyPlanner";
-
-const PLANNER_UPDATED_EVENT =
-  "lifeGrowth:dailyPlannerUpdated";
+const PLANNER_UPDATED_EVENT = "lifeGrowth:dailyPlannerUpdated";
 
 /* =========================================================
    ETHIOPIAN CALENDAR
-   ========================================================= */
+========================================================= */
 
 const ETHIOPIAN_MONTH_KEYS = [
   "meskerem",
@@ -32,29 +30,15 @@ const ETHIOPIAN_MONTH_KEYS = [
 ];
 
 const MONTH_LENGTHS = [
-  30,
-  30,
-  30,
-  30,
-  30,
-  30,
-  30,
-  30,
-  30,
-  30,
-  30,
-  30,
-  5,
+  30, 30, 30, 30, 30, 30, 30,
+  30, 30, 30, 30, 30, 5,
 ];
 
 const TOTAL_DAYS = 365;
 
 /*
- * Ethiopian year 2018
- *
  * Meskerem 1, 2018 = September 11, 2025
  */
-
 const ETHIOPIAN_NEW_YEAR_2018 = new Date(
   2025,
   8,
@@ -62,40 +46,8 @@ const ETHIOPIAN_NEW_YEAR_2018 = new Date(
 );
 
 /* =========================================================
-   LANGUAGE DETECTION
-   ========================================================= */
-
-/*
- * We intentionally detect the active language through
- * LanguageContext so this Daily Planner works with the
- * existing LanguageContext.jsx without requiring another
- * change there.
- */
-
-function detectLanguage(t) {
-  try {
-    const value = t("common.language");
-
-    if (value === "Afaan") {
-      return "om";
-    }
-
-    if (
-      value === "ቋንቋ" ||
-      value === "ቋንቋዎች"
-    ) {
-      return "am";
-    }
-
-    return "en";
-  } catch {
-    return "en";
-  }
-}
-
-/* =========================================================
-   DAILY PLANNER TRANSLATIONS
-   ========================================================= */
+   TRANSLATIONS
+========================================================= */
 
 const DAILY_PLANNER_TRANSLATIONS = {
   en: {
@@ -117,7 +69,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     title: "Daily Planner",
     eyebrow: "LIFE GROWTH PLANNER",
-
     subtitle:
       "Plan your days, organize your tasks, build habits, and track your progress.",
 
@@ -132,7 +83,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
     days365: "365 Days",
 
     tomorrowMode: "Tomorrow planning mode",
-
     tomorrowMessage:
       "It is evening. Plan your tomorrow now.",
 
@@ -143,12 +93,10 @@ const DAILY_PLANNER_TRANSLATIONS = {
     createPlan: "+ Create Plan",
 
     noPlan: "No plan for this day",
-
     createFirstPlan:
       "Create your first daily plan.",
 
     planDetails: "Plan Details",
-
     planDetailsDescription:
       "Define what this specific plan is about.",
 
@@ -180,8 +128,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
     active: "Active",
     done: "Done",
 
-    previousDay: "← Previous Day",
-
     scheduled: "scheduled.",
 
     specificActions:
@@ -191,22 +137,20 @@ const DAILY_PLANNER_TRANSLATIONS = {
       "Small actions you want to practice consistently.",
 
     noDetails: "Select or create a plan",
-
     noDetailsDescription:
-      "Click “Add Plan” above to create the details for this day.",
+      "Create a plan to start organizing this day.",
 
     dailyPlans: "DAILY PLANS",
-
     scheduledTime: "Scheduled time",
 
     startsAt: "Starts at",
     finishesAt: "Finishes at",
 
-    previous: "Previous Day",
+    previous: "Previous",
+    next: "Next",
 
     day: "Day",
     days: "days",
-
     time: "Time",
 
     low: "Low",
@@ -230,19 +174,12 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     deleteTask: "Delete task",
     deleteHabit: "Delete habit",
-
     deletePlanAria: "Delete plan",
 
     untitledPlan: "Untitled Plan",
-
-    noTimeScheduled:
-      "No time scheduled",
-
-    previousShort: "Previous",
-    nextShort: "Next",
+    noTimeScheduled: "No time scheduled",
 
     year: "Ethiopian Year",
-
     month: "Month",
 
     complete: "Complete",
@@ -250,10 +187,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     items: "items",
   },
-
-  /* =======================================================
-     AFAAN OROMOO
-     ======================================================= */
 
   om: {
     months: {
@@ -274,7 +207,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     title: "Karoora Guyyaa",
     eyebrow: "KAROORA LIFE GROWTH",
-
     subtitle:
       "Guyyaa kee qopheessi, hojii kee qindeessi, amala gaarii ijaari, adeemsa kee hordofi.",
 
@@ -289,7 +221,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
     days365: "Guyyaa 365",
 
     tomorrowMode: "Haala karoora boruu",
-
     tomorrowMessage:
       "Galgala dha. Amma karoora kee boruu qopheessi.",
 
@@ -300,12 +231,10 @@ const DAILY_PLANNER_TRANSLATIONS = {
     createPlan: "+ Karoora Uumi",
 
     noPlan: "Guyyaa kanaaf karoora hin jiru",
-
     createFirstPlan:
       "Karoora guyyaa kee isa jalqabaa uumi.",
 
     planDetails: "Bal'ina Karooraa",
-
     planDetailsDescription:
       "Karoora kana maal irratti akka xiyyeeffatu murteessi.",
 
@@ -337,8 +266,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
     active: "Hojii irra",
     done: "Xumurame",
 
-    previousDay: "← Guyyaa Duraa",
-
     scheduled: "karoorfame.",
 
     specificActions:
@@ -348,22 +275,20 @@ const DAILY_PLANNER_TRANSLATIONS = {
       "Gochaawwan xixiqqoo yeroo hunda shaakaluuf barbaaddu.",
 
     noDetails: "Karoora filadhu yookaan uumi",
-
     noDetailsDescription:
-      "Bal'ina guyyaa kanaa uumuuf armaan olitti “Karoora Dabali” cuqaasi.",
+      "Karoora uumuuf 'Karoora Dabali' cuqaasi.",
 
     dailyPlans: "KAROORAWWAN GUYYAA",
-
     scheduledTime: "Yeroo karoorfame",
 
     startsAt: "Jalqaba",
     finishesAt: "Xumura",
 
     previous: "Guyyaa Duraa",
+    next: "Guyyaa Itti Aanu",
 
     day: "Guyyaa",
     days: "guyyaa",
-
     time: "Yeroo",
 
     low: "Xiqqaa",
@@ -371,11 +296,8 @@ const DAILY_PLANNER_TRANSLATIONS = {
     high: "Olaanaa",
     critical: "Baay'ee Olaanaa",
 
-    taskPlaceholder:
-      "Hojii tokko dabali...",
-
-    habitPlaceholder:
-      "Amala tokko dabali...",
+    taskPlaceholder: "Hojii tokko dabali...",
+    habitPlaceholder: "Amala tokko dabali...",
 
     titlePlaceholder:
       "fkn. Yeroo Hojii Xiyyeeffannoo",
@@ -384,25 +306,18 @@ const DAILY_PLANNER_TRANSLATIONS = {
       "fkn. Mana Kitaabaa, Mana, Waajjira",
 
     notesPlaceholder:
-      "Waan har'a galmaan ga'uu barbaaddu hunda barreessi...",
+      "Waan galmaan ga'uu barbaaddu hunda barreessi...",
 
     close: "Cufi",
 
     deleteTask: "Hojii haqi",
     deleteHabit: "Amala haqi",
-
     deletePlanAria: "Karoora haqi",
 
     untitledPlan: "Karoora Mata-duree Hin Qabne",
-
-    noTimeScheduled:
-      "Yeroon hin karoorfamne",
-
-    previousShort: "Dura",
-    nextShort: "Itti aanu",
+    noTimeScheduled: "Yeroon hin karoorfamne",
 
     year: "Waggaa Itoophiyaa",
-
     month: "Ji'a",
 
     complete: "Xumurame",
@@ -410,10 +325,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     items: "wantoota",
   },
-
-  /* =======================================================
-     AMHARIC
-     ======================================================= */
 
   am: {
     months: {
@@ -449,7 +360,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
     days365: "365 ቀናት",
 
     tomorrowMode: "የነገ እቅድ ሁኔታ",
-
     tomorrowMessage:
       "ምሽት ነው። አሁን የነገን እቅድ ያዘጋጁ።",
 
@@ -497,8 +407,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
     active: "ንቁ",
     done: "ተጠናቋል",
 
-    previousDay: "← ያለፈው ቀን",
-
     scheduled: "ታቅዷል።",
 
     specificActions:
@@ -510,7 +418,7 @@ const DAILY_PLANNER_TRANSLATIONS = {
     noDetails: "እቅድ ይምረጡ ወይም ይፍጠሩ",
 
     noDetailsDescription:
-      "ለዚህ ቀን ዝርዝሮችን ለመፍጠር ከላይ “እቅድ ጨምር” የሚለውን ይጫኑ።",
+      "እቅድ ለመፍጠር ከላይ 'እቅድ ጨምር' የሚለውን ይጫኑ።",
 
     dailyPlans: "የዕለት እቅዶች",
 
@@ -520,10 +428,10 @@ const DAILY_PLANNER_TRANSLATIONS = {
     finishesAt: "ይጠናቀቃል",
 
     previous: "ያለፈው ቀን",
+    next: "ቀጣዩ",
 
     day: "ቀን",
     days: "ቀናት",
-
     time: "ሰዓት",
 
     low: "ዝቅተኛ",
@@ -531,11 +439,8 @@ const DAILY_PLANNER_TRANSLATIONS = {
     high: "ከፍተኛ",
     critical: "እጅግ ከፍተኛ",
 
-    taskPlaceholder:
-      "ተግባር ጨምር...",
-
-    habitPlaceholder:
-      "ልማድ ጨምር...",
+    taskPlaceholder: "ተግባር ጨምር...",
+    habitPlaceholder: "ልማድ ጨምር...",
 
     titlePlaceholder:
       "ለምሳሌ፦ የጥልቅ ስራ ጊዜ",
@@ -550,19 +455,12 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     deleteTask: "ተግባር ሰርዝ",
     deleteHabit: "ልማድ ሰርዝ",
-
     deletePlanAria: "እቅድ ሰርዝ",
 
     untitledPlan: "ርዕስ የሌለው እቅድ",
-
-    noTimeScheduled:
-      "ሰዓት አልተወሰነም",
-
-    previousShort: "ያለፈው",
-    nextShort: "ቀጣዩ",
+    noTimeScheduled: "ሰዓት አልተወሰነም",
 
     year: "የኢትዮጵያ ዓመት",
-
     month: "ወር",
 
     complete: "ተጠናቋል",
@@ -573,8 +471,32 @@ const DAILY_PLANNER_TRANSLATIONS = {
 };
 
 /* =========================================================
-   TRANSLATION GETTER
-   ========================================================= */
+   LANGUAGE
+========================================================= */
+
+function detectLanguage(t) {
+  try {
+    const value = t("common.language");
+
+    if (
+      value === "Afaan" ||
+      value === "Afaan Oromoo"
+    ) {
+      return "om";
+    }
+
+    if (
+      value === "ቋንቋ" ||
+      value === "ቋንቋዎች"
+    ) {
+      return "am";
+    }
+
+    return "en";
+  } catch {
+    return "en";
+  }
+}
 
 function getPlannerTranslations(t) {
   const language = detectLanguage(t);
@@ -584,10 +506,6 @@ function getPlannerTranslations(t) {
     DAILY_PLANNER_TRANSLATIONS.en
   );
 }
-
-/* =========================================================
-   MONTH NAME
-   ========================================================= */
 
 function getMonthName(t, monthIndex) {
   const dictionary =
@@ -604,7 +522,7 @@ function getMonthName(t, monthIndex) {
 
 /* =========================================================
    DATE HELPERS
-   ========================================================= */
+========================================================= */
 
 function getStartOfDay(date) {
   return new Date(
@@ -615,24 +533,18 @@ function getStartOfDay(date) {
 }
 
 function getDayOfYear(date = new Date()) {
-  const current =
-    getStartOfDay(date);
-
-  const newYear =
-    getStartOfDay(
-      ETHIOPIAN_NEW_YEAR_2018
-    );
+  const current = getStartOfDay(date);
+  const newYear = getStartOfDay(
+    ETHIOPIAN_NEW_YEAR_2018
+  );
 
   const difference = Math.floor(
     (current.getTime() -
       newYear.getTime()) /
-      (1000 * 60 * 60 * 24)
+      86400000
   );
 
-  if (difference < 0) {
-    return 1;
-  }
-
+  if (difference < 0) return 1;
   if (difference >= TOTAL_DAYS) {
     return TOTAL_DAYS;
   }
@@ -641,8 +553,7 @@ function getDayOfYear(date = new Date()) {
 }
 
 function getEthiopianDate(dayNumber) {
-  let remaining =
-    Number(dayNumber);
+  let remaining = Number(dayNumber);
 
   if (
     !Number.isFinite(remaining) ||
@@ -651,26 +562,27 @@ function getEthiopianDate(dayNumber) {
     remaining = 1;
   }
 
-  if (remaining > TOTAL_DAYS) {
-    remaining = TOTAL_DAYS;
-  }
+  remaining = Math.min(
+    remaining,
+    TOTAL_DAYS
+  );
 
   for (
     let index = 0;
     index < MONTH_LENGTHS.length;
-    index += 1
+    index++
   ) {
-    const monthLength =
+    const length =
       MONTH_LENGTHS[index];
 
-    if (remaining <= monthLength) {
+    if (remaining <= length) {
       return {
         day: remaining,
         monthIndex: index,
       };
     }
 
-    remaining -= monthLength;
+    remaining -= length;
   }
 
   return {
@@ -679,21 +591,21 @@ function getEthiopianDate(dayNumber) {
   };
 }
 
-function getTomorrowDay(dayNumber) {
-  return dayNumber >= TOTAL_DAYS
+function getTomorrowDay(day) {
+  return day >= TOTAL_DAYS
     ? 1
-    : dayNumber + 1;
+    : day + 1;
 }
 
-function getYesterdayDay(dayNumber) {
-  return dayNumber <= 1
+function getYesterdayDay(day) {
+  return day <= 1
     ? TOTAL_DAYS
-    : dayNumber - 1;
+    : day - 1;
 }
 
 /* =========================================================
-   ID
-   ========================================================= */
+   HELPERS
+========================================================= */
 
 function createId() {
   if (
@@ -708,21 +620,14 @@ function createId() {
     .slice(2)}`;
 }
 
-/* =========================================================
-   TIME
-   ========================================================= */
-
 function now() {
   return new Date().toISOString();
 }
 
 function formatTime(time) {
-  if (!time) {
-    return "";
-  }
+  if (!time) return "";
 
-  const parts =
-    String(time).split(":");
+  const parts = String(time).split(":");
 
   if (parts.length < 2) {
     return String(time);
@@ -735,8 +640,7 @@ function formatTime(time) {
     return String(time);
   }
 
-  const suffix =
-    hour >= 12 ? "PM" : "AM";
+  const suffix = hour >= 12 ? "PM" : "AM";
 
   hour %= 12;
 
@@ -748,33 +652,27 @@ function formatTime(time) {
 }
 
 function getTimeRange(plan, dictionary) {
-  const start =
-    formatTime(plan?.startTime);
+  const start = formatTime(
+    plan?.startTime
+  );
 
-  const end =
-    formatTime(plan?.endTime);
-
-  const noTime =
-    dictionary.noTimeScheduled;
+  const end = formatTime(
+    plan?.endTime
+  );
 
   if (start && end) {
     return `${start} → ${end}`;
   }
 
-  if (start) {
-    return `${start} →`;
-  }
+  if (start) return `${start} →`;
+  if (end) return `→ ${end}`;
 
-  if (end) {
-    return `→ ${end}`;
-  }
-
-  return noTime;
+  return dictionary.noTimeScheduled;
 }
 
 /* =========================================================
-   ITEM HELPERS
-   ========================================================= */
+   ITEMS
+========================================================= */
 
 function createTask(text = "") {
   const timestamp = now();
@@ -812,60 +710,47 @@ function normalizeItem(item, type) {
 
   const timestamp = now();
 
-  const itemText =
+  const text =
     typeof item.text === "string"
       ? item.text
       : typeof item.title === "string"
         ? item.title
         : "";
 
-  if (!itemText.trim()) {
+  if (!text.trim()) {
     return null;
   }
 
   return {
-    id:
-      item.id ||
-      createId(),
-
-    text:
-      itemText.trim(),
-
+    id: item.id || createId(),
+    text: text.trim(),
     completed:
       item.completed === true ||
       item.completed === "true",
-
     createdAt:
-      item.createdAt ||
-      timestamp,
-
+      item.createdAt || timestamp,
     updatedAt:
-      item.updatedAt ||
-      timestamp,
-
+      item.updatedAt || timestamp,
     type,
   };
 }
 
 /* =========================================================
-   EMPTY PLAN
-   ========================================================= */
+   PLANS
+========================================================= */
 
 function createEmptyPlan() {
   const timestamp = now();
 
   return {
     id: createId(),
-
     title: "Untitled Plan",
 
     startTime: "",
     endTime: "",
 
     location: "",
-
     priority: "Medium",
-
     notes: "",
 
     tasks: [],
@@ -878,19 +763,11 @@ function createEmptyPlan() {
   };
 }
 
-/* =========================================================
-   EMPTY DAY
-   ========================================================= */
-
 function createEmptyDay() {
   return {
     plans: [],
   };
 }
-
-/* =========================================================
-   NORMALIZE PLAN
-   ========================================================= */
 
 function normalizePlan(plan) {
   if (
@@ -931,9 +808,7 @@ function normalizePlan(plan) {
     ...defaultPlan,
     ...plan,
 
-    id:
-      plan.id ||
-      createId(),
+    id: plan.id || createId(),
 
     title:
       typeof plan.title === "string"
@@ -945,9 +820,7 @@ function normalizePlan(plan) {
       plan.time ||
       "",
 
-    endTime:
-      plan.endTime ||
-      "",
+    endTime: plan.endTime || "",
 
     location:
       typeof plan.location === "string"
@@ -972,18 +845,12 @@ function normalizePlan(plan) {
       plan.completed === "true",
 
     createdAt:
-      plan.createdAt ||
-      now(),
+      plan.createdAt || now(),
 
     updatedAt:
-      plan.updatedAt ||
-      now(),
+      plan.updatedAt || now(),
   };
 }
-
-/* =========================================================
-   NORMALIZE DAY
-   ========================================================= */
 
 function normalizeDay(day) {
   if (
@@ -994,18 +861,13 @@ function normalizeDay(day) {
   }
 
   return {
-    plans:
-      Array.isArray(day.plans)
-        ? day.plans
-            .map(normalizePlan)
-            .filter(Boolean)
-        : [],
+    plans: Array.isArray(day.plans)
+      ? day.plans
+          .map(normalizePlan)
+          .filter(Boolean)
+      : [],
   };
 }
-
-/* =========================================================
-   NORMALIZE STORAGE
-   ========================================================= */
 
 function normalizeData(data) {
   if (
@@ -1040,8 +902,8 @@ function normalizeData(data) {
 }
 
 /* =========================================================
-   LOAD STORAGE
-   ========================================================= */
+   STORAGE
+========================================================= */
 
 function loadPlannerData() {
   try {
@@ -1050,14 +912,11 @@ function loadPlannerData() {
         STORAGE_KEY
       );
 
-    if (!saved) {
-      return {};
-    }
+    if (!saved) return {};
 
-    const parsed =
-      JSON.parse(saved);
-
-    return normalizeData(parsed);
+    return normalizeData(
+      JSON.parse(saved)
+    );
   } catch (error) {
     console.error(
       "Failed to load Daily Planner:",
@@ -1067,10 +926,6 @@ function loadPlannerData() {
     return {};
   }
 }
-
-/* =========================================================
-   SAVE STORAGE
-   ========================================================= */
 
 function savePlannerData(data) {
   try {
@@ -1106,10 +961,6 @@ function savePlannerData(data) {
   }
 }
 
-/* =========================================================
-   ITEM COMPLETION
-   ========================================================= */
-
 function isItemCompleted(item) {
   return (
     item?.completed === true ||
@@ -1118,41 +969,22 @@ function isItemCompleted(item) {
 }
 
 /* =========================================================
-   DAILY PLANNER
-   ========================================================= */
+   COMPONENT
+========================================================= */
 
 export default function DailyPlanner() {
-  const { t } =
-    useLanguage();
+  const { t } = useLanguage();
 
-  /*
-   * Translation dictionary changes automatically
-   * when LanguageContext changes.
-   */
-
-  const text =
-    useMemo(
-      () =>
-        getPlannerTranslations(t),
-      [t]
-    );
-
-  /* =======================================================
-     TODAY
-     ======================================================= */
+  const text = useMemo(
+    () => getPlannerTranslations(t),
+    [t]
+  );
 
   const todayNumber =
     getDayOfYear();
 
   const tomorrowNumber =
-    getTomorrowDay(
-      todayNumber
-    );
-
-  const yesterdayNumber =
-    getYesterdayDay(
-      todayNumber
-    );
+    getTomorrowDay(todayNumber);
 
   const currentHour =
     new Date().getHours();
@@ -1160,86 +992,56 @@ export default function DailyPlanner() {
   const isNightTime =
     currentHour >= 18;
 
-  /* =======================================================
-     STORAGE
-     ======================================================= */
+  const [plannerData, setPlannerData] =
+    useState(() => loadPlannerData());
 
-  const [
-    plannerData,
-    setPlannerData,
-  ] = useState(() =>
-    loadPlannerData()
-  );
+  const [selectedDay, setSelectedDay] =
+    useState(null);
 
-  /* =======================================================
-     MODAL
-     ======================================================= */
+  const [selectedPlanId, setSelectedPlanId] =
+    useState(null);
 
-  const [
-    selectedDay,
-    setSelectedDay,
-  ] = useState(null);
+  const [taskInput, setTaskInput] =
+    useState("");
 
-  const [
-    selectedPlanId,
-    setSelectedPlanId,
-  ] = useState(null);
-
-  const [
-    taskInput,
-    setTaskInput,
-  ] = useState("");
-
-  const [
-    habitInput,
-    setHabitInput,
-  ] = useState("");
+  const [habitInput, setHabitInput] =
+    useState("");
 
   /* =======================================================
      SAVE
-     ======================================================= */
+  ======================================================= */
 
   useEffect(() => {
-    savePlannerData(
-      plannerData
-    );
+    savePlannerData(plannerData);
   }, [plannerData]);
 
   /* =======================================================
-     CROSS COMPONENT SYNC
-     ======================================================= */
+     SYNC
+  ======================================================= */
 
   useEffect(() => {
-    function handlePlannerUpdate(
-      event
-    ) {
+    function handlePlannerUpdate(event) {
       const incoming =
         event?.detail?.data;
 
       if (
         incoming &&
-        typeof incoming ===
-          "object"
+        typeof incoming === "object"
       ) {
         setPlannerData(
-          normalizeData(
-            incoming
-          )
+          normalizeData(incoming)
         );
       }
     }
 
     function handleStorage(event) {
       if (
-        event.key !==
-        STORAGE_KEY
+        event.key === STORAGE_KEY
       ) {
-        return;
+        setPlannerData(
+          loadPlannerData()
+        );
       }
-
-      setPlannerData(
-        loadPlannerData()
-      );
     }
 
     function handleFocus() {
@@ -1283,78 +1085,60 @@ export default function DailyPlanner() {
 
   /* =======================================================
      SELECTED DAY
-     ======================================================= */
+  ======================================================= */
 
-  const currentDayData =
-    useMemo(() => {
-      if (
-        selectedDay === null
-      ) {
-        return createEmptyDay();
-      }
+  const currentDayData = useMemo(() => {
+    if (selectedDay === null) {
+      return createEmptyDay();
+    }
 
-      return (
-        plannerData[
-          selectedDay
-        ] ||
-        createEmptyDay()
-      );
-    }, [
-      plannerData,
-      selectedDay,
-    ]);
+    return (
+      plannerData[selectedDay] ||
+      createEmptyDay()
+    );
+  }, [plannerData, selectedDay]);
 
   const plans =
-    currentDayData.plans ||
-    [];
+    currentDayData.plans || [];
 
   /* =======================================================
      SELECTED PLAN
-     ======================================================= */
+  ======================================================= */
 
-  const selectedPlan =
-    useMemo(() => {
-      if (!selectedPlanId) {
-        return null;
-      }
+  const selectedPlan = useMemo(() => {
+    if (!selectedPlanId) {
+      return null;
+    }
 
-      return (
-        plans.find(
-          (plan) =>
-            plan.id ===
-            selectedPlanId
-        ) || null
-      );
-    }, [
-      plans,
-      selectedPlanId,
-    ]);
+    return (
+      plans.find(
+        (plan) =>
+          plan.id === selectedPlanId
+      ) || null
+    );
+  }, [plans, selectedPlanId]);
 
   /* =======================================================
-     OPEN DAY
-     ======================================================= */
+     DAY
+  ======================================================= */
 
   function openDay(dayNumber) {
-    const safeDay =
-      Math.min(
-        Math.max(
-          Number(dayNumber),
-          1
-        ),
-        TOTAL_DAYS
-      );
-
-    setSelectedDay(
-      safeDay
+    const safeDay = Math.min(
+      Math.max(
+        Number(dayNumber),
+        1
+      ),
+      TOTAL_DAYS
     );
 
+    setSelectedDay(safeDay);
+
     const dayPlans =
-      plannerData[
-        safeDay
-      ]?.plans || [];
+      plannerData[safeDay]?.plans ||
+      [];
 
     setSelectedPlanId(
-      dayPlans.length > 0
+      dayPlans.length
         ? dayPlans[0].id
         : null
     );
@@ -1363,30 +1147,19 @@ export default function DailyPlanner() {
     setHabitInput("");
   }
 
-  /* =======================================================
-     CLOSE MODAL
-     ======================================================= */
-
   function closeModal() {
     setSelectedDay(null);
     setSelectedPlanId(null);
-
     setTaskInput("");
     setHabitInput("");
   }
-
-  /* =======================================================
-     NAVIGATION
-     ======================================================= */
 
   function goToToday() {
     openDay(todayNumber);
   }
 
   function goToTomorrow() {
-    openDay(
-      tomorrowNumber
-    );
+    openDay(tomorrowNumber);
   }
 
   function handleMainNavigation() {
@@ -1398,56 +1171,40 @@ export default function DailyPlanner() {
   }
 
   /* =======================================================
-     ADD PLAN
-     ======================================================= */
+     PLAN CRUD
+  ======================================================= */
 
   function addPlan() {
-    if (
-      selectedDay === null
-    ) {
-      return;
-    }
+    if (selectedDay === null) return;
 
     const newPlan =
       createEmptyPlan();
 
-    setPlannerData(
-      (previous) => {
-        const day =
-          previous[
-            selectedDay
-          ] ||
-          createEmptyDay();
+    setPlannerData((previous) => {
+      const day =
+        previous[selectedDay] ||
+        createEmptyDay();
 
-        return {
-          ...previous,
+      return {
+        ...previous,
 
-          [selectedDay]: {
-            ...day,
+        [selectedDay]: {
+          ...day,
 
-            plans: [
-              ...(day.plans ||
-                []),
-              newPlan,
-            ],
-          },
-        };
-      }
-    );
+          plans: [
+            ...(day.plans || []),
+            newPlan,
+          ],
+        },
+      };
+    });
 
     setSelectedPlanId(
       newPlan.id
     );
   }
 
-  /* =======================================================
-     UPDATE PLAN
-     ======================================================= */
-
-  function updatePlan(
-    field,
-    value
-  ) {
+  function updatePlan(field, value) {
     if (
       selectedDay === null ||
       !selectedPlanId
@@ -1455,54 +1212,32 @@ export default function DailyPlanner() {
       return;
     }
 
-    setPlannerData(
-      (previous) => {
-        const day =
-          previous[
-            selectedDay
-          ] ||
-          createEmptyDay();
+    setPlannerData((previous) => {
+      const day =
+        previous[selectedDay] ||
+        createEmptyDay();
 
-        const updatedPlans =
-          (
+      return {
+        ...previous,
+
+        [selectedDay]: {
+          ...day,
+
+          plans: (
             day.plans || []
-          ).map(
-            (plan) => {
-              if (
-                plan.id !==
-                selectedPlanId
-              ) {
-                return plan;
-              }
-
-              return {
-                ...plan,
-
-                [field]:
-                  value,
-
-                updatedAt:
-                  now(),
-              };
-            }
-          );
-
-        return {
-          ...previous,
-
-          [selectedDay]: {
-            ...day,
-            plans:
-              updatedPlans,
-          },
-        };
-      }
-    );
+          ).map((plan) =>
+            plan.id === selectedPlanId
+              ? {
+                  ...plan,
+                  [field]: value,
+                  updatedAt: now(),
+                }
+              : plan
+          ),
+        },
+      };
+    });
   }
-
-  /* =======================================================
-     SAVE PLAN
-     ======================================================= */
 
   function savePlan() {
     if (
@@ -1512,196 +1247,126 @@ export default function DailyPlanner() {
       return;
     }
 
-    setPlannerData(
-      (previous) => {
-        const day =
-          previous[
-            selectedDay
-          ] ||
-          createEmptyDay();
+    setPlannerData((previous) => {
+      const day =
+        previous[selectedDay] ||
+        createEmptyDay();
 
-        return {
-          ...previous,
+      return {
+        ...previous,
 
-          [selectedDay]: {
-            ...day,
+        [selectedDay]: {
+          ...day,
 
-            plans:
-              (
-                day.plans ||
-                []
-              ).map(
-                (plan) =>
-                  plan.id ===
-                  selectedPlanId
-                    ? {
-                        ...plan,
-                        updatedAt:
-                          now(),
-                      }
-                    : plan
-              ),
-          },
-        };
-      }
-    );
+          plans: (
+            day.plans || []
+          ).map((plan) =>
+            plan.id === selectedPlanId
+              ? {
+                  ...plan,
+                  updatedAt: now(),
+                }
+              : plan
+          ),
+        },
+      };
+    });
   }
 
-  /* =======================================================
-     DELETE PLAN
-     ======================================================= */
-
   function deletePlan(planId) {
-    if (
-      selectedDay === null
-    ) {
+    if (selectedDay === null) {
       return;
     }
 
     const remainingPlans =
       plans.filter(
         (plan) =>
-          plan.id !==
-          planId
+          plan.id !== planId
       );
 
-    setPlannerData(
-      (previous) => {
-        const day =
-          previous[
-            selectedDay
-          ] ||
-          createEmptyDay();
+    setPlannerData((previous) => {
+      const day =
+        previous[selectedDay] ||
+        createEmptyDay();
 
-        return {
-          ...previous,
+      return {
+        ...previous,
 
-          [selectedDay]: {
-            ...day,
+        [selectedDay]: {
+          ...day,
 
-            plans:
-              (
-                day.plans ||
-                []
-              ).filter(
-                (plan) =>
-                  plan.id !==
-                  planId
-              ),
-          },
-        };
-      }
-    );
+          plans: (
+            day.plans || []
+          ).filter(
+            (plan) =>
+              plan.id !== planId
+          ),
+        },
+      };
+    });
 
     if (
-      selectedPlanId ===
-      planId
+      selectedPlanId === planId
     ) {
       setSelectedPlanId(
-        remainingPlans.length >
-          0
-          ? remainingPlans[0]
-              .id
+        remainingPlans.length
+          ? remainingPlans[0].id
           : null
       );
     }
   }
 
   /* =======================================================
-     ADD TASK
-     ======================================================= */
+     TASKS
+  ======================================================= */
 
   function addTask() {
     const value =
       taskInput.trim();
 
-    if (
-      !value ||
-      !selectedPlan
-    ) {
+    if (!value || !selectedPlan) {
       return;
     }
 
-    const task =
-      createTask(value);
-
-    updatePlan(
-      "tasks",
-      [
-        ...(selectedPlan.tasks ||
-          []),
-        task,
-      ]
-    );
+    updatePlan("tasks", [
+      ...(selectedPlan.tasks || []),
+      createTask(value),
+    ]);
 
     setTaskInput("");
   }
-
-  /* =======================================================
-     ADD HABIT
-     ======================================================= */
 
   function addHabit() {
     const value =
       habitInput.trim();
 
-    if (
-      !value ||
-      !selectedPlan
-    ) {
+    if (!value || !selectedPlan) {
       return;
     }
 
-    const habit =
-      createHabit(value);
-
-    updatePlan(
-      "habits",
-      [
-        ...(selectedPlan.habits ||
-          []),
-        habit,
-      ]
-    );
+    updatePlan("habits", [
+      ...(selectedPlan.habits || []),
+      createHabit(value),
+    ]);
 
     setHabitInput("");
   }
 
-  /* =======================================================
-     TOGGLE ITEM
-     ======================================================= */
-
-  function toggleItem(
-    type,
-    itemId
-  ) {
-    if (!selectedPlan) {
-      return;
-    }
+  function toggleItem(type, itemId) {
+    if (!selectedPlan) return;
 
     const updatedItems =
       (
-        selectedPlan[type] ||
-        []
-      ).map(
-        (item) => {
-          if (
-            item.id !==
-            itemId
-          ) {
-            return item;
-          }
-
-          return {
-            ...item,
-
-            completed:
-              !item.completed,
-
-            updatedAt:
-              now(),
-          };
-        }
+        selectedPlan[type] || []
+      ).map((item) =>
+        item.id === itemId
+          ? {
+              ...item,
+              completed:
+                !item.completed,
+              updatedAt: now(),
+            }
+          : item
       );
 
     updatePlan(
@@ -1710,42 +1375,22 @@ export default function DailyPlanner() {
     );
   }
 
-  /* =======================================================
-     DELETE ITEM
-     ======================================================= */
+  function deleteItem(type, itemId) {
+    if (!selectedPlan) return;
 
-  function deleteItem(
-    type,
-    itemId
-  ) {
-    if (!selectedPlan) {
-      return;
-    }
-
-    const updatedItems =
+    updatePlan(
+      type,
       (
-        selectedPlan[type] ||
-        []
+        selectedPlan[type] || []
       ).filter(
         (item) =>
-          item.id !==
-          itemId
-      );
-
-    updatePlan(
-      type,
-      updatedItems
+          item.id !== itemId
+      )
     );
   }
 
-  /* =======================================================
-     COMPLETE PLAN
-     ======================================================= */
-
   function togglePlanCompleted() {
-    if (!selectedPlan) {
-      return;
-    }
+    if (!selectedPlan) return;
 
     updatePlan(
       "completed",
@@ -1755,36 +1400,31 @@ export default function DailyPlanner() {
 
   /* =======================================================
      YEAR DAYS
-     ======================================================= */
+  ======================================================= */
 
-  const yearDays =
-    useMemo(
-      () =>
-        Array.from(
-          {
-            length:
-              TOTAL_DAYS,
-          },
-          (_, index) =>
-            index + 1
-        ),
-      []
-    );
+  const yearDays = useMemo(
+    () =>
+      Array.from(
+        { length: TOTAL_DAYS },
+        (_, index) => index + 1
+      ),
+    []
+  );
 
   /* =======================================================
      RENDER
-     ======================================================= */
+  ======================================================= */
 
   return (
     <div className="daily-planner-page">
 
-      {/* =================================================
-          HEADER
-          ================================================= */}
+      {/* ===================================================
+          PAGE HEADER
+      =================================================== */}
 
       <header className="page-header">
 
-        <div>
+        <div className="page-header-content">
           <p className="eyebrow">
             {text.eyebrow}
           </p>
@@ -1801,6 +1441,7 @@ export default function DailyPlanner() {
         <div className="quick-day-actions">
 
           <button
+            type="button"
             className="today-jump-button"
             onClick={
               handleMainNavigation
@@ -1814,19 +1455,17 @@ export default function DailyPlanner() {
           </button>
 
           <button
+            type="button"
             className="secondary-day-button"
-            onClick={
-              goToToday
-            }
+            onClick={goToToday}
           >
             {text.today}
           </button>
 
           <button
+            type="button"
             className="secondary-day-button"
-            onClick={
-              goToTomorrow
-            }
+            onClick={goToTomorrow}
           >
             {text.tomorrow}
           </button>
@@ -1836,12 +1475,11 @@ export default function DailyPlanner() {
         {isNightTime && (
           <div className="tomorrow-planning-notice">
 
-            <span>
+            <span className="notice-icon">
               🌙
             </span>
 
             <div>
-
               <strong>
                 {text.tomorrowMode}
               </strong>
@@ -1849,7 +1487,6 @@ export default function DailyPlanner() {
               <p>
                 {text.tomorrowMessage}
               </p>
-
             </div>
 
           </div>
@@ -1857,16 +1494,15 @@ export default function DailyPlanner() {
 
       </header>
 
-      {/* =================================================
+      {/* ===================================================
           YEAR PLANNER
-          ================================================= */}
+      =================================================== */}
 
       <main className="dashboard-card large-card">
 
         <div className="section-header">
 
           <div>
-
             <p className="eyebrow">
               {text.planning}
             </p>
@@ -1874,41 +1510,32 @@ export default function DailyPlanner() {
             <h2>
               {text.yearPlanner}
             </h2>
-
           </div>
 
-          <span>
+          <span className="year-count">
             {text.days365}
           </span>
 
         </div>
-
-        {/* TODAY INFO */}
 
         <div className="today-info-bar">
 
           <span className="today-live-dot" />
 
           <div>
-
             <strong>
               {text.today}
             </strong>
 
             <span>
-
               {text.day}{" "}
-
               {todayNumber}
-
               {" · "}
-
               {
                 getEthiopianDate(
                   todayNumber
                 ).day
               }{" "}
-
               {
                 getMonthName(
                   t,
@@ -1917,14 +1544,10 @@ export default function DailyPlanner() {
                   ).monthIndex
                 )
               }
-
             </span>
-
           </div>
 
         </div>
-
-        {/* YEAR TRACKER */}
 
         <div className="year-tracker">
 
@@ -1947,12 +1570,8 @@ export default function DailyPlanner() {
                     monthIndex
                   )
                   .reduce(
-                    (
-                      sum,
-                      value
-                    ) =>
-                      sum +
-                      value,
+                    (sum, value) =>
+                      sum + value,
                     0
                   ) + 1;
 
@@ -1967,10 +1586,7 @@ export default function DailyPlanner() {
                     length:
                       monthDays,
                   },
-                  (
-                    _,
-                    index
-                  ) =>
+                  (_, index) =>
                     monthStart +
                     index
                 );
@@ -1984,7 +1600,6 @@ export default function DailyPlanner() {
                   <div className="month-title">
 
                     <div>
-
                       <h3>
                         {monthName}
                       </h3>
@@ -1993,7 +1608,6 @@ export default function DailyPlanner() {
                         {monthDays}{" "}
                         {text.days}
                       </span>
-
                     </div>
 
                   </div>
@@ -2001,9 +1615,7 @@ export default function DailyPlanner() {
                   <div className="days-grid">
 
                     {days.map(
-                      (
-                        dayNumber
-                      ) => {
+                      (dayNumber) => {
 
                         const day =
                           plannerData[
@@ -2021,10 +1633,10 @@ export default function DailyPlanner() {
                         const totalItems =
                           dayPlans.reduce(
                             (
-                              sum,
+                              total,
                               plan
                             ) =>
-                              sum +
+                              total +
                               (
                                 plan.tasks ||
                                 []
@@ -2039,10 +1651,10 @@ export default function DailyPlanner() {
                         const completedItems =
                           dayPlans.reduce(
                             (
-                              sum,
+                              total,
                               plan
                             ) =>
-                              sum +
+                              total +
                               (
                                 plan.tasks ||
                                 []
@@ -2071,8 +1683,7 @@ export default function DailyPlanner() {
                           selectedDay;
 
                         const completed =
-                          totalItems >
-                            0 &&
+                          totalItems > 0 &&
                           completedItems ===
                             totalItems;
 
@@ -2084,33 +1695,24 @@ export default function DailyPlanner() {
                             }
                             className={[
                               "day-box",
-
                               hasData
                                 ? "has-data"
                                 : "",
-
                               isToday
                                 ? "today-day"
                                 : "",
-
                               isTomorrow
                                 ? "tomorrow-day"
                                 : "",
-
                               isSelected
                                 ? "selected"
                                 : "",
-
                               completed
                                 ? "day-completed"
                                 : "",
                             ]
-                              .filter(
-                                Boolean
-                              )
-                              .join(
-                                " "
-                              )}
+                              .filter(Boolean)
+                              .join(" ")}
                             onClick={() =>
                               openDay(
                                 dayNumber
@@ -2152,28 +1754,20 @@ export default function DailyPlanner() {
 
                             {hasData && (
                               <span className="day-indicators">
-
                                 <span className="task-dot">
                                   {
                                     dayPlans.length
                                   }
                                 </span>
-
                               </span>
                             )}
 
-                            {totalItems >
-                              0 && (
-                                <span className="day-progress">
-                                  {
-                                    completedItems
-                                  }
-                                  /
-                                  {
-                                    totalItems
-                                  }
-                                </span>
-                              )}
+                            {totalItems > 0 && (
+                              <span className="day-progress">
+                                {completedItems}/
+                                {totalItems}
+                              </span>
+                            )}
 
                           </button>
                         );
@@ -2191,42 +1785,34 @@ export default function DailyPlanner() {
 
       </main>
 
-      {/* =================================================
-          DAY MODAL
-          ================================================= */}
+      {/* ===================================================
+          MODAL
+      =================================================== */}
 
       {selectedDay !== null && (
-
         <div
           className="day-modal-overlay"
-          onMouseDown={(
-            event
-          ) => {
-
+          onMouseDown={(event) => {
             if (
               event.target ===
               event.currentTarget
             ) {
               closeModal();
             }
-
           }}
         >
 
           <div className="day-modal">
 
-            {/* =================================================
-                MODAL HEADER
-                ================================================= */}
+            {/* MODAL HEADER */}
 
             <header className="day-modal-header">
 
-              <div>
+              <div className="modal-header-main">
 
                 <div className="modal-day-label">
 
                   <p className="eyebrow">
-
                     {selectedDay ===
                     todayNumber
                       ? text.today.toUpperCase()
@@ -2234,7 +1820,6 @@ export default function DailyPlanner() {
                           tomorrowNumber
                         ? text.tomorrow.toUpperCase()
                         : `${text.day} ${selectedDay}`}
-
                   </p>
 
                   {selectedDay ===
@@ -2256,13 +1841,11 @@ export default function DailyPlanner() {
                 </div>
 
                 <h2>
-
                   {
                     getEthiopianDate(
                       selectedDay
                     ).day
                   }{" "}
-
                   {
                     getMonthName(
                       t,
@@ -2271,19 +1854,14 @@ export default function DailyPlanner() {
                       ).monthIndex
                     )
                   }
-
                 </h2>
 
                 <p>
-
                   {plans.length}{" "}
-
                   {plans.length === 1
                     ? text.plan
                     : text.plans}{" "}
-
                   {text.scheduled}
-
                 </p>
 
               </div>
@@ -2291,9 +1869,7 @@ export default function DailyPlanner() {
               <button
                 type="button"
                 className="modal-close-button"
-                onClick={
-                  closeModal
-                }
+                onClick={closeModal}
                 aria-label={
                   text.close
                 }
@@ -2303,9 +1879,7 @@ export default function DailyPlanner() {
 
             </header>
 
-            {/* =================================================
-                DAY NAVIGATION
-                ================================================= */}
+            {/* NAVIGATION */}
 
             <div className="modal-day-navigation">
 
@@ -2319,23 +1893,19 @@ export default function DailyPlanner() {
                   )
                 }
               >
-                {text.previous}
+                ← {text.previous}
               </button>
 
               <button
                 type="button"
-                onClick={
-                  goToToday
-                }
+                onClick={goToToday}
               >
                 {text.today}
               </button>
 
               <button
                 type="button"
-                onClick={
-                  goToTomorrow
-                }
+                onClick={goToTomorrow}
               >
                 {text.tomorrow} →
               </button>
@@ -2343,939 +1913,727 @@ export default function DailyPlanner() {
             </div>
 
             {/* =================================================
-                PLANS OVERVIEW
-                ================================================= */}
+                WORKSPACE
+            ================================================= */}
 
-            <section className="plans-overview">
+            <div className="planner-workspace">
 
-              <div className="plans-overview-header">
+              {/* ===============================================
+                  LEFT: PLANS
+              =============================================== */}
 
-                <div>
+              <aside className="plans-sidebar">
 
-                  <p className="eyebrow">
-                    {text.dailyPlans}
-                  </p>
+                <div className="plans-overview-header">
 
-                  <h3>
+                  <div>
+                    <p className="eyebrow">
+                      {text.dailyPlans}
+                    </p>
 
-                    {plans.length}{" "}
-
-                    {plans.length ===
-                    1
-                      ? text.plan
-                      : text.plans}
-
-                  </h3>
-
-                </div>
-
-                <button
-                  type="button"
-                  className="add-plan-button"
-                  onClick={
-                    addPlan
-                  }
-                >
-                  {text.addPlan}
-                </button>
-
-              </div>
-
-              {plans.length ===
-              0 ? (
-
-                <div className="plans-empty-state">
-
-                  <div className="plans-empty-icon">
-                    +
+                    <h3>
+                      {plans.length}{" "}
+                      {plans.length === 1
+                        ? text.plan
+                        : text.plans}
+                    </h3>
                   </div>
-
-                  <h3>
-                    {text.noPlan}
-                  </h3>
-
-                  <p>
-                    {
-                      text.createFirstPlan
-                    }
-                  </p>
-
-                </div>
-
-              ) : (
-
-                <div className="plans-list">
-
-                  {plans.map(
-                    (
-                      plan,
-                      index
-                    ) => (
-
-                      <div
-                        className={[
-                          "plan-card",
-
-                          selectedPlanId ===
-                          plan.id
-                            ? "active"
-                            : "",
-                        ]
-                          .filter(
-                            Boolean
-                          )
-                          .join(
-                            " "
-                          )}
-                        key={
-                          plan.id
-                        }
-                      >
-
-                        <button
-                          type="button"
-                          className="plan-card-main"
-                          onClick={() =>
-                            setSelectedPlanId(
-                              plan.id
-                            )
-                          }
-                        >
-
-                          <span className="plan-number">
-                            {index + 1}
-                          </span>
-
-                          <div className="plan-card-content">
-
-                            <div className="plan-card-title-row">
-
-                              <h4>
-                                {
-                                  plan.title ||
-                                  text.untitledPlan
-                                }
-                              </h4>
-
-                              <span className="plan-progress-badge">
-
-                                {plan.completed
-                                  ? text.done
-                                  : text.active}
-
-                              </span>
-
-                            </div>
-
-                            <span className="plan-card-time">
-
-                              🕐{" "}
-
-                              {
-                                getTimeRange(
-                                  plan,
-                                  text
-                                )
-                              }
-
-                            </span>
-
-                            <span className="plan-card-meta">
-
-                              ✓{" "}
-
-                              {
-                                (
-                                  plan.tasks ||
-                                  []
-                                ).length
-                              }{" "}
-
-                              {text.tasks}
-
-                              {" • "}
-
-                              ↻{" "}
-
-                              {
-                                (
-                                  plan.habits ||
-                                  []
-                                ).length
-                              }{" "}
-
-                              {text.habits}
-
-                            </span>
-
-                          </div>
-
-                        </button>
-
-                        <button
-                          type="button"
-                          className="plan-delete-button"
-                          onClick={() =>
-                            deletePlan(
-                              plan.id
-                            )
-                          }
-                          aria-label={
-                            text.deletePlanAria
-                          }
-                        >
-                          ×
-                        </button>
-
-                      </div>
-
-                    )
-                  )}
-
-                </div>
-
-              )}
-
-            </section>
-
-            {/* =================================================
-                MODAL BODY
-                ================================================= */}
-
-            <div className="day-modal-body">
-
-              {!selectedPlan ? (
-
-                <div className="no-plan-details">
-
-                  <div className="no-plan-icon">
-                    +
-                  </div>
-
-                  <h3>
-                    {text.noDetails}
-                  </h3>
-
-                  <p>
-                    {
-                      text.noDetailsDescription
-                    }
-                  </p>
 
                   <button
                     type="button"
-                    className="primary-button"
-                    onClick={
-                      addPlan
-                    }
+                    className="add-plan-button"
+                    onClick={addPlan}
                   >
-                    {text.createPlan}
+                    {text.addPlan}
                   </button>
 
                 </div>
 
-              ) : (
+                {plans.length === 0 ? (
+                  <div className="plans-empty-state">
 
-                <>
-
-                  {/* =================================================
-                      PLAN DETAILS
-                      ================================================= */}
-
-                  <section className="planner-section">
-
-                    <div className="planner-section-heading">
-
-                      <div className="section-icon">
-                        📝
-                      </div>
-
-                      <div>
-
-                        <h3>
-                          {
-                            text.planDetails
-                          }
-                        </h3>
-
-                        <p>
-                          {
-                            text.planDetailsDescription
-                          }
-                        </p>
-
-                      </div>
-
+                    <div className="plans-empty-icon">
+                      +
                     </div>
 
-                    <div className="planner-form-grid">
+                    <h3>
+                      {text.noPlan}
+                    </h3>
 
-                      {/* TITLE */}
-
-                      <div className="form-group full-width">
-
-                        <label>
-                          {
-                            text.planTitle
-                          }
-                        </label>
-
-                        <input
-                          value={
-                            selectedPlan.title ||
-                            ""
-                          }
-                          onChange={(
-                            event
-                          ) =>
-                            updatePlan(
-                              "title",
-                              event
-                                .target
-                                .value
-                            )
-                          }
-                          placeholder={
-                            text.titlePlaceholder
-                          }
-                        />
-
-                      </div>
-
-                      {/* START TIME */}
-
-                      <div className="form-group">
-
-                        <label>
-                          {
-                            text.startTime
-                          }
-                        </label>
-
-                        <input
-                          type="time"
-                          value={
-                            selectedPlan.startTime ||
-                            ""
-                          }
-                          onChange={(
-                            event
-                          ) =>
-                            updatePlan(
-                              "startTime",
-                              event
-                                .target
-                                .value
-                            )
-                          }
-                        />
-
-                        {selectedPlan.startTime && (
-                          <small className="time-preview">
-
-                            {
-                              text.startsAt
-                            }{" "}
-
-                            {
-                              formatTime(
-                                selectedPlan.startTime
-                              )
-                            }
-
-                          </small>
-                        )}
-
-                      </div>
-
-                      {/* END TIME */}
-
-                      <div className="form-group">
-
-                        <label>
-                          {
-                            text.finishTime
-                          }
-                        </label>
-
-                        <input
-                          type="time"
-                          value={
-                            selectedPlan.endTime ||
-                            ""
-                          }
-                          onChange={(
-                            event
-                          ) =>
-                            updatePlan(
-                              "endTime",
-                              event
-                                .target
-                                .value
-                            )
-                          }
-                        />
-
-                        {selectedPlan.endTime && (
-                          <small className="time-preview">
-
-                            {
-                              text.finishesAt
-                            }{" "}
-
-                            {
-                              formatTime(
-                                selectedPlan.endTime
-                              )
-                            }
-
-                          </small>
-                        )}
-
-                      </div>
-
-                      {/* PRIORITY */}
-
-                      <div className="form-group">
-
-                        <label>
-                          {
-                            text.priority
-                          }
-                        </label>
-
-                        <select
-                          value={
-                            selectedPlan.priority ||
-                            "Medium"
-                          }
-                          onChange={(
-                            event
-                          ) =>
-                            updatePlan(
-                              "priority",
-                              event
-                                .target
-                                .value
-                            )
-                          }
-                        >
-
-                          <option value="Low">
-                            {text.low}
-                          </option>
-
-                          <option value="Medium">
-                            {text.medium}
-                          </option>
-
-                          <option value="High">
-                            {text.high}
-                          </option>
-
-                          <option value="Critical">
-                            {text.critical}
-                          </option>
-
-                        </select>
-
-                      </div>
-
-                      {/* LOCATION */}
-
-                      <div className="form-group">
-
-                        <label>
-                          {
-                            text.location
-                          }
-                        </label>
-
-                        <input
-                          value={
-                            selectedPlan.location ||
-                            ""
-                          }
-                          onChange={(
-                            event
-                          ) =>
-                            updatePlan(
-                              "location",
-                              event
-                                .target
-                                .value
-                            )
-                          }
-                          placeholder={
-                            text.locationPlaceholder
-                          }
-                        />
-
-                      </div>
-
-                      {/* NOTES */}
-
-                      <div className="form-group full-width">
-
-                        <label>
-                          {text.notes}
-                        </label>
-
-                        <textarea
-                          value={
-                            selectedPlan.notes ||
-                            ""
-                          }
-                          onChange={(
-                            event
-                          ) =>
-                            updatePlan(
-                              "notes",
-                              event
-                                .target
-                                .value
-                            )
-                          }
-                          placeholder={
-                            text.notesPlaceholder
-                          }
-                        />
-
-                      </div>
-
-                    </div>
-
-                    {(selectedPlan.startTime ||
-                      selectedPlan.endTime) && (
-
-                      <div className="plan-time-summary">
-
-                        <span>
-                          🕐{" "}
-                          {
-                            text.scheduledTime
-                          }
-                        </span>
-
-                        <strong>
-                          {
-                            getTimeRange(
-                              selectedPlan,
-                              text
-                            )
-                          }
-                        </strong>
-
-                      </div>
-
-                    )}
+                    <p>
+                      {text.createFirstPlan}
+                    </p>
 
                     <button
                       type="button"
-                      className="primary-button save-plan-button"
-                      onClick={
-                        savePlan
-                      }
+                      className="primary-button"
+                      onClick={addPlan}
                     >
-                      {
-                        text.savePlan
-                      }
+                      {text.createPlan}
                     </button>
 
-                  </section>
+                  </div>
+                ) : (
+                  <div className="plans-list">
 
-                  {/* =================================================
-                      TASKS
-                      ================================================= */}
+                    {plans.map(
+                      (plan, index) => (
+                        <div
+                          className={[
+                            "plan-card",
+                            selectedPlanId ===
+                            plan.id
+                              ? "active"
+                              : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" ")}
+                          key={plan.id}
+                        >
 
-                  <section className="planner-section">
+                          <button
+                            type="button"
+                            className="plan-card-main"
+                            onClick={() =>
+                              setSelectedPlanId(
+                                plan.id
+                              )
+                            }
+                          >
 
-                    <div className="planner-section-heading">
+                            <span className="plan-number">
+                              {index + 1}
+                            </span>
 
-                      <div className="section-icon task-icon">
-                        ✓
-                      </div>
+                            <div className="plan-card-content">
 
-                      <div>
+                              <div className="plan-card-title-row">
 
-                        <div className="heading-with-count">
+                                <h4>
+                                  {
+                                    plan.title ||
+                                    text.untitledPlan
+                                  }
+                                </h4>
 
+                                <span className="plan-progress-badge">
+                                  {plan.completed
+                                    ? text.done
+                                    : text.active}
+                                </span>
+
+                              </div>
+
+                              <span className="plan-card-time">
+                                🕐{" "}
+                                {
+                                  getTimeRange(
+                                    plan,
+                                    text
+                                  )
+                                }
+                              </span>
+
+                              <span className="plan-card-meta">
+                                ✓{" "}
+                                {
+                                  (
+                                    plan.tasks ||
+                                    []
+                                  ).length
+                                }{" "}
+                                {text.tasks}
+                                {" • "}
+                                ↻{" "}
+                                {
+                                  (
+                                    plan.habits ||
+                                    []
+                                  ).length
+                                }{" "}
+                                {text.habits}
+                              </span>
+
+                            </div>
+
+                          </button>
+
+                          <button
+                            type="button"
+                            className="plan-delete-button"
+                            onClick={() =>
+                              deletePlan(
+                                plan.id
+                              )
+                            }
+                            aria-label={
+                              text.deletePlanAria
+                            }
+                          >
+                            ×
+                          </button>
+
+                        </div>
+                      )
+                    )}
+
+                  </div>
+                )}
+
+              </aside>
+
+              {/* ===============================================
+                  RIGHT: EDITOR
+              =============================================== */}
+
+              <section className="plan-editor">
+
+                {!selectedPlan ? (
+                  <div className="no-plan-details">
+
+                    <div className="no-plan-icon">
+                      +
+                    </div>
+
+                    <h3>
+                      {text.noDetails}
+                    </h3>
+
+                    <p>
+                      {
+                        text.noDetailsDescription
+                      }
+                    </p>
+
+                    <button
+                      type="button"
+                      className="primary-button"
+                      onClick={addPlan}
+                    >
+                      {text.createPlan}
+                    </button>
+
+                  </div>
+                ) : (
+                  <>
+
+                    {/* PLAN DETAILS */}
+
+                    <section className="planner-section">
+
+                      <div className="planner-section-heading">
+
+                        <div className="section-icon">
+                          📝
+                        </div>
+
+                        <div>
                           <h3>
-                            {text.tasks}
+                            {text.planDetails}
                           </h3>
 
-                          <span>
+                          <p>
                             {
-                              (
-                                selectedPlan.tasks ||
-                                []
-                              ).length
+                              text.planDetailsDescription
                             }
-                          </span>
-
+                          </p>
                         </div>
-
-                        <p>
-                          {
-                            text.specificActions
-                          }
-                        </p>
 
                       </div>
 
-                    </div>
+                      <div className="planner-form-grid">
 
-                    <div className="item-add-row">
+                        <div className="form-group full-width">
+                          <label>
+                            {text.planTitle}
+                          </label>
 
-                      <input
-                        value={
-                          taskInput
-                        }
-                        onChange={(
-                          event
-                        ) =>
-                          setTaskInput(
-                            event
-                              .target
-                              .value
-                          )
-                        }
-                        onKeyDown={(
-                          event
-                        ) => {
-
-                          if (
-                            event.key ===
-                            "Enter"
-                          ) {
-                            event.preventDefault();
-                            addTask();
-                          }
-
-                        }}
-                        placeholder={
-                          text.taskPlaceholder
-                        }
-                      />
-
-                      <button
-                        type="button"
-                        className="add-button"
-                        onClick={
-                          addTask
-                        }
-                      >
-                        {
-                          text.addTask
-                        }
-                      </button>
-
-                    </div>
-
-                    <div className="modal-item-list">
-
-                      {(
-                        selectedPlan.tasks ||
-                        []
-                      ).length ===
-                      0 ? (
-
-                        <div className="modal-empty">
-                          {
-                            text.noTasks
-                          }
+                          <input
+                            value={
+                              selectedPlan.title ||
+                              ""
+                            }
+                            onChange={(event) =>
+                              updatePlan(
+                                "title",
+                                event.target.value
+                              )
+                            }
+                            placeholder={
+                              text.titlePlaceholder
+                            }
+                          />
                         </div>
 
-                      ) : (
+                        <div className="form-group">
+                          <label>
+                            {text.startTime}
+                          </label>
 
-                        selectedPlan.tasks.map(
-                          (
-                            task
-                          ) => (
+                          <input
+                            type="time"
+                            value={
+                              selectedPlan.startTime ||
+                              ""
+                            }
+                            onChange={(event) =>
+                              updatePlan(
+                                "startTime",
+                                event.target.value
+                              )
+                            }
+                          />
 
-                            <div
-                              className={[
-                                "modal-item",
-
-                                task.completed
-                                  ? "completed"
-                                  : "",
-                              ]
-                                .filter(
-                                  Boolean
+                          {selectedPlan.startTime && (
+                            <small className="time-preview">
+                              {text.startsAt}{" "}
+                              {
+                                formatTime(
+                                  selectedPlan.startTime
                                 )
-                                .join(
-                                  " "
-                                )}
-                              key={
-                                task.id
                               }
-                            >
+                            </small>
+                          )}
+                        </div>
 
-                              <button
-                                type="button"
+                        <div className="form-group">
+                          <label>
+                            {text.finishTime}
+                          </label>
+
+                          <input
+                            type="time"
+                            value={
+                              selectedPlan.endTime ||
+                              ""
+                            }
+                            onChange={(event) =>
+                              updatePlan(
+                                "endTime",
+                                event.target.value
+                              )
+                            }
+                          />
+
+                          {selectedPlan.endTime && (
+                            <small className="time-preview">
+                              {text.finishesAt}{" "}
+                              {
+                                formatTime(
+                                  selectedPlan.endTime
+                                )
+                              }
+                            </small>
+                          )}
+                        </div>
+
+                        <div className="form-group">
+                          <label>
+                            {text.priority}
+                          </label>
+
+                          <select
+                            value={
+                              selectedPlan.priority ||
+                              "Medium"
+                            }
+                            onChange={(event) =>
+                              updatePlan(
+                                "priority",
+                                event.target.value
+                              )
+                            }
+                          >
+                            <option value="Low">
+                              {text.low}
+                            </option>
+
+                            <option value="Medium">
+                              {text.medium}
+                            </option>
+
+                            <option value="High">
+                              {text.high}
+                            </option>
+
+                            <option value="Critical">
+                              {text.critical}
+                            </option>
+                          </select>
+                        </div>
+
+                        <div className="form-group">
+                          <label>
+                            {text.location}
+                          </label>
+
+                          <input
+                            value={
+                              selectedPlan.location ||
+                              ""
+                            }
+                            onChange={(event) =>
+                              updatePlan(
+                                "location",
+                                event.target.value
+                              )
+                            }
+                            placeholder={
+                              text.locationPlaceholder
+                            }
+                          />
+                        </div>
+
+                        <div className="form-group full-width">
+                          <label>
+                            {text.notes}
+                          </label>
+
+                          <textarea
+                            value={
+                              selectedPlan.notes ||
+                              ""
+                            }
+                            onChange={(event) =>
+                              updatePlan(
+                                "notes",
+                                event.target.value
+                              )
+                            }
+                            placeholder={
+                              text.notesPlaceholder
+                            }
+                          />
+                        </div>
+
+                      </div>
+
+                      {(selectedPlan.startTime ||
+                        selectedPlan.endTime) && (
+                        <div className="plan-time-summary">
+
+                          <span>
+                            🕐{" "}
+                            {text.scheduledTime}
+                          </span>
+
+                          <strong>
+                            {
+                              getTimeRange(
+                                selectedPlan,
+                                text
+                              )
+                            }
+                          </strong>
+
+                        </div>
+                      )}
+
+                    </section>
+
+                    {/* TASKS */}
+
+                    <section className="planner-section">
+
+                      <div className="planner-section-heading">
+
+                        <div className="section-icon task-icon">
+                          ✓
+                        </div>
+
+                        <div>
+                          <div className="heading-with-count">
+
+                            <h3>
+                              {text.tasks}
+                            </h3>
+
+                            <span>
+                              {
+                                (
+                                  selectedPlan.tasks ||
+                                  []
+                                ).length
+                              }
+                            </span>
+
+                          </div>
+
+                          <p>
+                            {
+                              text.specificActions
+                            }
+                          </p>
+                        </div>
+
+                      </div>
+
+                      <div className="item-add-row">
+
+                        <input
+                          value={taskInput}
+                          onChange={(event) =>
+                            setTaskInput(
+                              event.target.value
+                            )
+                          }
+                          onKeyDown={(event) => {
+                            if (
+                              event.key ===
+                              "Enter"
+                            ) {
+                              event.preventDefault();
+                              addTask();
+                            }
+                          }}
+                          placeholder={
+                            text.taskPlaceholder
+                          }
+                        />
+
+                        <button
+                          type="button"
+                          className="add-button"
+                          onClick={addTask}
+                        >
+                          {text.addTask}
+                        </button>
+
+                      </div>
+
+                      <div className="modal-item-list">
+
+                        {(
+                          selectedPlan.tasks ||
+                          []
+                        ).length === 0 ? (
+                          <div className="modal-empty">
+                            {text.noTasks}
+                          </div>
+                        ) : (
+                          selectedPlan.tasks.map(
+                            (task) => (
+                              <div
                                 className={[
-                                  "modal-check",
-
+                                  "modal-item",
                                   task.completed
-                                    ? "checked"
+                                    ? "completed"
                                     : "",
                                 ]
-                                  .filter(
-                                    Boolean
-                                  )
-                                  .join(
-                                    " "
-                                  )}
-                                onClick={() =>
-                                  toggleItem(
-                                    "tasks",
-                                    task.id
-                                  )
-                                }
+                                  .filter(Boolean)
+                                  .join(" ")}
+                                key={task.id}
                               >
-                                {task.completed
-                                  ? "✓"
-                                  : ""}
-                              </button>
 
-                              <span>
-                                {
-                                  task.text
-                                }
-                              </span>
+                                <button
+                                  type="button"
+                                  className={[
+                                    "modal-check",
+                                    task.completed
+                                      ? "checked"
+                                      : "",
+                                  ]
+                                    .filter(Boolean)
+                                    .join(" ")}
+                                  onClick={() =>
+                                    toggleItem(
+                                      "tasks",
+                                      task.id
+                                    )
+                                  }
+                                >
+                                  {task.completed
+                                    ? "✓"
+                                    : ""}
+                                </button>
 
-                              <button
-                                type="button"
-                                className="modal-delete"
-                                onClick={() =>
-                                  deleteItem(
-                                    "tasks",
-                                    task.id
-                                  )
-                                }
-                                aria-label={
-                                  text.deleteTask
-                                }
-                              >
-                                ×
-                              </button>
+                                <span>
+                                  {task.text}
+                                </span>
 
-                            </div>
+                                <button
+                                  type="button"
+                                  className="modal-delete"
+                                  onClick={() =>
+                                    deleteItem(
+                                      "tasks",
+                                      task.id
+                                    )
+                                  }
+                                  aria-label={
+                                    text.deleteTask
+                                  }
+                                >
+                                  ×
+                                </button>
 
+                              </div>
+                            )
                           )
-                        )
-
-                      )}
-
-                    </div>
-
-                  </section>
-
-                  {/* =================================================
-                      HABITS
-                      ================================================= */}
-
-                  <section className="planner-section">
-
-                    <div className="planner-section-heading">
-
-                      <div className="section-icon habit-icon">
-                        ↻
-                      </div>
-
-                      <div>
-
-                        <div className="heading-with-count">
-
-                          <h3>
-                            {text.habits}
-                          </h3>
-
-                          <span>
-                            {
-                              (
-                                selectedPlan.habits ||
-                                []
-                              ).length
-                            }
-                          </span>
-
-                        </div>
-
-                        <p>
-                          {
-                            text.habitsDescription
-                          }
-                        </p>
+                        )}
 
                       </div>
 
-                    </div>
+                    </section>
 
-                    <div className="item-add-row">
+                    {/* HABITS */}
 
-                      <input
-                        value={
-                          habitInput
-                        }
-                        onChange={(
-                          event
-                        ) =>
-                          setHabitInput(
-                            event
-                              .target
-                              .value
-                          )
-                        }
-                        onKeyDown={(
-                          event
-                        ) => {
+                    <section className="planner-section">
 
-                          if (
-                            event.key ===
-                            "Enter"
-                          ) {
-                            event.preventDefault();
-                            addHabit();
-                          }
+                      <div className="planner-section-heading">
 
-                        }}
-                        placeholder={
-                          text.habitPlaceholder
-                        }
-                      />
-
-                      <button
-                        type="button"
-                        className="add-button"
-                        onClick={
-                          addHabit
-                        }
-                      >
-                        {
-                          text.addHabit
-                        }
-                      </button>
-
-                    </div>
-
-                    <div className="modal-item-list">
-
-                      {(
-                        selectedPlan.habits ||
-                        []
-                      ).length ===
-                      0 ? (
-
-                        <div className="modal-empty">
-                          {
-                            text.noHabits
-                          }
+                        <div className="section-icon habit-icon">
+                          ↻
                         </div>
 
-                      ) : (
+                        <div>
+                          <div className="heading-with-count">
 
-                        selectedPlan.habits.map(
-                          (
-                            habit
-                          ) => (
+                            <h3>
+                              {text.habits}
+                            </h3>
 
-                            <div
-                              className={[
-                                "modal-item",
-
-                                habit.completed
-                                  ? "completed"
-                                  : "",
-                              ]
-                                .filter(
-                                  Boolean
-                                )
-                                .join(
-                                  " "
-                                )}
-                              key={
-                                habit.id
+                            <span>
+                              {
+                                (
+                                  selectedPlan.habits ||
+                                  []
+                                ).length
                               }
-                            >
+                            </span>
 
-                              <button
-                                type="button"
+                          </div>
+
+                          <p>
+                            {
+                              text.habitsDescription
+                            }
+                          </p>
+                        </div>
+
+                      </div>
+
+                      <div className="item-add-row">
+
+                        <input
+                          value={habitInput}
+                          onChange={(event) =>
+                            setHabitInput(
+                              event.target.value
+                            )
+                          }
+                          onKeyDown={(event) => {
+                            if (
+                              event.key ===
+                              "Enter"
+                            ) {
+                              event.preventDefault();
+                              addHabit();
+                            }
+                          }}
+                          placeholder={
+                            text.habitPlaceholder
+                          }
+                        />
+
+                        <button
+                          type="button"
+                          className="add-button"
+                          onClick={addHabit}
+                        >
+                          {text.addHabit}
+                        </button>
+
+                      </div>
+
+                      <div className="modal-item-list">
+
+                        {(
+                          selectedPlan.habits ||
+                          []
+                        ).length === 0 ? (
+                          <div className="modal-empty">
+                            {text.noHabits}
+                          </div>
+                        ) : (
+                          selectedPlan.habits.map(
+                            (habit) => (
+                              <div
                                 className={[
-                                  "modal-check",
-
+                                  "modal-item",
                                   habit.completed
-                                    ? "checked"
+                                    ? "completed"
                                     : "",
                                 ]
-                                  .filter(
-                                    Boolean
-                                  )
-                                  .join(
-                                    " "
-                                  )}
-                                onClick={() =>
-                                  toggleItem(
-                                    "habits",
-                                    habit.id
-                                  )
-                                }
+                                  .filter(Boolean)
+                                  .join(" ")}
+                                key={habit.id}
                               >
-                                {habit.completed
-                                  ? "✓"
-                                  : ""}
-                              </button>
 
-                              <span>
-                                {
-                                  habit.text
-                                }
-                              </span>
+                                <button
+                                  type="button"
+                                  className={[
+                                    "modal-check",
+                                    habit.completed
+                                      ? "checked"
+                                      : "",
+                                  ]
+                                    .filter(Boolean)
+                                    .join(" ")}
+                                  onClick={() =>
+                                    toggleItem(
+                                      "habits",
+                                      habit.id
+                                    )
+                                  }
+                                >
+                                  {habit.completed
+                                    ? "✓"
+                                    : ""}
+                                </button>
 
-                              <button
-                                type="button"
-                                className="modal-delete"
-                                onClick={() =>
-                                  deleteItem(
-                                    "habits",
-                                    habit.id
-                                  )
-                                }
-                                aria-label={
-                                  text.deleteHabit
-                                }
-                              >
-                                ×
-                              </button>
+                                <span>
+                                  {habit.text}
+                                </span>
 
-                            </div>
+                                <button
+                                  type="button"
+                                  className="modal-delete"
+                                  onClick={() =>
+                                    deleteItem(
+                                      "habits",
+                                      habit.id
+                                    )
+                                  }
+                                  aria-label={
+                                    text.deleteHabit
+                                  }
+                                >
+                                  ×
+                                </button>
 
+                              </div>
+                            )
                           )
-                        )
+                        )}
 
-                      )}
+                      </div>
 
-                    </div>
+                    </section>
 
-                  </section>
+                  </>
+                )}
 
-                </>
-
-              )}
+              </section>
 
             </div>
 
-            {/* =================================================
-                FOOTER
-                ================================================= */}
+            {/* FOOTER */}
 
             <footer className="day-modal-footer">
 
               {selectedPlan ? (
-
                 <>
-
                   <button
                     type="button"
                     className="danger-button"
@@ -3285,9 +2643,7 @@ export default function DailyPlanner() {
                       )
                     }
                   >
-                    {
-                      text.deletePlan
-                    }
+                    {text.deletePlan}
                   </button>
 
                   <div className="footer-right">
@@ -3307,31 +2663,21 @@ export default function DailyPlanner() {
                     <button
                       type="button"
                       className="primary-button"
-                      onClick={
-                        savePlan
-                      }
+                      onClick={savePlan}
                     >
                       {text.save}
                     </button>
 
                   </div>
-
                 </>
-
               ) : (
-
                 <button
                   type="button"
                   className="primary-button"
-                  onClick={
-                    addPlan
-                  }
+                  onClick={addPlan}
                 >
-                  {
-                    text.createPlan
-                  }
+                  {text.createPlan}
                 </button>
-
               )}
 
             </footer>
@@ -3339,7 +2685,6 @@ export default function DailyPlanner() {
           </div>
 
         </div>
-
       )}
 
     </div>
