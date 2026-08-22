@@ -1,6 +1,13 @@
 import "./Projects.css";
 import { useMemo, useState } from "react";
 import { useProjects } from "../hooks/useProjects";
+import { useLanguage } from "../context/LanguageContext";
+
+/* =========================================================
+   PROJECT CONSTANTS
+   Keep internal values in English so existing project data
+   and useProjects() logic continue working.
+   ========================================================= */
 
 const CATEGORIES = [
   "Personal",
@@ -26,7 +33,478 @@ const STATUSES = [
   "On Hold",
 ];
 
+/* =========================================================
+   TRANSLATION HELPERS
+   ========================================================= */
+
+const PROJECT_TRANSLATIONS = {
+  en: {
+    // Hero
+    projectManagement: "PROJECT MANAGEMENT",
+    heroTitle: "Build ideas into",
+    heroTitleAccent: " real progress.",
+    heroDescription:
+      "Organize meaningful work, break ambitious goals into actionable steps, and keep every project moving forward.",
+    progress: "PROGRESS",
+
+    // Stats
+    totalProjects: "TOTAL PROJECTS",
+    totalProjectsDescription: "Projects you're building",
+    active: "ACTIVE",
+    activeDescription: "Currently in progress",
+    completed: "COMPLETED",
+    completedDescription: "Projects finished",
+    averageProgress: "AVERAGE PROGRESS",
+    averageProgressDescription: "Across all projects",
+
+    // Builder
+    editProject: "EDIT PROJECT",
+    newProject: "NEW PROJECT",
+    refineProject: "Refine your project",
+    createProject: "Create a project",
+    refineDescription:
+      "Give your idea a clear direction and a practical path forward.",
+    createDescription:
+      "Give your idea a clear direction and a practical path forward.",
+    cancelEditing: "Cancel editing",
+
+    // Form
+    projectName: "Project name",
+    projectDescription: "Description",
+    category: "Category",
+    priority: "Priority",
+    status: "Status",
+    targetDate: "Target date",
+    projectNamePlaceholder:
+      "Example: Build my portfolio",
+    projectDescriptionPlaceholder:
+      "What do you want to accomplish?",
+    saveChanges: "Save Changes",
+    createProjectButton: "+ Create Project",
+
+    // Work
+    yourWork: "YOUR WORK",
+    projects: "Projects",
+    projectsDescription:
+      "Manage the work that moves your goals forward.",
+    project: " project",
+    projectsPlural: " projects",
+
+    // Search/filter
+    searchProjects: "Search projects...",
+    allStatus: "All Status",
+    allPriorities: "All Priorities",
+    allAreas: "All Areas",
+
+    // Empty
+    emptyTitle:
+      "Your project space is empty.",
+    emptyDescription:
+      "Create your first project and turn an idea into something tangible.",
+    noMatchTitle:
+      "No projects match your filters.",
+    noMatchDescription:
+      "Try changing your search or filters.",
+
+    // Card
+    editProjectTitle: "Edit project",
+    deleteProjectTitle: "Delete project",
+    tasks: "tasks",
+    milestones: "milestones",
+    openProject: "Open project",
+    reopen: "↻ Reopen",
+    complete: "✓ Complete",
+
+    // Details
+    projectDetails: "PROJECT DETAILS",
+    overallProgress: "Overall progress",
+    breakDown: "BREAK DOWN",
+    action: "ACTION",
+    noMilestones: "No milestones yet.",
+    noTasks: "No tasks yet.",
+    addMilestonePlaceholder:
+      "Add a milestone...",
+    addTaskPlaceholder:
+      "Add a task...",
+    add: "+ Add",
+    manualProgress: "Manual progress",
+    reopenProject: "↻ Reopen Project",
+    markProjectComplete:
+      "✓ Mark Project Complete",
+
+    // Confirm
+    deleteConfirm:
+      'Delete "{name}"? This action cannot be undone.',
+  },
+
+  om: {
+    // Hero
+    projectManagement: "TO'ANNAA PIRSAA",
+    heroTitle: "Yaada kee gara",
+    heroTitleAccent: " guddina dhugaatti jijjiiri.",
+    heroDescription:
+      "Hojiiwwan bu'aa qaban qindeessi, galmawwan guguddaa gara tarkaanfiiwwan raawwatamuu danda'anitti qoodi, pirojektii kee hundaa fuulduratti tarkaanfachiisi.",
+    progress: "GUDDINA",
+
+    // Stats
+    totalProjects: "PIROJEKTIIWWAN WALITTI",
+    totalProjectsDescription:
+      "Pirojektiiwwan ati ijaaramaa jirtu",
+    active: "HOJII IRRA JIRA",
+    activeDescription:
+      "Amma irratti hojjetamaa jiru",
+    completed: "XUMURAME",
+    completedDescription:
+      "Pirojektiiwwan xumuraman",
+    averageProgress: "GUDDINA GIDDU-GALEESSAA",
+    averageProgressDescription:
+      "Pirojektiiwwan hunda keessatti",
+
+    // Builder
+    editProject: "PIROJEKTII SIRREESSI",
+    newProject: "PIROJEKTII HAARAA",
+    refineProject: "Pirojektii kee sirreessi",
+    createProject: "Pirojektii uumi",
+    refineDescription:
+      "Yaada kee kallattii ifaa fi karaa hojii irra oolu kenni.",
+    createDescription:
+      "Yaada kee kallattii ifaa fi karaa hojii irra oolu kenni.",
+    cancelEditing: "Sirreessuu dhiisi",
+
+    // Form
+    projectName: "Maqaa pirojektii",
+    projectDescription: "Ibsa",
+    category: "Ramaddii",
+    priority: "Dursa",
+    status: "Haala",
+    targetDate: "Guyyaa galmaa",
+    projectNamePlaceholder:
+      "Fakkeenya: Portfolio koo ijaari",
+    projectDescriptionPlaceholder:
+      "Maal galmaan gahuu barbaadda?",
+    saveChanges: "Jijjiirama Olkaa'i",
+    createProjectButton: "+ Pirojektii Uumi",
+
+    // Work
+    yourWork: "HOJII KEE",
+    projects: "Pirojektiiwwan",
+    projectsDescription:
+      "Hojii galmawwan kee gara fuulduraatti tarkaanfachiisu qindeessi.",
+    project: " pirojektii",
+    projectsPlural: " pirojektii",
+
+    // Search/filter
+    searchProjects: "Pirojektii barbaadi...",
+    allStatus: "Haala Hunda",
+    allPriorities: "Dursa Hunda",
+    allAreas: "Naannoo Hunda",
+
+    // Empty
+    emptyTitle:
+      "Iddoon pirojektii kee duwwaa dha.",
+    emptyDescription:
+      "Pirojektii kee isa jalqabaa uumi; yaada gara wanta qabatamaatti jijjiiri.",
+    noMatchTitle:
+      "Pirojektiin tokko illee ulaagaalee kee hin guutu.",
+    noMatchDescription:
+      "Barbaacha ykn filannoo kee jijjiiri.",
+
+    // Card
+    editProjectTitle: "Pirojektii sirreessi",
+    deleteProjectTitle: "Pirojektii haqi",
+    tasks: "hojii",
+    milestones: "milestone",
+    openProject: "Pirojektii bani",
+    reopen: "↻ Deebi'ii bani",
+    complete: "✓ Xumuri",
+
+    // Details
+    projectDetails: "BAL'INA PIROJEKTII",
+    overallProgress: "Guddina waliigalaa",
+    breakDown: "QOODI",
+    action: "TARKAANFII",
+    noMilestones: "Ammaaf milestone hin jiru.",
+    noTasks: "Ammaaf hojii hin jiru.",
+    addMilestonePlaceholder:
+      "Milestone dabali...",
+    addTaskPlaceholder:
+      "Hojii dabali...",
+    add: "+ Dabali",
+    manualProgress: "Guddina harkaan",
+    reopenProject: "↻ Pirojektii deebi'ii bani",
+    markProjectComplete:
+      "✓ Pirojektii Xumurame Godhi",
+
+    // Confirm
+    deleteConfirm:
+      '"{name}" haqxaa? Tarkaanfiin kun deebifamuu hin danda\'u.',
+  },
+
+  am: {
+    // Hero
+    projectManagement: "የፕሮጀክት አስተዳደር",
+    heroTitle: "ሀሳቦችን ወደ",
+    heroTitleAccent: " እውነተኛ እድገት ይቀይሩ።",
+    heroDescription:
+      "ጠቃሚ ስራዎችን ያደራጁ፣ ትልልቅ ግቦችን ወደ ሊፈጸሙ የሚችሉ ደረጃዎች ይከፋፍሉ፣ እና እያንዳንዱን ፕሮጀክት ወደፊት ያራምዱ።",
+    progress: "እድገት",
+
+    // Stats
+    totalProjects: "ጠቅላላ ፕሮጀክቶች",
+    totalProjectsDescription:
+      "እየገነቧቸው ያሉ ፕሮጀክቶች",
+    active: "ንቁ",
+    activeDescription:
+      "በአሁኑ ጊዜ በሂደት ላይ ያሉ",
+    completed: "የተጠናቀቁ",
+    completedDescription:
+      "የተጠናቀቁ ፕሮጀክቶች",
+    averageProgress: "አማካይ እድገት",
+    averageProgressDescription:
+      "በሁሉም ፕሮጀክቶች ላይ",
+
+    // Builder
+    editProject: "ፕሮጀክት አርትዕ",
+    newProject: "አዲስ ፕሮጀክት",
+    refineProject: "ፕሮጀክትዎን ያሻሽሉ",
+    createProject: "ፕሮጀክት ይፍጠሩ",
+    refineDescription:
+      "ለሀሳብዎ ግልጽ አቅጣጫ እና ተግባራዊ መንገድ ይስጡ።",
+    createDescription:
+      "ለሀሳብዎ ግልጽ አቅጣጫ እና ተግባራዊ መንገድ ይስጡ።",
+    cancelEditing: "አርትዖት ይተዉ",
+
+    // Form
+    projectName: "የፕሮጀክት ስም",
+    projectDescription: "መግለጫ",
+    category: "ምድብ",
+    priority: "ቅድሚያ",
+    status: "ሁኔታ",
+    targetDate: "የመጨረሻ ቀን",
+    projectNamePlaceholder:
+      "ምሳሌ፦ ፖርትፎሊዮዬን መገንባት",
+    projectDescriptionPlaceholder:
+      "ምን ማሳካት ይፈልጋሉ?",
+    saveChanges: "ለውጦችን አስቀምጥ",
+    createProjectButton: "+ ፕሮጀክት ፍጠር",
+
+    // Work
+    yourWork: "ስራዎ",
+    projects: "ፕሮጀክቶች",
+    projectsDescription:
+      "ግቦችዎን ወደፊት የሚያራምዱ ስራዎችን ያስተዳድሩ።",
+    project: " ፕሮጀክት",
+    projectsPlural: " ፕሮጀክቶች",
+
+    // Search/filter
+    searchProjects: "ፕሮጀክቶችን ይፈልጉ...",
+    allStatus: "ሁሉም ሁኔታዎች",
+    allPriorities: "ሁሉም ቅድሚያዎች",
+    allAreas: "ሁሉም አካባቢዎች",
+
+    // Empty
+    emptyTitle:
+      "የፕሮጀክት ቦታዎ ባዶ ነው።",
+    emptyDescription:
+      "የመጀመሪያዎን ፕሮጀክት ይፍጠሩ እና ሀሳብዎን ወደ ተጨባጭ ነገር ይቀይሩ።",
+    noMatchTitle:
+      "ምንም ፕሮጀክት ከማጣሪያዎ ጋር አይዛመድም።",
+    noMatchDescription:
+      "ፍለጋዎን ወይም ማጣሪያዎቹን ለመቀየር ይሞክሩ።",
+
+    // Card
+    editProjectTitle: "ፕሮጀክት አርትዕ",
+    deleteProjectTitle: "ፕሮጀክት ሰርዝ",
+    tasks: "ተግባራት",
+    milestones: "ደረጃዎች",
+    openProject: "ፕሮጀክት ክፈት",
+    reopen: "↻ እንደገና ክፈት",
+    complete: "✓ አጠናቅቅ",
+
+    // Details
+    projectDetails: "የፕሮጀክት ዝርዝሮች",
+    overallProgress: "አጠቃላይ እድገት",
+    breakDown: "ክፍል ክፍል",
+    action: "ተግባር",
+    noMilestones:
+      "እስካሁን ምንም ደረጃ የለም።",
+    noTasks:
+      "እስካሁን ምንም ተግባር የለም።",
+    addMilestonePlaceholder:
+      "ደረጃ ይጨምሩ...",
+    addTaskPlaceholder:
+      "ተግባር ይጨምሩ...",
+    add: "+ ጨምር",
+    manualProgress: "በእጅ እድገት",
+    reopenProject:
+      "↻ ፕሮጀክቱን እንደገና ክፈት",
+    markProjectComplete:
+      "✓ ፕሮጀክቱን እንደተጠናቀቀ ምልክት አድርግ",
+
+    // Confirm
+    deleteConfirm:
+      '"{name}" ሰርዘው? ይህ እርምጃ መመለስ አይችልም።',
+  },
+};
+
+/* =========================================================
+   CATEGORY TRANSLATIONS
+   ========================================================= */
+
+const CATEGORY_TRANSLATIONS = {
+  en: {
+    Personal: "Personal",
+    Career: "Career",
+    Education: "Education",
+    Health: "Health",
+    Finance: "Finance",
+    Creative: "Creative",
+    Technology: "Technology",
+    Other: "Other",
+  },
+
+  om: {
+    Personal: "Dhuunfaa",
+    Career: "Hojii",
+    Education: "Barnoota",
+    Health: "Fayyaa",
+    Finance: "Maallaqa",
+    Creative: "Kalaqa",
+    Technology: "Teknooloojii",
+    Other: "Kan biraa",
+  },
+
+  am: {
+    Personal: "ግል",
+    Career: "ሙያ",
+    Education: "ትምህርት",
+    Health: "ጤና",
+    Finance: "ፋይናንስ",
+    Creative: "ፈጠራ",
+    Technology: "ቴክኖሎጂ",
+    Other: "ሌላ",
+  },
+};
+
+/* =========================================================
+   PRIORITY TRANSLATIONS
+   ========================================================= */
+
+const PRIORITY_TRANSLATIONS = {
+  en: {
+    Low: "Low",
+    Medium: "Medium",
+    High: "High",
+  },
+
+  om: {
+    Low: "Xiqqaa",
+    Medium: "Giddugaleessa",
+    High: "Olaanaa",
+  },
+
+  am: {
+    Low: "ዝቅተኛ",
+    Medium: "መካከለኛ",
+    High: "ከፍተኛ",
+  },
+};
+
+/* =========================================================
+   STATUS TRANSLATIONS
+   ========================================================= */
+
+const STATUS_TRANSLATIONS = {
+  en: {
+    Planning: "Planning",
+    "In Progress": "In Progress",
+    Completed: "Completed",
+    "On Hold": "On Hold",
+  },
+
+  om: {
+    Planning: "Karoora",
+    "In Progress": "Hojii irra jira",
+    Completed: "Xumurame",
+    "On Hold": "Yeroo muraasaaf dhaabbate",
+  },
+
+  am: {
+    Planning: "እቅድ ላይ",
+    "In Progress": "በሂደት ላይ",
+    Completed: "የተጠናቀቀ",
+    "On Hold": "ተቋርጧል",
+  },
+};
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+
 function Projects() {
+  const { t: contextT, language } = useLanguage();
+
+  /*
+   * Support both:
+   * - existing translation context t()
+   * - this page's complete project translations
+   */
+  const currentLanguage =
+    language || "en";
+
+  const localT = (key) => {
+    const dictionary =
+      PROJECT_TRANSLATIONS[
+        currentLanguage
+      ] ||
+      PROJECT_TRANSLATIONS.en;
+
+    return (
+      dictionary[key] ||
+      PROJECT_TRANSLATIONS.en[key] ||
+      key
+    );
+  };
+
+  const translateCategory = (value) => {
+    return (
+      CATEGORY_TRANSLATIONS[
+        currentLanguage
+      ]?.[value] ||
+      CATEGORY_TRANSLATIONS.en[value] ||
+      value
+    );
+  };
+
+  const translatePriority = (value) => {
+    return (
+      PRIORITY_TRANSLATIONS[
+        currentLanguage
+      ]?.[value] ||
+      PRIORITY_TRANSLATIONS.en[value] ||
+      value
+    );
+  };
+
+  const translateStatus = (value) => {
+    return (
+      STATUS_TRANSLATIONS[
+        currentLanguage
+      ]?.[value] ||
+      STATUS_TRANSLATIONS.en[value] ||
+      value
+    );
+  };
+
+  /*
+   * Optional fallback to global t() if your
+   * LanguageContext already contains a matching key.
+   *
+   * We intentionally use localT for all project strings
+   * so this page remains completely self-contained.
+   */
+  void contextT;
+
   const {
     projects,
     addProject,
@@ -143,13 +621,13 @@ function Projects() {
     return projects.filter((project) => {
       const matchesSearch =
         !query ||
-        project.name
+        (project.name || "")
           .toLowerCase()
           .includes(query) ||
-        project.description
+        (project.description || "")
           .toLowerCase()
           .includes(query) ||
-        project.category
+        (project.category || "")
           .toLowerCase()
           .includes(query);
 
@@ -226,9 +704,11 @@ function Projects() {
         progress: 0,
       });
 
-      setSelectedProjectId(
-        project.id
-      );
+      if (project?.id) {
+        setSelectedProjectId(
+          project.id
+        );
+      }
     }
 
     clearForm();
@@ -268,9 +748,14 @@ function Projects() {
   // =========================================================
 
   const handleDelete = (project) => {
-    const confirmed = window.confirm(
-      `Delete "${project.name}"? This action cannot be undone.`
-    );
+    const message =
+      localT("deleteConfirm").replace(
+        "{name}",
+        project.name
+      );
+
+    const confirmed =
+      window.confirm(message);
 
     if (!confirmed) return;
 
@@ -392,7 +877,11 @@ function Projects() {
     }
 
     return parsed.toLocaleDateString(
-      undefined,
+      currentLanguage === "am"
+        ? "am-ET"
+        : currentLanguage === "om"
+        ? "om-ET"
+        : "en-US",
       {
         month: "short",
         day: "numeric",
@@ -469,19 +958,18 @@ function Projects() {
 
           <div className="projects-kicker">
             <span />
-            PROJECT MANAGEMENT
+            {localT("projectManagement")}
           </div>
 
           <h1>
-            Build ideas into
-            <span> real progress.</span>
+            {localT("heroTitle")}
+            <span>
+              {localT("heroTitleAccent")}
+            </span>
           </h1>
 
           <p>
-            Organize meaningful work,
-            break ambitious goals into
-            actionable steps, and keep
-            every project moving forward.
+            {localT("heroDescription")}
           </p>
 
         </div>
@@ -493,7 +981,7 @@ function Projects() {
             </strong>
 
             <span>
-              PROGRESS
+              {localT("progress")}
             </span>
           </div>
         </div>
@@ -508,30 +996,38 @@ function Projects() {
       <section className="project-stats">
 
         <StatCard
-          label="TOTAL PROJECTS"
+          label={localT("totalProjects")}
           value={stats.total}
-          description="Projects you're building"
+          description={localT(
+            "totalProjectsDescription"
+          )}
           icon="◈"
         />
 
         <StatCard
-          label="ACTIVE"
+          label={localT("active")}
           value={stats.active}
-          description="Currently in progress"
+          description={localT(
+            "activeDescription"
+          )}
           icon="◉"
         />
 
         <StatCard
-          label="COMPLETED"
+          label={localT("completed")}
           value={stats.completed}
-          description="Projects finished"
+          description={localT(
+            "completedDescription"
+          )}
           icon="✓"
         />
 
         <StatCard
-          label="AVERAGE PROGRESS"
+          label={localT("averageProgress")}
           value={`${stats.average}%`}
-          description="Across all projects"
+          description={localT(
+            "averageProgressDescription"
+          )}
           icon="↗"
         />
 
@@ -550,20 +1046,20 @@ function Projects() {
 
             <p className="eyebrow">
               {editingId
-                ? "EDIT PROJECT"
-                : "NEW PROJECT"}
+                ? localT("editProject")
+                : localT("newProject")}
             </p>
 
             <h2>
               {editingId
-                ? "Refine your project"
-                : "Create a project"}
+                ? localT("refineProject")
+                : localT("createProject")}
             </h2>
 
             <p>
-              Give your idea a clear
-              direction and a practical
-              path forward.
+              {editingId
+                ? localT("refineDescription")
+                : localT("createDescription")}
             </p>
 
           </div>
@@ -574,7 +1070,7 @@ function Projects() {
               className="text-button"
               onClick={clearForm}
             >
-              Cancel editing
+              {localT("cancelEditing")}
             </button>
           )}
 
@@ -589,7 +1085,7 @@ function Projects() {
           <div className="form-group full">
 
             <label htmlFor="project-name">
-              Project name
+              {localT("projectName")}
             </label>
 
             <input
@@ -600,7 +1096,9 @@ function Projects() {
                   event.target.value
                 )
               }
-              placeholder="Example: Build my portfolio"
+              placeholder={localT(
+                "projectNamePlaceholder"
+              )}
               maxLength={150}
             />
 
@@ -610,7 +1108,7 @@ function Projects() {
           <div className="form-group full">
 
             <label htmlFor="project-description">
-              Description
+              {localT("projectDescription")}
             </label>
 
             <textarea
@@ -621,7 +1119,9 @@ function Projects() {
                   event.target.value
                 )
               }
-              placeholder="What do you want to accomplish?"
+              placeholder={localT(
+                "projectDescriptionPlaceholder"
+              )}
               rows={4}
               maxLength={1000}
             />
@@ -634,7 +1134,7 @@ function Projects() {
             <div className="form-group">
 
               <label>
-                Category
+                {localT("category")}
               </label>
 
               <select
@@ -651,7 +1151,9 @@ function Projects() {
                       key={item}
                       value={item}
                     >
-                      {item}
+                      {translateCategory(
+                        item
+                      )}
                     </option>
                   )
                 )}
@@ -663,7 +1165,7 @@ function Projects() {
             <div className="form-group">
 
               <label>
-                Priority
+                {localT("priority")}
               </label>
 
               <select
@@ -680,7 +1182,9 @@ function Projects() {
                       key={item}
                       value={item}
                     >
-                      {item}
+                      {translatePriority(
+                        item
+                      )}
                     </option>
                   )
                 )}
@@ -692,7 +1196,7 @@ function Projects() {
             <div className="form-group">
 
               <label>
-                Status
+                {localT("status")}
               </label>
 
               <select
@@ -709,7 +1213,9 @@ function Projects() {
                       key={item}
                       value={item}
                     >
-                      {item}
+                      {translateStatus(
+                        item
+                      )}
                     </option>
                   )
                 )}
@@ -721,7 +1227,7 @@ function Projects() {
             <div className="form-group">
 
               <label>
-                Target date
+                {localT("targetDate")}
               </label>
 
               <input
@@ -747,8 +1253,10 @@ function Projects() {
               disabled={!name.trim()}
             >
               {editingId
-                ? "Save Changes"
-                : "+ Create Project"}
+                ? localT("saveChanges")
+                : localT(
+                    "createProjectButton"
+                  )}
             </button>
 
           </div>
@@ -769,16 +1277,17 @@ function Projects() {
           <div>
 
             <p className="eyebrow">
-              YOUR WORK
+              {localT("yourWork")}
             </p>
 
             <h2>
-              Projects
+              {localT("projects")}
             </h2>
 
             <p>
-              Manage the work that moves
-              your goals forward.
+              {localT(
+                "projectsDescription"
+              )}
             </p>
 
           </div>
@@ -787,8 +1296,8 @@ function Projects() {
             {filteredProjects.length}
             <span>
               {filteredProjects.length === 1
-                ? " project"
-                : " projects"}
+                ? localT("project")
+                : localT("projectsPlural")}
             </span>
           </div>
 
@@ -814,7 +1323,9 @@ function Projects() {
                   event.target.value
                 )
               }
-              placeholder="Search projects..."
+              placeholder={localT(
+                "searchProjects"
+              )}
             />
 
           </div>
@@ -831,7 +1342,7 @@ function Projects() {
               }
             >
               <option value="All">
-                All Status
+                {localT("allStatus")}
               </option>
 
               {STATUSES.map(
@@ -840,7 +1351,9 @@ function Projects() {
                     key={item}
                     value={item}
                   >
-                    {item}
+                    {translateStatus(
+                      item
+                    )}
                   </option>
                 )
               )}
@@ -856,7 +1369,9 @@ function Projects() {
               }
             >
               <option value="All">
-                All Priorities
+                {localT(
+                  "allPriorities"
+                )}
               </option>
 
               {PRIORITIES.map(
@@ -865,7 +1380,9 @@ function Projects() {
                     key={item}
                     value={item}
                   >
-                    {item}
+                    {translatePriority(
+                      item
+                    )}
                   </option>
                 )
               )}
@@ -881,7 +1398,7 @@ function Projects() {
               }
             >
               <option value="All">
-                All Areas
+                {localT("allAreas")}
               </option>
 
               {CATEGORIES.map(
@@ -890,7 +1407,9 @@ function Projects() {
                     key={item}
                     value={item}
                   >
-                    {item}
+                    {translateCategory(
+                      item
+                    )}
                   </option>
                 )
               )}
@@ -915,14 +1434,18 @@ function Projects() {
 
             <h3>
               {projects.length === 0
-                ? "Your project space is empty."
-                : "No projects match your filters."}
+                ? localT("emptyTitle")
+                : localT("noMatchTitle")}
             </h3>
 
             <p>
               {projects.length === 0
-                ? "Create your first project and turn an idea into something tangible."
-                : "Try changing your search or filters."}
+                ? localT(
+                    "emptyDescription"
+                  )
+                : localT(
+                    "noMatchDescription"
+                  )}
             </p>
 
           </div>
@@ -953,14 +1476,6 @@ function Projects() {
                       item.completed
                   ).length;
 
-                const totalItems =
-                  milestones.length +
-                  tasks.length;
-
-                const completedItems =
-                  completedMilestones +
-                  completedTasks;
-
                 const isCompleted =
                   project.status ===
                   "Completed";
@@ -983,13 +1498,20 @@ function Projects() {
                       <div className="project-card-tags">
 
                         <span className="category-tag">
-                          {project.category}
+                          {translateCategory(
+                            project.category
+                          )}
                         </span>
 
                         <span
-                          className={`priority-tag priority-${project.priority.toLowerCase()}`}
+                          className={`priority-tag priority-${(
+                            project.priority ||
+                            ""
+                          ).toLowerCase()}`}
                         >
-                          {project.priority}
+                          {translatePriority(
+                            project.priority
+                          )}
                         </span>
 
                       </div>
@@ -1004,7 +1526,9 @@ function Projects() {
                               project
                             )
                           }
-                          title="Edit project"
+                          title={localT(
+                            "editProjectTitle"
+                          )}
                         >
                           ✎
                         </button>
@@ -1017,7 +1541,9 @@ function Projects() {
                               project
                             )
                           }
-                          title="Delete project"
+                          title={localT(
+                            "deleteProjectTitle"
+                          )}
                         >
                           ×
                         </button>
@@ -1060,7 +1586,10 @@ function Projects() {
                     <div className="project-meta">
 
                       <span
-                        className={`status-badge status-${project.status
+                        className={`status-badge status-${(
+                          project.status ||
+                          ""
+                        )
                           .toLowerCase()
                           .replace(
                             /\s+/g,
@@ -1068,9 +1597,9 @@ function Projects() {
                           )}`}
                       >
                         <i />
-                        {
+                        {translateStatus(
                           project.status
-                        }
+                        )}
                       </span>
 
 
@@ -1097,7 +1626,7 @@ function Projects() {
                       <div className="project-progress-heading">
 
                         <span>
-                          PROGRESS
+                          {localT("progress")}
                         </span>
 
                         <strong>
@@ -1136,8 +1665,8 @@ function Projects() {
                         </strong>
 
                         <span>
-                          /{tasks.length}
-                          {" "}tasks
+                          /{tasks.length}{" "}
+                          {localT("tasks")}
                         </span>
                       </div>
 
@@ -1149,8 +1678,10 @@ function Projects() {
                         </strong>
 
                         <span>
-                          /{milestones.length}
-                          {" "}milestones
+                          /{milestones.length}{" "}
+                          {localT(
+                            "milestones"
+                          )}
                         </span>
                       </div>
 
@@ -1170,7 +1701,9 @@ function Projects() {
                           )
                         }
                       >
-                        Open project
+                        {localT(
+                          "openProject"
+                        )}
                         <span>
                           →
                         </span>
@@ -1187,7 +1720,7 @@ function Projects() {
                             )
                           }
                         >
-                          ↻ Reopen
+                          {localT("reopen")}
                         </button>
 
                       ) : (
@@ -1201,7 +1734,7 @@ function Projects() {
                             )
                           }
                         >
-                          ✓ Complete
+                          {localT("complete")}
                         </button>
 
                       )}
@@ -1246,7 +1779,9 @@ function Projects() {
               <div>
 
                 <p className="eyebrow">
-                  PROJECT DETAILS
+                  {localT(
+                    "projectDetails"
+                  )}
                 </p>
 
                 <h2>
@@ -1277,7 +1812,9 @@ function Projects() {
               <div>
 
                 <span>
-                  Overall progress
+                  {localT(
+                    "overallProgress"
+                  )}
                 </span>
 
                 <strong>
@@ -1315,46 +1852,61 @@ function Projects() {
                 <div>
 
                   <p className="eyebrow">
-                    BREAK DOWN
+                    {localT(
+                      "breakDown"
+                    )}
                   </p>
 
                   <h3>
-                    Milestones
+                    {localT("milestones")}
                   </h3>
 
                 </div>
 
                 <span>
                   {
-                    selectedProject.milestones.filter(
+                    (
+                      selectedProject.milestones ||
+                      []
+                    ).filter(
                       (item) =>
                         item.completed
                     ).length
                   }
                   /
                   {
-                    selectedProject
-                      .milestones
-                      .length
+                    (
+                      selectedProject
+                        .milestones ||
+                      []
+                    ).length
                   }
                 </span>
 
               </div>
 
 
-              {selectedProject
-                .milestones.length ===
-              0 ? (
+              {(
+                selectedProject
+                  .milestones ||
+                []
+              ).length === 0 ? (
 
                 <p className="details-empty">
-                  No milestones yet.
+                  {localT(
+                    "noMilestones"
+                  )}
                 </p>
 
               ) : (
 
                 <div className="details-list">
 
-                  {selectedProject.milestones.map(
+                  {(
+                    selectedProject
+                      .milestones ||
+                    []
+                  ).map(
                     (milestone) => (
 
                       <div
@@ -1435,7 +1987,9 @@ function Projects() {
                       selectedProject.id
                     )
                   }
-                  placeholder="Add a milestone..."
+                  placeholder={localT(
+                    "addMilestonePlaceholder"
+                  )}
                 />
 
                 <button
@@ -1446,7 +2000,7 @@ function Projects() {
                     )
                   }
                 >
-                  + Add
+                  {localT("add")}
                 </button>
 
               </div>
@@ -1463,44 +2017,54 @@ function Projects() {
                 <div>
 
                   <p className="eyebrow">
-                    ACTION
+                    {localT("action")}
                   </p>
 
                   <h3>
-                    Tasks
+                    {localT("tasks")}
                   </h3>
 
                 </div>
 
                 <span>
                   {
-                    selectedProject.tasks.filter(
+                    (
+                      selectedProject.tasks ||
+                      []
+                    ).filter(
                       (item) =>
                         item.completed
                     ).length
                   }
                   /
                   {
-                    selectedProject.tasks
-                      .length
+                    (
+                      selectedProject.tasks ||
+                      []
+                    ).length
                   }
                 </span>
 
               </div>
 
 
-              {selectedProject.tasks
-                .length === 0 ? (
+              {(
+                selectedProject.tasks ||
+                []
+              ).length === 0 ? (
 
                 <p className="details-empty">
-                  No tasks yet.
+                  {localT("noTasks")}
                 </p>
 
               ) : (
 
                 <div className="details-list">
 
-                  {selectedProject.tasks.map(
+                  {(
+                    selectedProject.tasks ||
+                    []
+                  ).map(
                     (task) => (
 
                       <div
@@ -1577,7 +2141,9 @@ function Projects() {
                       selectedProject.id
                     )
                   }
-                  placeholder="Add a task..."
+                  placeholder={localT(
+                    "addTaskPlaceholder"
+                  )}
                 />
 
                 <button
@@ -1588,7 +2154,7 @@ function Projects() {
                     )
                   }
                 >
-                  + Add
+                  {localT("add")}
                 </button>
 
               </div>
@@ -1598,17 +2164,24 @@ function Projects() {
 
             {/* MANUAL PROGRESS */}
 
-            {selectedProject.tasks
-              .length === 0 &&
-              selectedProject.milestones
-                .length === 0 && (
+            {(
+              selectedProject.tasks ||
+              []
+            ).length === 0 &&
+              (
+                selectedProject
+                  .milestones ||
+                []
+              ).length === 0 && (
 
                 <section className="manual-detail-progress">
 
                   <div>
 
                     <span>
-                      Manual progress
+                      {localT(
+                        "manualProgress"
+                      )}
                     </span>
 
                     <strong>
@@ -1654,7 +2227,9 @@ function Projects() {
                     )
                   }
                 >
-                  ↻ Reopen Project
+                  {localT(
+                    "reopenProject"
+                  )}
                 </button>
 
               ) : (
@@ -1668,7 +2243,9 @@ function Projects() {
                     )
                   }
                 >
-                  ✓ Mark Project Complete
+                  {localT(
+                    "markProjectComplete"
+                  )}
                 </button>
 
               )}
@@ -1685,9 +2262,9 @@ function Projects() {
 }
 
 
-// =============================================================
-// STAT CARD
-// =============================================================
+/* =============================================================
+   STAT CARD
+   ============================================================= */
 
 function StatCard({
   label,

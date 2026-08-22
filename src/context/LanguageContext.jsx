@@ -1,14 +1,21 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
   useState,
 } from "react";
 
+/* =========================================================
+   LANGUAGE CONTEXT
+   ========================================================= */
+
 const LanguageContext = createContext(null);
 
 const STORAGE_KEY = "lifeGrowth_language";
+
+const SUPPORTED_LANGUAGES = ["en", "om", "am"];
 
 /* =========================================================
    TRANSLATIONS
@@ -20,6 +27,10 @@ const translations = {
      ======================================================= */
 
   en: {
+    /* =====================================================
+       COMMON
+       ===================================================== */
+
     common: {
       language: "Language",
       home: "Home",
@@ -27,126 +38,43 @@ const translations = {
       startBuilding: "Start Building",
       exploreLifeOS: "Explore Life OS",
       enterLifeGrowth: "Enter Life Growth",
+
       save: "Save",
       cancel: "Cancel",
       delete: "Delete",
       edit: "Edit",
       add: "Add",
       close: "Close",
+
+      back: "Back",
+      next: "Next",
+      previous: "Previous",
+
       search: "Search",
       loading: "Loading...",
-      noData: "No data yet",
+
+      yes: "Yes",
+      no: "No",
+      all: "All",
+      none: "None",
+
       today: "Today",
       completed: "Completed",
       active: "Active",
+
       progress: "Progress",
-      total: "Total",
-    },
 
-    landing: {
-      personalLifeOS: "Personal Life OS",
-      oneSystem: "ONE SYSTEM",
-      system: "THE SYSTEM",
-      philosophyLabel: "PHILOSOPHY",
-      badge: "A PERSONAL OPERATING SYSTEM FOR YOUR LIFE",
+      name: "Name",
+      title: "Title",
+      description: "Description",
 
-      heroTitle1: "Build the life",
-      heroTitle2: "you actually want.",
+      date: "Date",
+      time: "Time",
 
-      heroDescription:
-        "Plan your future, execute your priorities, build powerful habits, and measure your growth — all inside one intentional system.",
-
-      plan: "PLAN",
-      execute: "EXECUTE",
-      grow: "GROW",
-
-      everythingTitle1: "Everything you need.",
-      everythingTitle2: "One connected system.",
-
-      everythingDescription:
-        "Life Growth brings your goals, habits, planning, learning, relationships, finances and progress into one focused environment.",
-
-      systemTitle:
-        "Turn intention into consistent action.",
-
-      philosophyTitle1: "Your life",
-      philosophyTitle2: "doesn't change",
-      philosophyTitle3: "by accident.",
-
-      philosophyDescription:
-        "Small decisions repeated consistently become the architecture of your future.",
-
-      nextChapter: "YOUR NEXT CHAPTER",
-
-      finalTitle1: "Start building",
-      finalTitle2: "your better life.",
-
-      footer:
-        "Plan intentionally. Execute consistently. Grow continuously.",
-
-      features: {
-        vision: {
-          title: "Vision",
-          description:
-            "Define the direction and future you want to create.",
-        },
-
-        goals: {
-          title: "Goals",
-          description:
-            "Turn your vision into measurable objectives.",
-        },
-
-        planner: {
-          title: "Daily Planner",
-          description:
-            "Transform priorities into focused daily action.",
-        },
-
-        habits: {
-          title: "Habits",
-          description:
-            "Build routines that compound into long-term growth.",
-        },
-
-        learning: {
-          title: "Learning",
-          description:
-            "Track knowledge, skills and continuous development.",
-        },
-
-        progress: {
-          title: "Progress",
-          description:
-            "Review your journey and understand your growth.",
-        },
-      },
-
-      steps: {
-        plan: {
-          title: "Plan",
-          text:
-            "Clarify what matters and decide where you are going.",
-        },
-
-        execute: {
-          title: "Execute",
-          text:
-            "Turn your priorities into focused daily actions.",
-        },
-
-        review: {
-          title: "Review",
-          text:
-            "Measure what happened and learn from your results.",
-        },
-
-        grow: {
-          title: "Grow",
-          text:
-            "Improve the system and become better over time.",
-        },
-      },
+      status: "Status",
+      category: "Category",
+      priority: "Priority",
+      notes: "Notes",
     },
 
     /* =====================================================
@@ -170,21 +98,25 @@ const translations = {
 
       vision: "Vision",
       goals: "Goals",
+
       dashboard: "Dashboard",
       dailyPlanner: "Daily Planner",
       projects: "Projects",
+
       learning: "Learning",
       journal: "Journal",
       relationships: "Relationships",
       finance: "Finance",
+
       progress: "Progress",
       reviews: "Reviews",
       achievements: "Achievements",
+
       settings: "Settings",
     },
 
     /* =====================================================
-       PAGE NAMES
+       PAGES
        ===================================================== */
 
     pages: {
@@ -201,6 +133,176 @@ const translations = {
       reviews: "Reviews",
       achievements: "Achievements",
       settings: "Settings",
+    },
+    journal: {
+  kicker: "PERSONAL REFLECTION",
+  title: "Journal",
+  subtitle: "A quiet space to reflect, learn, and grow.",
+
+  editEntry: "EDIT ENTRY",
+  newEntry: "NEW ENTRY",
+  editTitle: "Edit your reflection",
+  writeToday: "Write today's reflection",
+
+  editDescription:
+    "Update your thoughts and save your changes.",
+
+  writeDescription:
+    "Capture what happened, what you learned, and what matters to you.",
+
+  moods: {
+    great: "Great",
+    good: "Good",
+    okay: "Okay",
+    sad: "Sad",
+    bad: "Bad",
+  },
+
+  stats: {
+    ariaLabel: "Journal statistics",
+    totalEntries: "Total Entries",
+    entriesCreated: "Entries created",
+    latestMood: "Latest Mood",
+    latestMoodDescription: "From your latest entry",
+    reflection: "Reflection",
+    active: "Active",
+    start: "Start",
+    reflectionDescription: "Your personal space",
+    entriesFound: "Entries Found",
+    searchResults: "Matching your search",
+  },
+
+  form: {
+    title: "Title",
+    titlePlaceholder:
+      "Give this reflection a meaningful title...",
+    moodQuestion: "How are you feeling?",
+    reflection: "Reflection",
+    reflectionPlaceholder:
+      "Write about your day, thoughts, lessons, gratitude, challenges, or anything you want to remember...",
+    characters: "characters",
+  },
+
+  actions: {
+    save: "Save Entry",
+    update: "Update Entry",
+  },
+
+  yourJournal: "YOUR JOURNAL",
+  pastReflections: "Past Reflections",
+
+  searchPlaceholder: "Search your journal...",
+  clearSearch: "Clear search",
+
+  updated: "Updated",
+
+  deleteConfirm:
+    "Are you sure you want to delete this journal entry?",
+
+  empty: {
+    title: "Your journal is empty",
+    noResults: "No entries found",
+    start:
+      "Write your first reflection above and begin documenting your journey.",
+    searchAgain:
+      "Try a different search term.",
+  },
+
+  summary: {
+    kicker: "JOURNAL SUMMARY",
+    emptyTitle:
+      "Start documenting your journey.",
+    oneTitle:
+      "You've started your reflection journey. Keep going.",
+    manyTitle:
+      "Keep reflecting. Your past can teach your future.",
+    oneEntry: "journal entry",
+    manyEntries: "journal entries",
+    savedLocally:
+      "saved locally on this device.",
+  },
+},
+
+    /* =====================================================
+       DAILY PLANNER
+       ===================================================== */
+
+    dailyPlanner: {
+      title: "Daily Planner",
+      subtitle: "Plan your days with intention.",
+      yearPlanner: "Year Planner",
+      yearTracker: "Year Tracker",
+      today: "Today",
+      tomorrow: "Tomorrow",
+      previous: "Previous",
+      next: "Next",
+      jumpToToday: "Jump to Today",
+      day: "Day",
+      days: "Days",
+      month: "Month",
+      months: "Months",
+      plans: "Plans",
+      plan: "Plan",
+      addPlan: "Add Plan",
+      newPlan: "New Plan",
+      planDetails: "Plan Details",
+      planOverview: "Plan Overview",
+      titleLabel: "Title",
+      time: "Time",
+      location: "Location",
+      priority: "Priority",
+      notes: "Notes",
+      tasks: "Tasks",
+      task: "Task",
+      addTask: "Add Task",
+      newTask: "New Task",
+      habits: "Habits",
+      habit: "Habit",
+      addHabit: "Add Habit",
+      newHabit: "New Habit",
+      progress: "Progress",
+      completed: "Completed",
+      incomplete: "Incomplete",
+      complete: "Complete",
+      savePlan: "Save Plan",
+      deletePlan: "Delete Plan",
+      cancel: "Cancel",
+      close: "Close",
+      edit: "Edit",
+      noPlans: "No plans yet.",
+      noTasks: "No tasks yet.",
+      noHabits: "No habits yet.",
+      addFirstPlan: "Add your first plan for this day.",
+      addTaskPlaceholder: "Enter task...",
+      addHabitPlaceholder: "Enter habit...",
+      low: "Low",
+      medium: "Medium",
+      high: "High",
+      morning: "Morning",
+      afternoon: "Afternoon",
+      evening: "Evening",
+      planCompleted: "Plan completed",
+      markComplete: "Mark as complete",
+      markIncomplete: "Mark as incomplete",
+      deleteConfirmation: "Are you sure you want to delete this plan?",
+      taskCompleted: "Task completed",
+      habitCompleted: "Habit completed",
+      progressOf: "progress",
+      monthsNames: {
+        meskerem: "Meskerem",
+        tikimt: "Tikimt",
+        hidar: "Hidar",
+        tahsas: "Tahsas",
+        tir: "Tir",
+        yekatit: "Yekatit",
+        megabit: "Megabit",
+        miazia: "Miazia",
+        ginbot: "Ginbot",
+        sene: "Sene",
+        hamle: "Hamle",
+        nehase: "Nehase",
+        pagumen: "Pagumen",
+      },
     },
 
     /* =====================================================
@@ -242,18 +344,333 @@ const translations = {
         },
         {
           quote:
+            "Build the habits today that your future self will thank you for.",
+          author: "Life Growth",
+        },
+        {
+          quote:
+            "A clear vision turns ordinary effort into intentional progress.",
+          author: "Life Growth",
+        },
+        {
+          quote:
             "Consistency compounds. Keep showing up.",
+          author: "Life Growth",
+        },
+        {
+          quote:
+            "Focus on becoming, not merely achieving.",
+          author: "Life Growth",
+        },
+        {
+          quote:
+            "The life you want is built one deliberate decision at a time.",
+          author: "Life Growth",
+        },
+        {
+          quote:
+            "Do something today that moves your future forward.",
+          author: "Life Growth",
+        },
+        {
+          quote:
+            "Your goals give direction. Your habits create the result.",
           author: "Life Growth",
         },
       ],
     },
 
     /* =====================================================
+       LANDING
+       ===================================================== */
+
+    landing: {
+      personalLifeOS: "Personal Life OS",
+      oneSystem: "ONE SYSTEM",
+      system: "THE SYSTEM",
+      philosophyLabel: "PHILOSOPHY",
+
+      badge: "DESIGN YOUR LIFE WITH INTENTION",
+
+      heroTitle1: "Design the life",
+      heroTitle2: "you want to live.",
+
+      heroDescription:
+        "Life Growth brings your vision, goals, habits, planning, learning, and progress into one focused personal operating system.",
+
+      plan: "PLAN",
+      execute: "EXECUTE",
+      grow: "GROW",
+
+      everythingTitle1: "Everything you need",
+      everythingTitle2: "to build your life.",
+
+      everythingDescription:
+        "A complete personal system designed to help you think clearly, act consistently, and grow deliberately.",
+
+      features: {
+        vision: {
+          title: "Vision",
+          description:
+            "Define the future you want and the person you want to become.",
+        },
+
+        goals: {
+          title: "Goals",
+          description:
+            "Turn your vision into measurable goals with clear progress.",
+        },
+
+        planner: {
+          title: "Daily Planner",
+          description:
+            "Transform your priorities into focused daily action.",
+        },
+
+        habits: {
+          title: "Habits",
+          description:
+            "Build systems and routines that make consistency easier.",
+        },
+
+        learning: {
+          title: "Learning",
+          description:
+            "Organize your knowledge, skills, books, and learning journey.",
+        },
+
+        progress: {
+          title: "Progress",
+          description:
+            "See how your effort compounds across every area of life.",
+        },
+      },
+
+      systemTitle:
+        "A simple system for meaningful growth.",
+
+      steps: {
+        plan: {
+          title: "Plan",
+          text:
+            "Clarify what matters and decide where you want to go.",
+        },
+
+        execute: {
+          title: "Execute",
+          text:
+            "Turn your priorities into focused actions every day.",
+        },
+
+        review: {
+          title: "Review",
+          text:
+            "Reflect on your progress and identify what needs to change.",
+        },
+
+        grow: {
+          title: "Grow",
+          text:
+            "Improve continuously and build a better version of yourself.",
+        },
+      },
+
+      philosophyTitle1: "Your life",
+      philosophyTitle2: "doesn't happen",
+      philosophyTitle3: "by accident.",
+
+      philosophyDescription:
+        "Life Growth is built around one idea: intentional living. Define your direction, build the systems that support it, and consistently take the next meaningful step.",
+
+      nextChapter: "YOUR NEXT CHAPTER",
+
+      finalTitle1: "Build a life",
+      finalTitle2: "you are proud of.",
+
+      footer: "Built for intentional growth.",
+    },
+
+    /* =====================================================
+       3D
+       ===================================================== */
+
+    threeD: {
+      lifeGrowth: "LIFE GROWTH",
+      personalLifeOS: "PERSONAL LIFE OS",
+      goals: "GOALS",
+      habits: "HABITS",
+      today: "TODAY",
+      progress: "PROGRESS",
+      dailyProgress: "DAILY PROGRESS",
+      buildTrackGrow: "BUILD • TRACK • GROW",
+    },
+    en: {
+  finance: {
+    hero: {
+      kicker: "GROW · FINANCE",
+      title: "Build a better",
+      titleHighlight: "financial future.",
+      description:
+        "Understand where your money goes, control your spending, and build financial habits that support the life you want.",
+    },
+
+    tools: {
+      kicker: "MONEY MANAGEMENT",
+      title: "Finance Tools",
+      description:
+        "Manage different parts of your financial life.",
+
+      transactions: {
+        title: "Transactions",
+        description:
+          "Record and manage your income and expenses.",
+      },
+
+      budget: {
+        title: "Budget",
+        description:
+          "Plan your spending and control your limits.",
+      },
+
+      savings: {
+        title: "Savings Goals",
+        description:
+          "Set targets and track your savings progress.",
+      },
+    },
+
+    snapshot: {
+      income: {
+        label: "MONEY RECEIVED",
+        description: "Total recorded income",
+      },
+
+      expenses: {
+        label: "MONEY SPENT",
+        description: "Total recorded expenses",
+      },
+
+      balance: {
+        label: "CURRENT BALANCE",
+        description: "Income minus expenses",
+      },
+
+      savings: {
+        label: "SAVINGS GOALS",
+        saved: "saved",
+      },
+    },
+
+    spending: {
+      kicker: "SPENDING",
+      title: "Spending by Category",
+      description:
+        "See where your recorded expenses are going.",
+      ofExpenses: "of total expenses",
+    },
+
+    savingsOverview: {
+      kicker: "SAVINGS",
+      title: "Savings Overview",
+      description:
+        "Your overall progress toward your savings targets.",
+      totalSaved: "TOTAL SAVED",
+      totalTarget: "TOTAL TARGET",
+      remaining: "REMAINING",
+      progress: "OVERALL PROGRESS",
+    },
+
+    actions: {
+      manage: "Manage →",
+      viewAll: "View all →",
+    },
+
+    activity: {
+      kicker: "ACTIVITY",
+      title: "Recent Transactions",
+      description:
+        "Your latest recorded financial activity.",
+    },
+
+    transactions: {
+      empty: {
+        title: "No transactions yet",
+        description:
+          "Add your first income or expense to start building your financial history.",
+        button: "+ Add Transaction",
+      },
+    },
+
+    transaction: "Transaction",
+
+    categories: {
+      other: "Other",
+      food: "Food",
+      transport: "Transport",
+      education: "Education",
+      health: "Health",
+      shopping: "Shopping",
+      housing: "Housing",
+      entertainment: "Entertainment",
+      bills: "Bills",
+    },
+
+    goals: {
+      kicker: "FUTURE",
+      title: "Savings Goals",
+      description:
+        "Turn your financial goals into measurable progress.",
+      goalLabel: "SAVINGS GOAL",
+      goal: "Savings Goal",
+      target: "Target",
+
+      empty: {
+        title: "No savings goals yet",
+        description:
+          "Create a goal and start building toward something meaningful.",
+        button: "+ Create Goal",
+      },
+    },
+
+    summary: {
+      kicker: "FINANCIAL SUMMARY",
+
+      empty: {
+        title:
+          "Start building your financial picture.",
+        description:
+          "Record your income and expenses to understand your current financial position.",
+      },
+
+      positive: {
+        title:
+          "Your recorded income is ahead of your expenses.",
+        description:
+          "Keep tracking your spending and use part of your surplus to build meaningful financial goals.",
+      },
+
+      negative: {
+        title:
+          "Your recorded expenses are higher than your income.",
+        description:
+          "Review your spending and identify unnecessary expenses you can reduce.",
+      },
+
+      balanced: {
+        title:
+          "Your recorded income and expenses are balanced.",
+        description:
+          "Continue tracking consistently so you can make better financial decisions.",
+      },
+    },
+  },
+},
+    /* =====================================================
        DASHBOARD
        ===================================================== */
 
     dashboard: {
-      overview: "OVERVIEW",
+      eyebrow: "OVERVIEW",
       title: "Dashboard",
       subtitle: "Your life growth at a glance.",
 
@@ -262,338 +679,422 @@ const translations = {
       tasks: "Tasks",
       habits: "Habits",
 
-      excellent:
-        "Excellent work. Keep building.",
+      excellent: "Excellent work. Keep building.",
+      good: "Good progress. Stay consistent.",
+      smallSteps: "Keep going. Small steps matter.",
+      start: "Start building.",
 
-      good:
-        "Good progress. Stay consistent.",
-
-      keepGoing:
-        "Keep going. Small steps matter.",
-
-      start:
-        "Start building.",
-
-      averageDescription:
+      averageProgress:
         "Your average progress across goals, tasks and habits.",
-
-      goalsDescription:
-        "Track your long-term goal completion.",
-
-      tasksDescription:
-        "Stay on top of today's work.",
-
-      habitsDescription:
-        "Build consistency every day.",
 
       completedOf: "completed",
 
+      goalTracking:
+        "Track your long-term goal completion.",
+
+      todayWork:
+        "Stay on top of today's work.",
+
+      consistency:
+        "Build consistency every day.",
+
       goalStatistics: "Goal Statistics",
       totalGoals: "Total Goals",
-      active: "Active",
-      completed: "Completed",
-      averageProgress: "Average Progress",
+
+      averageProgressLabel:
+        "Average Progress",
 
       overallGoalProgress:
         "Overall Goal Progress",
 
-      overallGoalDescription:
+      progressCalculated:
         "Your progress is calculated from all your goals.",
 
       yourGoals: "YOUR GOALS",
       goalProgress: "Goal Progress",
-      noGoals:
-        "You haven't created any goals yet.",
     },
+    relationships: {
+  kicker: "CONNECTION & GROWTH",
+  title: "Relationships",
+  subtitle:
+    "Build meaningful relationships and stay connected with the people who matter.",
+
+  editRelationship: "EDIT RELATIONSHIP",
+  newRelationship: "NEW RELATIONSHIP",
+
+  editTitle: "Edit relationship",
+  addTitle: "Add someone important",
+
+  editDescription:
+    "Update this person's information and save your changes.",
+
+  addDescription:
+    "Keep track of the people who support, inspire, and matter to you.",
+
+  types: {
+    family: "Family",
+    friend: "Friend",
+    partner: "Partner",
+    mentor: "Mentor",
+    colleague: "Colleague",
+    other: "Other",
+  },
+
+  stats: {
+    ariaLabel: "Relationship statistics",
+
+    total: "Total People",
+    totalDescription:
+      "People in your network",
+
+    family: "Family",
+    familyDescription:
+      "Family relationships",
+
+    friends: "Friends",
+    friendsDescription:
+      "Friends in your life",
+
+    mentors: "Mentors",
+    mentorsDescription:
+      "Mentors and guides",
+  },
+
+  form: {
+    name: "Name",
+    namePlaceholder: "Example: John",
+
+    type: "Relationship",
+
+    notes: "Notes",
+    notesPlaceholder:
+      "Important things to remember about this person...",
+  },
+
+  actions: {
+    add: "Add Relationship",
+    update: "Update Relationship",
+  },
+
+  yourPeople: "YOUR PEOPLE",
+
+  peopleTitle: "People who matter",
+
+  peopleDescription:
+    "Your personal network in one place.",
+
+  searchPlaceholder:
+    "Search relationships...",
+
+  clearSearch: "Clear search",
+
+  deleteConfirm:
+    "Are you sure you want to delete this relationship?",
+
+  empty: {
+    title: "No relationships yet",
+
+    noResults:
+      "No relationships found",
+
+    start:
+      "Add someone important to your life above.",
+
+    searchAgain:
+      "Try a different search term.",
+  },
+
+  summary: {
+    kicker: "RELATIONSHIP SUMMARY",
+
+    emptyTitle:
+      "Start investing in the people who matter.",
+
+    oneTitle:
+      "One meaningful connection is a good beginning.",
+
+    manyTitle:
+      "Strong relationships are built through consistent care.",
+
+    onePerson: "person",
+
+    manyPeople: "people",
+
+    savedLocally:
+      "saved locally on this device.",
+  },
+},
 
     /* =====================================================
        VISION
+       IMPORTANT:
+       This structure matches:
+       vision.hero.kicker
+       vision.hero.title
+       vision.hero.description
+       vision.progress.title
+       vision.sections.lifeVision.title
+       vision.coreValues.title
+       vision.summary.title
+       vision.reset.button
        ===================================================== */
 
     vision: {
-      eyebrow: "DIRECTION",
-      title: "Vision",
-      subtitle:
-        "Define the future you want to build.",
+      /* ---------------------------------------------------
+         HERO
+         --------------------------------------------------- */
 
-      lifeVision: "Life Vision",
+      hero: {
+        kicker: "PLAN YOUR LIFE",
 
-      lifeVisionDescription:
-        "Create a clear picture of the person and life you want to become.",
+        title: "Design the life you want to live.",
 
-      placeholder:
-        "Write your vision here...",
+        description:
+          "Your vision is the foundation of your Life Growth system. Define where you want to go, who you want to become, and what principles will guide you.",
 
-      saveVision: "Save Vision",
+        autoSave: "Auto-save enabled",
 
-      saved:
-        "Your vision has been saved.",
+        saved: "Vision saved",
 
-      empty:
-        "Your vision has not been defined yet.",
+        complete: "complete",
 
-      editVision: "Edit Vision",
-    },
+        vision: "VISION",
+      },
 
-    /* =====================================================
-       GOALS
-       ===================================================== */
+      /* ---------------------------------------------------
+         PROGRESS
+         --------------------------------------------------- */
 
-    goalsPage: {
-      eyebrow: "PLAN",
-      title: "Goals",
-      subtitle:
-        "Turn your vision into measurable progress.",
-
-      addGoal: "Add Goal",
-      newGoal: "New Goal",
+      progress: {
+        eyebrow: "YOUR DIRECTION",
 
-      goalTitle: "Goal title",
-      description: "Description",
-      category: "Category",
-      deadline: "Deadline",
-      status: "Status",
-      progress: "Progress",
-
-      createGoal: "Create Goal",
-      updateGoal: "Update Goal",
-
-      active: "Active",
-      completed: "Completed",
-
-      noGoals:
-        "No goals yet. Create your first goal.",
-    },
-
-    /* =====================================================
-       DAILY PLANNER
-       ===================================================== */
-
-    dailyPlanner: {
-      eyebrow: "DAILY EXECUTION",
-      title: "Daily Planner",
-      subtitle:
-        "Plan today. Execute with intention.",
-
-      today: "Today",
-      tomorrow: "Tomorrow",
-
-      plans: "Plans",
-      planDetails: "Plan Details",
-
-      addPlan: "Add Plan",
-      createPlan: "Create Plan",
-
-      titleLabel: "Title",
-      descriptionLabel: "Description",
-      timeLabel: "Time",
-      priorityLabel: "Priority",
-
-      high: "High",
-      medium: "Medium",
-      low: "Low",
-
-      completed: "Completed",
-      pending: "Pending",
-
-      savePlan: "Save Plan",
-      deletePlan: "Delete Plan",
-
-      noPlans:
-        "No plans for this day yet.",
-    },
-
-    /* =====================================================
-       PROJECTS
-       ===================================================== */
-
-    projects: {
-      eyebrow: "EXECUTION",
-      title: "Projects",
-      subtitle:
-        "Manage meaningful work from idea to completion.",
-
-      newProject: "New Project",
-      projectName: "Project name",
-      description: "Description",
-      status: "Status",
-      progress: "Progress",
-
-      active: "Active",
-      completed: "Completed",
-
-      noProjects:
-        "No projects yet.",
-    },
-
-    /* =====================================================
-       LEARNING
-       ===================================================== */
-
-    learning: {
-      eyebrow: "GROW",
-      title: "Learning",
-      subtitle:
-        "Build knowledge and valuable skills.",
-
-      addLearning: "Add Learning",
-      subject: "Subject",
-      skill: "Skill",
-      notes: "Notes",
-
-      noLearning:
-        "No learning items yet.",
-    },
-
-    /* =====================================================
-       JOURNAL
-       ===================================================== */
-
-    journal: {
-      eyebrow: "REFLECTION",
-      title: "Journal",
-      subtitle:
-        "Reflect, understand and grow.",
-
-      newEntry: "New Entry",
-      titleLabel: "Title",
-      entry: "Journal Entry",
-      saveEntry: "Save Entry",
-
-      noEntries:
-        "No journal entries yet.",
-    },
-
-    /* =====================================================
-       RELATIONSHIPS
-       ===================================================== */
-
-    relationships: {
-      eyebrow: "PEOPLE",
-      title: "Relationships",
-      subtitle:
-        "Invest intentionally in meaningful relationships.",
-
-      addRelationship: "Add Relationship",
-      name: "Name",
-      type: "Relationship",
-      notes: "Notes",
-
-      noRelationships:
-        "No relationships added yet.",
-    },
-
-    /* =====================================================
-       FINANCE
-       ===================================================== */
-
-    finance: {
-      eyebrow: "MONEY",
-      title: "Finance",
-      subtitle:
-        "Understand and manage your financial life.",
-
-      overview: "Overview",
-      transactions: "Transactions",
-      budget: "Budget",
-      savings: "Savings Goals",
-      accounts: "Accounts",
-      analytics: "Analytics",
-
-      income: "Income",
-      expenses: "Expenses",
-      balance: "Balance",
-
-      addTransaction: "Add Transaction",
-
-      noTransactions:
-        "No transactions yet.",
-    },
-
-    /* =====================================================
-       PROGRESS
-       ===================================================== */
-
-    progress: {
-      eyebrow: "REVIEW",
-      title: "Progress",
-      subtitle:
-        "See how consistently you are moving forward.",
-
-      overallProgress: "Overall Progress",
-      goals: "Goals",
-      habits: "Habits",
-      tasks: "Tasks",
-
-      noProgress:
-        "There is not enough data yet.",
-    },
-
-    /* =====================================================
-       REVIEWS
-       ===================================================== */
-
-    reviews: {
-      eyebrow: "REFLECTION",
-      title: "Reviews",
-      subtitle:
-        "Review your days, weeks and months.",
-
-      daily: "Daily",
-      weekly: "Weekly",
-      monthly: "Monthly",
-
-      review: "Review",
-      notes: "Notes",
-
-      noReviews:
-        "No reviews yet.",
-    },
-
-    /* =====================================================
-       ACHIEVEMENTS
-       ===================================================== */
-
-    achievements: {
-      eyebrow: "MILESTONES",
-      title: "Achievements",
-      subtitle:
-        "Celebrate the progress you have earned.",
-
-      unlocked: "Unlocked",
-      locked: "Locked",
-
-      noAchievements:
-        "No achievements yet.",
-    },
-
-    /* =====================================================
-       SETTINGS
-       ===================================================== */
-
-    settings: {
-      eyebrow: "SYSTEM",
-      title: "Settings",
-      subtitle:
-        "Customize your Life Growth experience.",
-
-      language: "Language",
-      appearance: "Appearance",
-      notifications: "Notifications",
-
-      english: "English",
-      afaanOromoo: "Afaan Oromoo",
-      amharic: "አማርኛ",
-
-      saveSettings: "Save Settings",
+        title: "Vision Progress",
+
+        description:
+          "A clear direction turns random effort into intentional progress.",
+
+        areasDefined: "areas defined",
+
+        continue: "Continue →",
+
+        complete: "✓ Vision complete",
+      },
+
+      /* ---------------------------------------------------
+         GENERAL
+         --------------------------------------------------- */
+
+      thinkDeeply: "THINK DEEPLY",
+
+      writeHonestly:
+        "Write honestly. This is for you.",
+
+      fieldFooter: "characters",
+
+      /* ---------------------------------------------------
+         SECTIONS
+         --------------------------------------------------- */
+
+      sections: {
+        lifeVision: {
+          number: "01",
+
+          subtitle:
+            "Begin with the destination.",
+
+          title: "Life Vision",
+
+          question:
+            "If your life develops exceptionally well, what does it look like?",
+
+          placeholder:
+            "Describe the life you genuinely want to create. Think about your character, career, relationships, health, finances, faith, contribution, and daily lifestyle.",
+
+          maxLength: 1000,
+        },
+
+        mission: {
+          number: "02",
+
+          subtitle:
+            "Define your reason.",
+
+          title: "Personal Mission",
+
+          question:
+            "What kind of person do you want to be, and what do you want your life to contribute?",
+
+          placeholder:
+            "My mission is to become..., to serve..., to build..., and to use my abilities to...",
+
+          maxLength: 700,
+        },
+
+        oneYear: {
+          number: "03A",
+
+          subtitle:
+            "Make the vision actionable.",
+
+          title: "One-Year Direction",
+
+          question:
+            "What meaningful results would you like to achieve within the next year?",
+
+          placeholder:
+            "By this time next year, I want to have...",
+
+          maxLength: 700,
+        },
+
+        threeYear: {
+          number: "03B",
+
+          subtitle:
+            "Think beyond today.",
+
+          title: "Three-Year Direction",
+
+          question:
+            "What should your life, character, skills, relationships, and career look like in three years?",
+
+          placeholder:
+            "Three years from now, I want my life to look like...",
+
+          maxLength: 700,
+        },
+
+        fiveYear: {
+          number: "03C",
+
+          subtitle:
+            "Design the larger picture.",
+
+          title: "Five-Year Direction",
+
+          question:
+            "What future are you intentionally building?",
+
+          placeholder:
+            "Five years from now, I want to have become...",
+
+          maxLength: 700,
+        },
+
+        futureSelf: {
+          number: "04",
+
+          subtitle:
+            "Identity before achievement.",
+
+          title: "Future Self",
+
+          question:
+            "Who are you becoming?",
+
+          placeholder:
+            "Describe your future self. How does this person think, work, communicate, handle difficulty, manage time, treat people, and make decisions?",
+
+          maxLength: 900,
+        },
+      },
+
+      /* ---------------------------------------------------
+         CORE VALUES
+         --------------------------------------------------- */
+
+      coreValues: {
+        number: "05",
+
+        eyebrow: "PRINCIPLES",
+
+        title: "Core Values",
+
+        compass: "YOUR INNER COMPASS",
+
+        question:
+          "What principles should guide your decisions?",
+
+        description:
+          "Your values help you decide what deserves your time, attention, energy, and commitment.",
+
+        selected: "SELECTED",
+
+        yourValues: "Your Values",
+
+        customPlaceholder:
+          "Add your own value...",
+
+        addValue:
+          "+ Add Value",
+
+        values: {
+          faith: "Faith",
+          family: "Family",
+          health: "Health",
+          learning: "Learning",
+          discipline: "Discipline",
+          integrity: "Integrity",
+          growth: "Growth",
+          freedom: "Freedom",
+          courage: "Courage",
+          service: "Service",
+        },
+      },
+
+      /* ---------------------------------------------------
+         SUMMARY
+         --------------------------------------------------- */
+
+      summary: {
+        eyebrow: "VISION SUMMARY",
+
+        title: "Vision Summary",
+
+        defined: "defined",
+
+        complete: "✓ Complete",
+
+        lifeVision: "Life Vision",
+
+        mission: "Mission",
+
+        futureSelf: "Future Self",
+
+        coreValues: "Core Values",
+
+        notDefined:
+          "Not defined yet.",
+      },
+
+      /* ---------------------------------------------------
+         RESET
+         --------------------------------------------------- */
+
+      reset: {
+        eyebrow: "RESET",
+
+        description:
+          "Start over only if your direction has genuinely changed.",
+
+        button: "Clear Vision",
+
+        confirmation:
+          "Are you sure you want to clear your entire vision?",
+      },
     },
   },
+  
 
-  /* =========================================================
+  /* =======================================================
      AFAAN OROMOO
-     ========================================================= */
+     ======================================================= */
 
   om: {
+    /* =====================================================
+       COMMON
+       ===================================================== */
+
     common: {
       language: "Afaan",
       home: "Mana",
@@ -601,157 +1102,179 @@ const translations = {
       startBuilding: "Ijaaruu Jalqabi",
       exploreLifeOS: "Life OS Ilaali",
       enterLifeGrowth: "Life Growth Seeni",
+
       save: "Olkaa'i",
       cancel: "Haqi",
       delete: "Haqi",
       edit: "Gulaali",
       add: "Dabali",
       close: "Cufi",
+
+      back: "Duubatti",
+      next: "Itti Aanu",
+      previous: "Kan Duraa",
+
       search: "Barbaadi",
       loading: "Fe'amaa jira...",
-      noData: "Odeeffannoon hin jiru",
+
+      yes: "Eeyyee",
+      no: "Lakki",
+      all: "Hunda",
+      none: "Homaa",
+
       today: "Har'a",
       completed: "Xumurame",
       active: "Hojii irra",
+
       progress: "Adeemsa",
-      total: "Waliigala",
+
+      name: "Maqaa",
+      title: "Mata-duree",
+      description: "Ibsa",
+
+      date: "Guyyaa",
+      time: "Yeroo",
+
+      status: "Haala",
+      category: "Ramaddii",
+      priority: "Dursa",
+      notes: "Yaadannoo",
     },
 
-    landing: {
-      personalLifeOS: "Life OS Dhuunfaa",
-      oneSystem: "SIRNA TOKKO",
-      system: "SIRNICHAA",
-      philosophyLabel: "YAADA",
-      badge: "SIRNA JIREENYAA KEE DHOOLLEESSU",
-
-      heroTitle1: "Jireenya",
-      heroTitle2: "barbaaddu ijaari.",
-
-      heroDescription:
-        "Fuuldura kee karoorsi, wantoota murteessoo hojiitti hiiki, amala gaarii ijaari, guddina kees sirna tokko keessatti hordofi.",
-
-      plan: "KAROORI",
-      execute: "HOJII IRRA OOLCHI",
-      grow: "GUDDADHU",
-
-      everythingTitle1: "Wanti si barbaachisu hundi.",
-      everythingTitle2: "Sirna tokko keessatti.",
-
-      everythingDescription:
-        "Life Growth kaayyoo, amala, karoora, barnoota, hariiroo, maallaqa fi guddina kee bakka tokko keessatti walitti qaba.",
-
-      systemTitle:
-        "Yaada kee gara hojii itti fufiinsa qabuutti jijjiiri.",
-
-      philosophyTitle1: "Jireenyi kee",
-      philosophyTitle2: "tasuma hin jijjiiramu",
-      philosophyTitle3: "ofumaan.",
-
-      philosophyDescription:
-        "Murtiiwwan xixiqqoo yeroo hunda irra deddeebi'aman fuuldura kee ijaaru.",
-
-      nextChapter: "BOQONNAA KEESSAN ITTI AANU",
-
-      finalTitle1: "Jireenya kee",
-      finalTitle2: "fooyya'aa ijaari.",
-
-      footer:
-        "Kaayyeffadhu. Itti fufiinsaan hojjedhu. Guddadhu.",
-
-      features: {
-        vision: {
-          title: "Mul'ata",
-          description:
-            "Kallattii fi jireenya gara fuulduraa barbaaddu murteessi.",
-        },
-
-        goals: {
-          title: "Kaayyoo",
-          description:
-            "Mul'ata kee gara kaayyoo safaramuutti jijjiiri.",
-        },
-
-        planner: {
-          title: "Karoora Guyyaa",
-          description:
-            "Wantoota murteessoo gara hojii guyyaa ifaatti jijjiiri.",
-        },
-
-        habits: {
-          title: "Amala",
-          description:
-            "Amala yeroo dheeraa guddina fidu ijaari.",
-        },
-
-        learning: {
-          title: "Barnoota",
-          description:
-            "Beekumsa, dandeettii fi guddina kee hordofi.",
-        },
-
-        progress: {
-          title: "Guddina",
-          description:
-            "Imala kee ilaaliitii guddina kee hubadhu.",
-        },
-      },
-
-      steps: {
-        plan: {
-          title: "Karoorsi",
-          text:
-            "Wanti siif barbaachisaa ta'e adda baasiitii kallattii murteessi.",
-        },
-
-        execute: {
-          title: "Hojii Irra Oolchi",
-          text:
-            "Kaayyoo kee gara hojii guyyaa ifaatti jijjiiri.",
-        },
-
-        review: {
-          title: "Irra Deebi'i",
-          text:
-            "Waan raawwatame madaaliitii irraa baradhu.",
-        },
-
-        grow: {
-          title: "Guddadhu",
-          text:
-            "Sirna kee fooyyeessuun yeroo hunda guddadhu.",
-        },
-      },
-    },
+    /* =====================================================
+       SIDEBAR
+       ===================================================== */
 
     sidebar: {
       brand: "LIFE GROWTH",
       subtitle: "Life OS Dhuunfaa",
 
-      openMenu: "Marii bani",
-      closeMenu: "Marii cufi",
+      openMenu: "Qajeelcha bani",
+      closeMenu: "Qajeelcha cufi",
 
       sections: {
         plan: "KAROORA",
         do: "HOJII",
         grow: "GUDDINA",
-        review: "IRRA DEEBII",
+        review: "QORANSA",
         system: "SIRNA",
       },
 
       vision: "Mul'ata",
       goals: "Kaayyoo",
+
       dashboard: "Daashboordii",
       dailyPlanner: "Karoora Guyyaa",
       projects: "Pirojektoota",
+
       learning: "Barnoota",
-      journal: "Kitaaba Yaadaa",
-      relationships: "Hariiroo",
+      journal: "Barruu Guyyaa",
+      relationships: "Hariiroowwan",
       finance: "Maallaqa",
-      progress: "Guddina",
-      reviews: "Irra Deebii",
+
+      progress: "Adeemsa",
+      reviews: "Qorannoo",
       achievements: "Milkaa'inoota",
+
       settings: "Qindaa'ina",
     },
+    journal: {
+  kicker: "YAADA OFII KEESSAA",
+  title: "Kitaaba Yaadaa",
+  subtitle:
+    "Iddoo tasgabbaa’aa itti yaada kee xiinxaltu, barattu fi guddattu.",
+
+  editEntry: "GALMEE SIRREESSI",
+  newEntry: "GALMEE HAARAA",
+  editTitle: "Yaada kee sirreessi",
+  writeToday: "Yaada har'aa kee barreessi",
+
+  editDescription:
+    "Yaada kee fooyyeessii jijjiirama kee olkaa'i.",
+
+  writeDescription:
+    "Waan ta'e, waan baratte fi waan siif barbaachisaa ta'e barreessi.",
+
+  moods: {
+    great: "Baay'ee Gaarii",
+    good: "Gaarii",
+    okay: "Giddu Galeessa",
+    sad: "Gaddaa",
+    bad: "Hamaa",
+  },
+
+  stats: {
+    ariaLabel: "Odeeffannoo gabaabaa Journal",
+    totalEntries: "Galmeewwan Waliigalaa",
+    entriesCreated: "Galmeewwan uumaman",
+    latestMood: "Miira Dhumaa",
+    latestMoodDescription:
+      "Galmee kee isa dhumaa irraa",
+    reflection: "Xiinxala",
+    active: "Hojii Irra Jira",
+    start: "Jalqabi",
+    reflectionDescription:
+      "Iddoo yaada dhuunfaa keetii",
+    entriesFound: "Galmeewwan Argaman",
+    searchResults:
+      "Bu'aa barbaacha keetii",
+  },
+
+  form: {
+    title: "Mata-duree",
+    titlePlaceholder:
+      "Yaada kanaaf mata-duree hiika qabu kenni...",
+    moodQuestion: "Akkamitti of dhagahaa jirta?",
+    reflection: "Xiinxala",
+    reflectionPlaceholder:
+      "Waa'ee guyyaa kee, yaada kee, waan baratte, galata, rakkoo ykn waan yaadachuu barbaaddu barreessi...",
+    characters: "qubee",
+  },
+
+  actions: {
+    save: "Galmee Olkaa'i",
+    update: "Galmee Haaromsi",
+  },
+
+  yourJournal: "JOURNAL KEE",
+  pastReflections: "Yaadota Darban",
+
+  searchPlaceholder:
+    "Journal kee keessaa barbaadi...",
+  clearSearch: "Barbaacha haqii",
+
+  updated: "Haaromfame",
+
+  deleteConfirm:
+    "Galmee journal kana haquu akka barbaaddu mirkaneeffatteettaa?",
+
+  empty: {
+    title: "Journal kee duwwaa dha",
+    noResults: "Galmeen hin argamne",
+    start:
+      "Yaada kee isa jalqabaa armaan olitti barreessuun imala kee galmeessuu jalqabi.",
+    searchAgain:
+      "Jecha barbaacha gara biraa yaali.",
+  },
+
+  summary: {
+    kicker: "CUUNFAA JOURNAL",
+    emptyTitle:
+      "Imala kee galmeessuu jalqabi.",
+    oneTitle:
+      "Imala yaada ofii kee xiinxaluu jalqabdeetta. Itti fufi.",
+    manyTitle:
+      "Itti fufiitii of xiinxali. Wanti darbe gara fuulduraatti si barsiisuu danda'a.",
+    oneEntry: "galmee journal",
+    manyEntries: "galmeewwan journal",
+    savedLocally:
+      "meeshaa kana irratti qofa olkaa'amaniiru.",
+  },
+},
+
+    /* =====================================================
+       PAGES
+       ===================================================== */
 
     pages: {
       dashboard: "Daashboordii",
@@ -760,51 +1283,275 @@ const translations = {
       dailyPlanner: "Karoora Guyyaa",
       projects: "Pirojektoota",
       learning: "Barnoota",
-      journal: "Kitaaba Yaadaa",
-      relationships: "Hariiroo",
+      journal: "Barruu Guyyaa",
+      relationships: "Hariiroowwan",
       finance: "Maallaqa",
-      progress: "Guddina",
-      reviews: "Irra Deebii",
+      progress: "Adeemsa",
+      reviews: "Qorannoo",
       achievements: "Milkaa'inoota",
       settings: "Qindaa'ina",
     },
 
+    /* =====================================================
+       DAILY PLANNER — AFAAN OROMOO
+       ===================================================== */
+
+    dailyPlanner: {
+      title: "Karoora Guyyaa",
+      subtitle: "Guyyaa kee kaayyoodhaan karoorsi.",
+      yearPlanner: "Karoora Waggaa",
+      yearTracker: "Hordoffii Waggaa",
+      today: "Har'a",
+      tomorrow: "Boru",
+      previous: "Kan Duraa",
+      next: "Itti Aanu",
+      jumpToToday: "Gara Har'aatti Deebi'i",
+      day: "Guyyaa",
+      days: "Guyyoota",
+      month: "Ji'a",
+      months: "Ji'oota",
+      plans: "Karoora",
+      plan: "Karoora",
+      addPlan: "Karoora Dabali",
+      newPlan: "Karoora Haaraa",
+      planDetails: "Bal'ina Karooraa",
+      planOverview: "Cuunfaa Karooraa",
+      titleLabel: "Mata-duree",
+      time: "Yeroo",
+      location: "Bakka",
+      priority: "Dursa",
+      notes: "Yaadannoo",
+      tasks: "Hojiiwwan",
+      task: "Hojii",
+      addTask: "Hojii Dabali",
+      newTask: "Hojii Haaraa",
+      habits: "Amaloota",
+      habit: "Amala",
+      addHabit: "Amala Dabali",
+      newHabit: "Amala Haaraa",
+      progress: "Adeemsa",
+      completed: "Xumurame",
+      incomplete: "Hin xumuramne",
+      complete: "Xumuri",
+      savePlan: "Karoora Olkaa'i",
+      deletePlan: "Karoora Haqi",
+      cancel: "Haqi",
+      close: "Cufi",
+      edit: "Gulaali",
+      noPlans: "Hanga ammaatti karoora hin jiru.",
+      noTasks: "Hanga ammaatti hojii hin jiru.",
+      noHabits: "Hanga ammaatti amala hin jiru.",
+      addFirstPlan: "Guyyaa kanaaf karoora kee isa jalqabaa dabali.",
+      addTaskPlaceholder: "Hojii galchi...",
+      addHabitPlaceholder: "Amala galchi...",
+      low: "Xiqqaa",
+      medium: "Giddugaleessa",
+      high: "Olaanaa",
+      morning: "Ganama",
+      afternoon: "Waaree booda",
+      evening: "Galgala",
+      planCompleted: "Karoora xumurameera",
+      markComplete: "Akka xumurameetti mallatteessi",
+      markIncomplete: "Akka hin xumuramneetti mallatteessi",
+      deleteConfirmation: "Dhugumaan karoora kana haquu barbaaddaa?",
+      taskCompleted: "Hojiin xumurameera",
+      habitCompleted: "Amalli xumurameera",
+      progressOf: "adeemsa",
+      monthsNames: {
+        meskerem: "Maskaram",
+        tikimt: "Tikimt",
+        hidar: "Hidar",
+        tahsas: "Tahsas",
+        tir: "Tir",
+        yekatit: "Yekatit",
+        megabit: "Megabit",
+        miazia: "Miazia",
+        ginbot: "Ginbot",
+        sene: "Sene",
+        hamle: "Hamle",
+        nehase: "Nehase",
+        pagumen: "Pagume",
+      },
+    },
+
+    /* =====================================================
+       HEADER
+       ===================================================== */
+
     header: {
       systemLabel: "LIFE OS DHUUNFAA",
       buildYourLife: "JIREENYA KEE IJAARI",
-      dailyDirection: "KALLATTII GUYYAA",
+      dailyDirection: "QAJEE LCHA GUYYAA",
       newMotivation: "Jajjabina haaraa",
       profile: "Profaayilii",
 
       quotes: [
         {
           quote:
-            "Fuuldurri kee waan har'a hojjettu irraa ijaarama.",
+            "Fuuldurri kee waan har'a hojjettu irraa uumama.",
           author: "Robert Kiyosaki",
         },
         {
           quote:
-            "Tarkaanfiin xiqqaan guyyaa guyyaan bu'aa guddaa fida.",
+            "Tarkaanfiiwwan xixiqqoo guyyaa guyyaan bu'aa guddaa uumu.",
           author: "Life Growth",
         },
         {
           quote:
-            "Itti fufiinsi bu'aa walitti qaba.",
+            "Waan amma barbaaddu fi waan caalaa barbaaddu gidduu filachuun naamusa.",
+          author: "Abraham Lincoln",
+        },
+        {
+          quote:
+            "Kallattiin jireenya kee saffisa kee caalaa barbaachisaa dha.",
           author: "Life Growth",
         },
         {
           quote:
-            "Tarkaanfii itti aanu qofa fudhadhu.",
+            "Karaa guutuu arguu hin qabdu. Tarkaanfii itti aanu qofa fudhadhu.",
           author: "Life Growth",
         },
       ],
     },
 
+    /* =====================================================
+       LANDING
+       ===================================================== */
+
+    landing: {
+      personalLifeOS: "Life OS Dhuunfaa",
+      oneSystem: "SIRNA TOKKO",
+      system: "SIRNICHAA",
+      philosophyLabel: "YAADA BU'UURAA",
+
+      badge:
+        "JIREENYA KEE KAAYYOO FI QORANNOON DIZAAYIN GODHI",
+
+      heroTitle1: "Jireenya",
+      heroTitle2: "jiraachuu barbaaddu ijaari.",
+
+      heroDescription:
+        "Life Growth mul'ata, kaayyoo, amala, karoora, barnoota fi adeemsa kee sirna dhuunfaa tokko keessatti walitti qaba.",
+
+      plan: "KAROORA",
+      execute: "HOJII",
+      grow: "GUDDADHU",
+
+      everythingTitle1: "Waan barbaaddu hunda",
+      everythingTitle2: "jireenya kee ijaaruuf.",
+
+      everythingDescription:
+        "Sirna dhuunfaa guutuu kan yaada kee qulqulleessu, hojii itti fufiinsa qabu siif ijaaru fi guddina kee qajeelchu.",
+
+      features: {
+        vision: {
+          title: "Mul'ata",
+          description:
+            "Fuuldura barbaaddu fi nama ta'uu barbaaddu ibsi.",
+        },
+
+        goals: {
+          title: "Kaayyoo",
+          description:
+            "Mul'ata kee kaayyoo safaramuu danda'utti jijjiiri.",
+        },
+
+        planner: {
+          title: "Karoora Guyyaa",
+          description:
+            "Dursa kee hojii guyyaa irratti jijjiiri.",
+        },
+
+        habits: {
+          title: "Amala",
+          description:
+            "Sirna fi amala itti fufiinsa qabu ijaari.",
+        },
+
+        learning: {
+          title: "Barnoota",
+          description:
+            "Beekumsa, dandeettii fi adeemsa barnoota kee qindeessi.",
+        },
+
+        progress: {
+          title: "Adeemsa",
+          description:
+            "Akka carraan kee kutaa jireenyaa hunda keessatti dabalaa jiru ilaali.",
+        },
+      },
+
+      systemTitle:
+        "Sirna salphaa guddina hiika qabuuf.",
+
+      steps: {
+        plan: {
+          title: "Karoora",
+          text:
+            "Waan barbaachisaa ta'e adda baasiitii gara fuulduraa kee murteessi.",
+        },
+
+        execute: {
+          title: "Hojii",
+          text:
+            "Dursa kee hojii guyyaa irratti jijjiiri.",
+        },
+
+        review: {
+          title: "Qoradhu",
+          text:
+            "Adeemsa kee ilaaliitii waan jijjiiramuu qabu adda baasi.",
+        },
+
+        grow: {
+          title: "Guddadhu",
+          text:
+            "Yeroo hunda fooyya'iitii of kee isa fooyya'aa ijaari.",
+        },
+      },
+
+      philosophyTitle1: "Jireenyi kee",
+      philosophyTitle2: "tasuma hin uumamu",
+      philosophyTitle3: "tasumaa.",
+
+      philosophyDescription:
+        "Life Growth yaada tokko irratti hundaa'a: jireenya kaayyoodhaan jiraachuu. Kallattii kee murteessi, sirna si deeggaru ijaari, tarkaanfii hiika qabu itti aanutti fufi.",
+
+      nextChapter:
+        "BOQONNAA KEESSAN ITTI AANU",
+
+      finalTitle1: "Jireenya",
+      finalTitle2: "itti boontu ijaari.",
+
+      footer:
+        "Guddina kaayyoodhaaf kan ijaarame.",
+    },
+
+    /* =====================================================
+       3D
+       ===================================================== */
+
+    threeD: {
+      lifeGrowth: "LIFE GROWTH",
+      personalLifeOS: "LIFE OS DHUUNFAA",
+      goals: "KAAYYOO",
+      habits: "AMALA",
+      today: "HAR'A",
+      progress: "ADEEMSA",
+      dailyProgress: "ADEEMSA GUYYAA",
+      buildTrackGrow:
+        "IJAARI • HORDOFI • GUDDADHU",
+    },
+
+    /* =====================================================
+       DASHBOARD
+       ===================================================== */
+
     dashboard: {
-      overview: "CUUNFAA",
+      eyebrow: "CUUNFAA",
       title: "Daashboordii",
       subtitle:
-        "Guddina jireenyaa kee bakka tokko irraa ilaali.",
+        "Guddina jireenya kee yeroo tokkoon ilaali.",
 
       lifeGrowth: "Guddina Jireenyaa",
       goals: "Kaayyoo",
@@ -815,425 +1562,666 @@ const translations = {
         "Hojii gaarii. Itti fufi.",
 
       good:
-        "Guddinni gaarii dha. Itti fufi.",
+        "Adeemsi gaarii dha. Itti fufiinsa qabaadhu.",
 
-      keepGoing:
+      smallSteps:
         "Itti fufi. Tarkaanfiin xiqqaan barbaachisaa dha.",
 
       start:
         "Ijaaruu jalqabi.",
 
-      averageDescription:
-        "Guddina giddugaleessaa kaayyoo, hojii fi amala kee.",
+      averageProgress:
+        "Giddugaleessa adeemsa kaayyoo, hojii fi amala kee.",
 
-      goalsDescription:
-        "Xumura kaayyoo yeroo dheeraa hordofi.",
+      completedOf:
+        "xumurame",
 
-      tasksDescription:
-        "Hojii har'aa kee sirnaan hordofi.",
+      goalTracking:
+        "Xumura kaayyoo yeroo dheeraa kee hordofi.",
 
-      habitsDescription:
+      todayWork:
+        "Hojii har'aa kee sirriitti hordofi.",
+
+      consistency:
         "Guyyaa guyyaan itti fufiinsa ijaari.",
 
-      completedOf: "xumurame",
+      goalStatistics:
+        "Lakkoofsa Kaayyoo",
 
-      goalStatistics: "Istaatistiksii Kaayyoo",
-      totalGoals: "Kaayyoo Waliigalaa",
-      active: "Hojii Irra",
-      completed: "Xumurame",
-      averageProgress: "Guddina Giddugaleessaa",
+      totalGoals:
+        "Kaayyoo Hunda",
+
+      averageProgressLabel:
+        "Giddugaleessa Adeemsa",
 
       overallGoalProgress:
-        "Guddina Kaayyoo Waliigalaa",
+        "Adeemsa Waliigalaa Kaayyoo",
 
-      overallGoalDescription:
-        "Guddinni kee kaayyoo kee hunda irraa shallagama.",
+      progressCalculated:
+        "Adeemsi kee kaayyoo kee hunda irraa shallagama.",
 
-      yourGoals: "KAA'YYOO KEE",
-      goalProgress: "Guddina Kaayyoo",
-      noGoals:
-        "Ammaaf kaayyoon hin uumamne.",
+      yourGoals:
+        "KAAYYOO KEE",
+
+      goalProgress:
+        "Adeemsa Kaayyoo",
     },
+    relationships: {
+  kicker: "WALITTI DHUFEENYAA FI GUDDINA",
+  title: "Walitti Dhufeenya",
+  subtitle:
+    "Walitti dhufeenya hiika qabu ijaariitii namoota siif barbaachisan waliin walitti dhufeenya kee eegi.",
+
+  editRelationship: "WALITTI DHUFEENYA SIRREESSI",
+  newRelationship: "WALITTI DHUFEENYA HAARAA",
+
+  editTitle: "Walitti dhufeenya sirreessi",
+  addTitle: "Nama siif barbaachisaa ta'e dabali",
+
+  editDescription:
+    "Odeeffannoo nama kanaa haaromsiitii jijjiirama kee olkaa'i.",
+
+  addDescription:
+    "Namoota si deeggaran, si kakaasan fi siif barbaachisan galmeessi.",
+
+  types: {
+    family: "Maatii",
+    friend: "Hiriyyaa",
+    partner: "Michuu",
+    mentor: "Gorsaa",
+    colleague: "Hojjetaa Waliinii",
+    other: "Kan Biraa",
+  },
+
+  stats: {
+    ariaLabel:
+      "Odeeffannoo gabaabaa walitti dhufeenyaa",
+
+    total: "Namoota Waliigalaa",
+    totalDescription:
+      "Namoota network kee keessa jiran",
+
+    family: "Maatii",
+    familyDescription:
+      "Walitti dhufeenya maatii",
+
+    friends: "Hiriyoota",
+    friendsDescription:
+      "Hiriyoota jireenya kee keessa jiran",
+
+    mentors: "Gorsitoota",
+    mentorsDescription:
+      "Gorsitootaa fi qajeelchitoota",
+  },
+
+  form: {
+    name: "Maqaa",
+    namePlaceholder: "Fakkeenya: John",
+
+    type: "Walitti Dhufeenya",
+
+    notes: "Yaadannoo",
+    notesPlaceholder:
+      "Waan barbaachisaa nama kana ilaalchisee yaadachuu qabdu barreessi...",
+  },
+
+  actions: {
+    add: "Walitti Dhufeenya Dabali",
+    update: "Walitti Dhufeenya Haaromsi",
+  },
+
+  yourPeople: "NAMOOTA KEE",
+
+  peopleTitle: "Namoota siif barbaachisan",
+
+  peopleDescription:
+    "Network dhuunfaa kee bakka tokkotti.",
+
+  searchPlaceholder:
+    "Walitti dhufeenya barbaadi...",
+
+  clearSearch:
+    "Barbaacha haqii",
+
+  deleteConfirm:
+    "Walitti dhufeenya kana haquu akka barbaaddu mirkaneeffatteettaa?",
+
+  empty: {
+    title:
+      "Hanga ammaatti walitti dhufeenyi hin jiru",
+
+    noResults:
+      "Walitti dhufeenyi hin argamne",
+
+    start:
+      "Nama jireenya kee keessatti barbaachisaa ta'e armaan olitti dabali.",
+
+    searchAgain:
+      "Jecha barbaacha gara biraa yaali.",
+  },
+
+  summary: {
+    kicker:
+      "CUUNFAA WALITTI DHUFEENYAA",
+
+    emptyTitle:
+      "Namoota siif barbaachisan irratti xiyyeeffachuu jalqabi.",
+
+    oneTitle:
+      "Walitti dhufeenyi hiika qabu tokko jalqaba gaarii dha.",
+
+    manyTitle:
+      "Walitti dhufeenyi cimaa kunuunsa yeroo yerootti taasifamuun ijaarama.",
+
+    onePerson: "nama",
+
+    manyPeople: "namoota",
+
+    savedLocally:
+      "meeshaa kana irratti qofa olkaa'amaniiru.",
+  },
+},
+om: {
+  finance: {
+    hero: {
+      kicker: "GUDDADHU · MAALLQA",
+      title: "Fuuldura maallaqaa",
+      titleHighlight: "fooyya’aa ijaari.",
+      description:
+        "Maallaqni kee eessa akka deemu hubadhu, baasii kee to’adhu, akkasumas amala maallaqaa jireenya barbaaddu deeggaru ijaari.",
+    },
+
+    tools: {
+      kicker: "BULCHIINSA MAALLQAA",
+      title: "Meeshaalee Maallaqaa",
+      description:
+        "Kutaalee jireenya maallaqaa kee adda addaa bulchi.",
+
+      transactions: {
+        title: "Daldala Maallaqaa",
+        description:
+          "Galii fi baasii kee galmeessi fi bulchi.",
+      },
+
+      budget: {
+        title: "Baajata",
+        description:
+          "Baasii kee karoorsiitii daangaa kee to’adhu.",
+      },
+
+      savings: {
+        title: "Kaayyoo Qusannaa",
+        description:
+          "Kaayyoo kaa’iitii adeemsa qusannaa kee hordofi.",
+      },
+    },
+
+    snapshot: {
+      income: {
+        label: "MAALLQA ARGAME",
+        description: "Galii waliigalaa galmaa’e",
+      },
+
+      expenses: {
+        label: "MAALLQA BAHE",
+        description: "Baasii waliigalaa galmaa’e",
+      },
+
+      balance: {
+        label: "HAFTEE AMMAA",
+        description:
+          "Galii irraa baasii hir’ifame",
+      },
+
+      savings: {
+        label: "KAA’UMSA QUSANNAA",
+        saved: "qusamu",
+      },
+    },
+
+    spending: {
+      kicker: "BAASII",
+      title: "Baasii Akaakuu Isaanii",
+      description:
+        "Baasiiwwan kee gara eessaatti akka deemaa jiran ilaali.",
+      ofExpenses: "baasii waliigalaa keessaa",
+    },
+
+    savingsOverview: {
+      kicker: "QUSANNAA",
+      title: "Cuunfaa Qusannaa",
+      description:
+        "Adeemsa waliigalaa gara kaayyoo qusannaa keetti taasisaa jirtu.",
+      totalSaved: "WALIIGALA QUSAME",
+      totalTarget: "KAAYYOO WALIIGALAA",
+      remaining: "KAN HAFEE",
+      progress: "ADEEMSA WALIIGALAA",
+    },
+
+    actions: {
+      manage: "Bulchi →",
+      viewAll: "Hunda ilaali →",
+    },
+
+    activity: {
+      kicker: "SOCHII",
+      title: "Daldala Maallaqaa Dhiheenyaa",
+      description:
+        "Sochii maallaqaa dhiheenya kana galmeessite.",
+    },
+
+    transactions: {
+      empty: {
+        title:
+          "Ammaaf daldalli maallaqaa hin jiru",
+        description:
+          "Seenaa maallaqaa kee ijaaruu jalqabuuf galii ykn baasii kee isa jalqabaa dabali.",
+        button: "+ Daldala Maallaqaa Dabali",
+      },
+    },
+
+    transaction: "Daldala Maallaqaa",
+
+    categories: {
+      other: "Kan Biraa",
+      food: "Nyaata",
+      transport: "Geejjiba",
+      education: "Barnoota",
+      health: "Fayyaa",
+      shopping: "Bittaa",
+      housing: "Mana Jireenyaa",
+      entertainment: "Bashannana",
+      bills: "Kaffaltiiwwan",
+    },
+
+    goals: {
+      kicker: "FUULDURA",
+      title: "Kaayyoo Qusannaa",
+      description:
+        "Kaayyoo maallaqaa kee gara adeemsa madaalamuu danda’utti jijjiiri.",
+      goalLabel: "KAAYYOO QUSANNAA",
+      goal: "Kaayyoo Qusannaa",
+      target: "Kaayyoo",
+
+      empty: {
+        title:
+          "Ammaaf kaayyoon qusannaa hin jiru",
+        description:
+          "Kaayyoo tokko uumiitii wanta hiika qabuuf hojjechuu jalqabi.",
+        button: "+ Kaayyoo Uumi",
+      },
+    },
+
+    summary: {
+      kicker: "CUUNFAA MAALLQAA",
+
+      empty: {
+        title:
+          "Haala maallaqaa kee ijaaruu jalqabi.",
+        description:
+          "Haala maallaqaa kee amma jiru hubachuuf galii fi baasii kee galmeessi.",
+      },
+
+      positive: {
+        title:
+          "Galiin kee baasii kee caalaa jira.",
+        description:
+          "Baasii kee hordofuu itti fufi; maallaqa hafe keessaa muraasa kaayyoo maallaqaa hiika qabuuf oolchi.",
+      },
+
+      negative: {
+        title:
+          "Baasiiwwan kee galii kee caalaa jiru.",
+        description:
+          "Baasii kee irra deebi’ii ilaali; baasiiwwan hin barbaachifne hir’isuu dandeessu adda baasi.",
+      },
+
+      balanced: {
+        title:
+          "Galii fi baasii kee galmaa’an wal-qixa jiru.",
+        description:
+          "Murtoo maallaqaa fooyya’aa gochuu akka dandeessuuf itti fufiinsaan hordofi.",
+      },
+    },
+  },
+},
+
+    /* =====================================================
+       VISION — AFAAN OROMOO
+       ===================================================== */
 
     vision: {
-      eyebrow: "KALLATTII",
-      title: "Mul'ata",
-      subtitle:
-        "Fuuldura ijaaruu barbaaddu ifatti ibsi.",
+      /* HERO */
 
-      lifeVision: "Mul'ata Jireenyaa",
+      hero: {
+        kicker: "JIREENYA KEE KAROORSI",
 
-      lifeVisionDescription:
-        "Nama fi jireenya gara fuulduraatti ta'uu barbaaddu ifatti ibsi.",
+        title:
+          "Jireenya jiraachuu barbaaddu ijaari.",
 
-      placeholder:
-        "Mul'ata kee asitti barreessi...",
+        description:
+          "Mul'anni kee bu'uura sirna Life Growth keeti. Gara eessa deemuu akka barbaaddu, nama akkamii ta'uu akka barbaaddu fi qajeelfamoota si geggeessan ibsi.",
 
-      saveVision: "Mul'ata Olkaa'i",
+        autoSave:
+          "Ofumaan olkaa'amaa jira",
 
-      saved:
-        "Mul'atni kee olkaa'ameera.",
+        saved:
+          "Mul'anni olkaa'ameera",
 
-      empty:
-        "Mul'atni kee ammallee hin murtoofne.",
+        complete:
+          "xumurame",
 
-      editVision: "Mul'ata Gulaali",
-    },
+        vision:
+          "MUL'ATA",
+      },
 
-    goalsPage: {
-      eyebrow: "KAROORA",
-      title: "Kaayyoo",
-      subtitle:
-        "Mul'ata kee gara guddina safaramuutti jijjiiri.",
+      /* PROGRESS */
 
-      addGoal: "Kaayyoo Dabali",
-      newGoal: "Kaayyoo Haaraa",
+      progress: {
+        eyebrow:
+          "QAJEE LCHA KEE",
 
-      goalTitle: "Maqaa kaayyoo",
-      description: "Ibsa",
-      category: "Ramaddii",
-      deadline: "Guyyaa Xumuraa",
-      status: "Haala",
-      progress: "Guddina",
+        title:
+          "Adeemsa Mul'ataa",
 
-      createGoal: "Kaayyoo Uumi",
-      updateGoal: "Kaayyoo Haaromsi",
+        description:
+          "Qajeelfamni ifaan carraaqqii tasaa gara adeemsa kaayyoodhaatti jijjiira.",
 
-      active: "Hojii Irra",
-      completed: "Xumurame",
+        areasDefined:
+          "kutaa ibsame",
 
-      noGoals:
-        "Kaayyoon hin jiru. Kaayyoo kee isa jalqabaa uumi.",
-    },
+        continue:
+          "Itti fufi →",
 
-    dailyPlanner: {
-      eyebrow: "HOJII GUYYAA",
-      title: "Karoora Guyyaa",
-      subtitle:
-        "Har'a karoorsi. Kaayyummaan hojjadhu.",
+        complete:
+          "✓ Mul'anni guutameera",
+      },
 
-      today: "Har'a",
-      tomorrow: "Boru",
+      thinkDeeply:
+        "SIRRIITTI YAADI",
 
-      plans: "Karoora",
-      planDetails: "Bal'ina Karooraa",
+      writeHonestly:
+        "Dhugumaan barreessi. Kun siif qofa.",
 
-      addPlan: "Karoora Dabali",
-      createPlan: "Karoora Uumi",
+      fieldFooter:
+        "mallattoo",
 
-      titleLabel: "Mata-duree",
-      descriptionLabel: "Ibsa",
-      timeLabel: "Yeroo",
-      priorityLabel: "Dursa",
+      /* SECTIONS */
 
-      high: "Ol'aanaa",
-      medium: "Giddugaleessa",
-      low: "Gad-aanaa",
+      sections: {
+        lifeVision: {
+          number: "01",
 
-      completed: "Xumurame",
-      pending: "Eeggataa",
+          subtitle:
+            "Bakka ga'uu barbaaddu irraa jalqabi.",
 
-      savePlan: "Karoora Olkaa'i",
-      deletePlan: "Karoora Haqi",
+          title:
+            "Mul'ata Jireenyaa",
 
-      noPlans:
-        "Guyyaa kanaaf karooraan hin jiru.",
-    },
+          question:
+            "Jireenyi kee haala gaarii olaanaadhaan yoo guddachuu danda'e, maal fakkaata?",
 
-    projects: {
-      eyebrow: "HOJII",
-      title: "Pirojektoota",
-      subtitle:
-        "Hojiiwwan barbaachisoo yaada irraa hanga xumuraatti bulchi.",
+          placeholder:
+            "Jireenya dhugumaan uumuu barbaaddu ibsi. Amala kee, hojii, hariiroo, fayyaa, maallaqa, amantii, gumaacha fi akkaataa jireenyaa guyyaa guyyaa yaadi.",
 
-      newProject: "Pirojektii Haaraa",
-      projectName: "Maqaa pirojektii",
-      description: "Ibsa",
-      status: "Haala",
-      progress: "Guddina",
+          maxLength: 1000,
+        },
 
-      active: "Hojii Irra",
-      completed: "Xumurame",
+        mission: {
+          number: "02",
 
-      noProjects:
-        "Pirojektiin hin jiru.",
-    },
+          subtitle:
+            "Sababa kee ibsi.",
 
-    learning: {
-      eyebrow: "GUDDINA",
-      title: "Barnoota",
-      subtitle:
-        "Beekumsa fi dandeettii gatii qabu ijaari.",
+          title:
+            "Ergama Dhuunfaa",
 
-      addLearning: "Barnoota Dabali",
-      subject: "Mata-duree",
-      skill: "Dandeettii",
-      notes: "Yaadannoo",
+          question:
+            "Nama akkamii ta'uu barbaadda, jireenyi kee maal akka gumaachu barbaadda?",
 
-      noLearning:
-        "Wantoonni barnootaa hin jiran.",
-    },
+          placeholder:
+            "Ergamni koo ... ta'uudha, ... tajaajiluudha, ... ijaaruudha, dandeettii koo immoo ... fayyadamuudha.",
 
-    journal: {
-      eyebrow: "YAADA",
-      title: "Kitaaba Yaadaa",
-      subtitle:
-        "Yaadi, hubadhu, guddadhu.",
+          maxLength: 700,
+        },
 
-      newEntry: "Galmee Haaraa",
-      titleLabel: "Mata-duree",
-      entry: "Galmee",
-      saveEntry: "Galmee Olkaa'i",
+        oneYear: {
+          number: "03A",
 
-      noEntries:
-        "Galmeen hin jiru.",
-    },
+          subtitle:
+            "Mul'ata gara hojii danda'amuutti jijjiiri.",
 
-    relationships: {
-      eyebrow: "NAMOOTA",
-      title: "Hariiroo",
-      subtitle:
-        "Hariiroo gatii qabu irratti xiyyeeffadhu.",
+          title:
+            "Kallattii Waggaa Tokkoo",
 
-      addRelationship: "Hariiroo Dabali",
-      name: "Maqaa",
-      type: "Gosa Hariiroo",
-      notes: "Yaadannoo",
+          question:
+            "Waggaa dhufu keessatti bu'aa hiika qabu maal argachuu barbaadda?",
 
-      noRelationships:
-        "Hariiroon hin jiru.",
-    },
+          placeholder:
+            "Yeroo waggaa dhufu kana, ani ... qabaachuu barbaada.",
 
-    finance: {
-      eyebrow: "MAALLAQA",
-      title: "Maallaqa",
-      subtitle:
-        "Jireenya maallaqaa kee hubadhu fi bulchi.",
+          maxLength: 700,
+        },
 
-      overview: "Cuunfaa",
-      transactions: "Daldalawwan",
-      budget: "Baajata",
-      savings: "Kaayyoo Qusannaa",
-      accounts: "Herrega",
-      analytics: "Xiinxala",
+        threeYear: {
+          number: "03B",
 
-      income: "Galii",
-      expenses: "Baasi",
-      balance: "Haftee",
+          subtitle:
+            "Har'a qofa caalaa yaadi.",
 
-      addTransaction: "Daldala Dabali",
+          title:
+            "Kallattii Waggaa Sadii",
 
-      noTransactions:
-        "Daldalli hin jiru.",
-    },
+          question:
+            "Waggaa sadii keessatti jireenyi, amala, dandeettiin, hariiroon fi hojii kee maal fakkaachuu qabu?",
 
-    progress: {
-      eyebrow: "IRRA DEEBII",
-      title: "Guddina",
-      subtitle:
-        "Itti fufiinsaan gara fuulduraatti deemaa akka jirtu ilaali.",
+          placeholder:
+            "Waggaa sadii booda jireenyi koo akkana fakkaachuu qaba...",
 
-      overallProgress: "Guddina Waliigalaa",
-      goals: "Kaayyoo",
-      habits: "Amaloota",
-      tasks: "Hojiiwwan",
+          maxLength: 700,
+        },
 
-      noProgress:
-        "Odeeffannoon gahaan ammaaf hin jiru.",
-    },
+        fiveYear: {
+          number: "03C",
 
-    reviews: {
-      eyebrow: "XIINXALA",
-      title: "Irra Deebii",
-      subtitle:
-        "Guyyaa, torbee fi ji'a kee irra deebi'ii ilaali.",
+          subtitle:
+            "Suuraa guddaa ijaari.",
 
-      daily: "Guyyaa",
-      weekly: "Torbee",
-      monthly: "Ji'a",
+          title:
+            "Kallattii Waggaa Shan",
 
-      review: "Irra Deebii",
-      notes: "Yaadannoo",
+          question:
+            "Fuuldura akkamii ati itti yaaddee ijaaraa jirta?",
 
-      noReviews:
-        "Irra deebiin hin jiru.",
-    },
+          placeholder:
+            "Waggaa shan booda ani nama akkasii ta'uu barbaada...",
 
-    achievements: {
-      eyebrow: "MILKAA'INA",
-      title: "Milkaa'inoota",
-      subtitle:
-        "Guddina argatte kabaji.",
+          maxLength: 700,
+        },
 
-      unlocked: "Baname",
-      locked: "Cufame",
+        futureSelf: {
+          number: "04",
 
-      noAchievements:
-        "Milkaa'inni hin jiru.",
-    },
+          subtitle:
+            "Eenyyummaa bu'aa dura.",
 
-    settings: {
-      eyebrow: "SIRNA",
-      title: "Qindaa'ina",
-      subtitle:
-        "Muuxannoo Life Growth kee qindeessi.",
+          title:
+            "Ofii Kee Isa Fuulduraa",
 
-      language: "Afaan",
-      appearance: "Mul'ata",
-      notifications: "Beeksisa",
+          question:
+            "Ati eenyu ta'aa jirta?",
 
-      english: "English",
-      afaanOromoo: "Afaan Oromoo",
-      amharic: "አማርኛ",
+          placeholder:
+            "Ofii kee isa fuulduraa ibsi. Namni kun akkamitti yaada, hojjeta, dubbata, rakkoo fura, yeroo bulcha, namoota ilaala fi murtee kenna?",
 
-      saveSettings: "Qindaa'ina Olkaa'i",
+          maxLength: 900,
+        },
+      },
+
+      /* CORE VALUES */
+
+      coreValues: {
+        number: "05",
+
+        eyebrow:
+          "QAJEE LFAMOOTA",
+
+        title:
+          "Duudhaalee Bu'uuraa",
+
+        compass:
+          "QAJEE LCHA KEE KEESSAA",
+
+        question:
+          "Duudhaaleen kami murtee kee geggeessuu qabu?",
+
+        description:
+          "Duudhaaleen kee yeroo, xiyyeeffannoo, humna fi kutannoo kee maalif kennuu akka qabdu murteessuuf si gargaara.",
+
+        selected:
+          "FILATAMAN",
+
+        yourValues:
+          "Duudhaalee Kee",
+
+        customPlaceholder:
+          "Duudhaa mataa kee dabali...",
+
+        addValue:
+          "+ Duudhaa Dabali",
+
+        values: {
+          faith: "Amantii",
+          family: "Maatii",
+          health: "Fayyaa",
+          learning: "Barnoota",
+          discipline: "Naamusa",
+          integrity: "Qajeelummaa",
+          growth: "Guddina",
+          freedom: "Bilisummaa",
+          courage: "Jabina",
+          service: "Tajaajila",
+        },
+      },
+
+      /* SUMMARY */
+
+      summary: {
+        eyebrow:
+          "CUUNFAA MUL'ATAA",
+
+        title:
+          "Cuunfaa Mul'ataa",
+
+        defined:
+          "ibsame",
+
+        complete:
+          "✓ Guutameera",
+
+        lifeVision:
+          "Mul'ata Jireenyaa",
+
+        mission:
+          "Ergama Dhuunfaa",
+
+        futureSelf:
+          "Ofii Kee Isa Fuulduraa",
+
+        coreValues:
+          "Duudhaalee Bu'uuraa",
+
+        notDefined:
+          "Hanga ammaatti hin ibsamne.",
+      },
+
+      /* RESET */
+
+      reset: {
+        eyebrow:
+          "HAQI",
+
+        description:
+          "Kallattiin jireenya kee dhugumaan yoo jijjiirame qofa jalqaba irraa eegali.",
+
+        button:
+          "Mul'ata Hunda Haqi",
+
+        confirmation:
+          "Dhugumaan mul'ata kee guutuu haquu barbaaddaa?",
+      },
     },
   },
 
-  /* =========================================================
+  /* =======================================================
      AMHARIC
-     ========================================================= */
+     ======================================================= */
 
   am: {
+    /* =====================================================
+       COMMON
+       ===================================================== */
+
     common: {
       language: "ቋንቋ",
       home: "መነሻ",
       openLifeOS: "Life OS ክፈት",
       startBuilding: "መገንባት ጀምር",
       exploreLifeOS: "Life OS ይመልከቱ",
-      enterLifeGrowth: "Life Growth ይግቡ",
+      enterLifeGrowth: "Life Growth ግባ",
+
       save: "አስቀምጥ",
       cancel: "ሰርዝ",
       delete: "ሰርዝ",
       edit: "አርትዕ",
       add: "ጨምር",
       close: "ዝጋ",
+
+      back: "ተመለስ",
+      next: "ቀጣይ",
+      previous: "ቀዳሚ",
+
       search: "ፈልግ",
       loading: "በመጫን ላይ...",
-      noData: "መረጃ የለም",
+
+      yes: "አዎ",
+      no: "አይ",
+      all: "ሁሉም",
+      none: "ምንም",
+
       today: "ዛሬ",
       completed: "ተጠናቋል",
-      active: "በሂደት ላይ",
+      active: "ንቁ",
+
       progress: "እድገት",
-      total: "ጠቅላላ",
+
+      name: "ስም",
+      title: "ርዕስ",
+      description: "መግለጫ",
+
+      date: "ቀን",
+      time: "ሰዓት",
+
+      status: "ሁኔታ",
+      category: "ምድብ",
+      priority: "ቅድሚያ",
+      notes: "ማስታወሻ",
     },
 
-    landing: {
-      personalLifeOS: "የግል ሕይወት OS",
-      oneSystem: "አንድ ስርዓት",
-      system: "ስርዓቱ",
-      philosophyLabel: "ፍልስፍና",
-      badge: "ለሕይወትዎ የግል ኦፕሬቲንግ ሲስተም",
-
-      heroTitle1: "የሚፈልጉትን",
-      heroTitle2: "ሕይወት ይገንቡ።",
-
-      heroDescription:
-        "ወደፊትዎን ያቅዱ፣ ቅድሚያዎችዎን ይፈጽሙ፣ ጠንካራ ልምዶችን ይገንቡ እና እድገትዎን በአንድ ስርዓት ይከታተሉ።",
-
-      plan: "እቅድ",
-      execute: "ፈጽም",
-      grow: "እደግ",
-
-      everythingTitle1: "የሚያስፈልግዎት ሁሉ።",
-      everythingTitle2: "በአንድ ስርዓት።",
-
-      everythingDescription:
-        "Life Growth ግቦችዎን፣ ልምዶችዎን፣ እቅድዎን፣ ትምህርትዎን፣ ግንኙነቶችዎን፣ ፋይናንስዎን እና እድገትዎን በአንድ ቦታ ያገናኛል።",
-
-      systemTitle:
-        "ሀሳብን ወደ ተከታታይ ተግባር ይቀይሩ።",
-
-      philosophyTitle1: "ሕይወትዎ",
-      philosophyTitle2: "በአጋጣሚ",
-      philosophyTitle3: "አይለወጥም።",
-
-      philosophyDescription:
-        "በተደጋጋሚ የሚደረጉ ትንንሽ ውሳኔዎች የወደፊትዎን ይገነባሉ።",
-
-      nextChapter: "ቀጣዩ ምዕራፍ",
-
-      finalTitle1: "የተሻለ",
-      finalTitle2: "ሕይወት ይገንቡ።",
-
-      footer:
-        "በዓላማ ያቅዱ። በተከታታይ ይፈጽሙ። በቀጣይነት ያድጉ።",
-
-      features: {
-        vision: {
-          title: "ራዕይ",
-          description:
-            "መሄድ የሚፈልጉበትን አቅጣጫ ይግለጹ።",
-        },
-
-        goals: {
-          title: "ግቦች",
-          description:
-            "ራዕይዎን ወደ ሊለካ የሚችል ግብ ይቀይሩ።",
-        },
-
-        planner: {
-          title: "የዕለት እቅድ",
-          description:
-            "ቅድሚያዎችን ወደ ዕለታዊ ተግባር ይቀይሩ።",
-        },
-
-        habits: {
-          title: "ልምዶች",
-          description:
-            "የረጅም ጊዜ እድገትን የሚያመጡ ልምዶችን ይገንቡ።",
-        },
-
-        learning: {
-          title: "ትምህርት",
-          description:
-            "እውቀትዎን እና ችሎታዎን ይከታተሉ።",
-        },
-
-        progress: {
-          title: "እድገት",
-          description:
-            "ጉዞዎን ይገምግሙ እና እድገትዎን ይረዱ።",
-        },
-      },
-
-      steps: {
-        plan: {
-          title: "ያቅዱ",
-          text:
-            "አስፈላጊውን ይለዩ እና አቅጣጫዎን ይወስኑ።",
-        },
-
-        execute: {
-          title: "ይፈጽሙ",
-          text:
-            "ቅድሚያዎችዎን ወደ ዕለታዊ ተግባር ይቀይሩ።",
-        },
-
-        review: {
-          title: "ይገምግሙ",
-          text:
-            "የተከናወነውን ይለኩ እና ከውጤቱ ይማሩ።",
-        },
-
-        grow: {
-          title: "ያድጉ",
-          text:
-            "ስርዓቱን ያሻሽሉ እና በጊዜ ሂደት ይሻሻሉ።",
-        },
-      },
-    },
+    /* =====================================================
+       SIDEBAR
+       ===================================================== */
 
     sidebar: {
       brand: "LIFE GROWTH",
-      subtitle: "የግል ሕይወት OS",
+      subtitle: "የግል Life OS",
 
-      openMenu: "ምናሌ ክፈት",
-      closeMenu: "ምናሌ ዝጋ",
+      openMenu: "ማውጫ ክፈት",
+      closeMenu: "ማውጫ ዝጋ",
 
       sections: {
         plan: "እቅድ",
-        do: "ተግባር",
+        do: "ስራ",
         grow: "እድገት",
         review: "ግምገማ",
         system: "ስርዓት",
@@ -1241,18 +2229,27 @@ const translations = {
 
       vision: "ራዕይ",
       goals: "ግቦች",
+
       dashboard: "ዳሽቦርድ",
       dailyPlanner: "የዕለት እቅድ",
       projects: "ፕሮጀክቶች",
+
       learning: "ትምህርት",
-      journal: "ጆርናል",
+      journal: "ዕለታዊ መዝገብ",
       relationships: "ግንኙነቶች",
       finance: "ፋይናንስ",
+
       progress: "እድገት",
       reviews: "ግምገማዎች",
       achievements: "ስኬቶች",
+
       settings: "ቅንብሮች",
     },
+
+
+    /* =====================================================
+       PAGES
+       ===================================================== */
 
     pages: {
       dashboard: "ዳሽቦርድ",
@@ -1261,7 +2258,7 @@ const translations = {
       dailyPlanner: "የዕለት እቅድ",
       projects: "ፕሮጀክቶች",
       learning: "ትምህርት",
-      journal: "ጆርናል",
+      journal: "ዕለታዊ መዝገብ",
       relationships: "ግንኙነቶች",
       finance: "ፋይናንስ",
       progress: "እድገት",
@@ -1269,420 +2266,1168 @@ const translations = {
       achievements: "ስኬቶች",
       settings: "ቅንብሮች",
     },
+    journal: {
+  kicker: "የግል ማሰላሰያ",
+  title: "የማስታወሻ ደብተር",
+  subtitle:
+    "ለማሰላሰል፣ ለመማር እና ለማደግ የተዘጋጀ ጸጥ ያለ ቦታ።",
+
+  editEntry: "መዝገብ አስተካክል",
+  newEntry: "አዲስ መዝገብ",
+  editTitle: "ማስታወሻዎን ያስተካክሉ",
+  writeToday: "የዛሬን ማስታወሻ ይጻፉ",
+
+  editDescription:
+    "ሀሳቦችዎን ያስተካክሉና ለውጦችዎን ያስቀምጡ።",
+
+  writeDescription:
+    "የተከሰተውን፣ የተማሩትን እና ለእርስዎ ጠቃሚ የሆነውን ይመዝግቡ።",
+
+  moods: {
+    great: "በጣም ጥሩ",
+    good: "ጥሩ",
+    okay: "መካከለኛ",
+    sad: "አዝኛለሁ",
+    bad: "መጥፎ",
+  },
+
+  stats: {
+    ariaLabel: "የማስታወሻ ደብተር ስታቲስቲክስ",
+    totalEntries: "ጠቅላላ መዝገቦች",
+    entriesCreated: "የተፈጠሩ መዝገቦች",
+    latestMood: "የቅርብ ጊዜ ስሜት",
+    latestMoodDescription:
+      "ከመጨረሻው መዝገብዎ",
+    reflection: "ማሰላሰል",
+    active: "ንቁ",
+    start: "ጀምር",
+    reflectionDescription:
+      "የግል ማሰላሰያ ቦታዎ",
+    entriesFound: "የተገኙ መዝገቦች",
+    searchResults:
+      "ከፍለጋዎ ጋር የሚዛመዱ",
+  },
+
+  form: {
+    title: "ርዕስ",
+    titlePlaceholder:
+      "ለዚህ ማስታወሻ ትርጉም ያለው ርዕስ ይስጡ...",
+    moodQuestion: "ምን ይሰማዎታል?",
+    reflection: "ማሰላሰል",
+    reflectionPlaceholder:
+      "ስለ ቀንዎ፣ ሀሳቦችዎ፣ ትምህርቶችዎ፣ ምስጋናዎ፣ ችግሮችዎ ወይም ማስታወስ ስለሚፈልጉት ነገር ይጻፉ...",
+    characters: "ቁምፊዎች",
+  },
+
+  actions: {
+    save: "መዝገብ አስቀምጥ",
+    update: "መዝገብ አዘምን",
+  },
+
+  yourJournal: "የእርስዎ ማስታወሻ",
+  pastReflections: "ያለፉ ማሰላሰያዎች",
+
+  searchPlaceholder:
+    "በማስታወሻዎ ውስጥ ይፈልጉ...",
+  clearSearch: "ፍለጋን አጽዳ",
+
+  updated: "ተዘምኗል",
+
+  deleteConfirm:
+    "ይህን የማስታወሻ መዝገብ ማጥፋት እንደሚፈልጉ እርግጠኛ ነዎት?",
+
+  empty: {
+    title: "ማስታወሻዎ ባዶ ነው",
+    noResults: "ምንም መዝገብ አልተገኘም",
+    start:
+      "የመጀመሪያውን ማሰላሰያ ከላይ በመጻፍ ጉዞዎን መመዝገብ ይጀምሩ።",
+    searchAgain:
+      "ሌላ የፍለጋ ቃል ይሞክሩ።",
+  },
+
+  summary: {
+    kicker: "የማስታወሻ ማጠቃለያ",
+    emptyTitle:
+      "ጉዞዎን መመዝገብ ይጀምሩ።",
+    oneTitle:
+      "የማሰላሰል ጉዞዎን ጀምረዋል። ይቀጥሉ።",
+    manyTitle:
+      "ማሰላሰልዎን ይቀጥሉ። ያለፈው ለወደፊትዎ ሊያስተምርዎ ይችላል።",
+    oneEntry: "የማስታወሻ መዝገብ",
+    manyEntries: "የማስታወሻ መዝገቦች",
+    savedLocally:
+      "በዚህ መሣሪያ ላይ ብቻ ተቀምጠዋል።",
+  },
+},
+relationships: {
+  kicker: "ግንኙነት እና እድገት",
+  title: "ግንኙነቶች",
+  subtitle:
+    "ትርጉም ያላቸውን ግንኙነቶች ይገንቡ እና ለእርስዎ አስፈላጊ ከሆኑ ሰዎች ጋር ግንኙነትዎን ይጠብቁ።",
+
+  editRelationship: "ግንኙነት አስተካክል",
+  newRelationship: "አዲስ ግንኙነት",
+
+  editTitle: "ግንኙነት አስተካክል",
+  addTitle: "አስፈላጊ ሰው ይጨምሩ",
+
+  editDescription:
+    "የዚህን ሰው መረጃ ያዘምኑና ለውጦችዎን ያስቀምጡ።",
+
+  addDescription:
+    "የሚደግፉዎትን፣ የሚያነሳሱዎትን እና ለእርስዎ አስፈላጊ የሆኑ ሰዎችን ይመዝግቡ።",
+
+  types: {
+    family: "ቤተሰብ",
+    friend: "ጓደኛ",
+    partner: "አጋር",
+    mentor: "አማካሪ",
+    colleague: "የሥራ ባልደረባ",
+    other: "ሌላ",
+  },
+
+  stats: {
+    ariaLabel: "የግንኙነት ስታቲስቲክስ",
+
+    total: "ጠቅላላ ሰዎች",
+    totalDescription:
+      "በእርስዎ ኔትወርክ ውስጥ ያሉ ሰዎች",
+
+    family: "ቤተሰብ",
+    familyDescription:
+      "የቤተሰብ ግንኙነቶች",
+
+    friends: "ጓደኞች",
+    friendsDescription:
+      "በሕይወትዎ ውስጥ ያሉ ጓደኞች",
+
+    mentors: "አማካሪዎች",
+    mentorsDescription:
+      "አማካሪዎች እና መሪዎች",
+  },
+
+  form: {
+    name: "ስም",
+    namePlaceholder: "ምሳሌ፦ John",
+
+    type: "ግንኙነት",
+
+    notes: "ማስታወሻ",
+    notesPlaceholder:
+      "ስለዚህ ሰው ማስታወስ የሚፈልጉትን አስፈላጊ ነገር ይጻፉ...",
+  },
+
+  actions: {
+    add: "ግንኙነት ጨምር",
+    update: "ግንኙነት አዘምን",
+  },
+
+  yourPeople: "የእርስዎ ሰዎች",
+
+  peopleTitle: "ለእርስዎ አስፈላጊ ሰዎች",
+
+  peopleDescription:
+    "የግል ኔትወርክዎን በአንድ ቦታ።",
+
+  searchPlaceholder:
+    "ግንኙነቶችን ይፈልጉ...",
+
+  clearSearch:
+    "ፍለጋን አጽዳ",
+
+  deleteConfirm:
+    "ይህን ግንኙነት ማጥፋት እንደሚፈልጉ እርግጠኛ ነዎት?",
+
+  empty: {
+    title:
+      "እስካሁን ምንም ግንኙነት የለም",
+
+    noResults:
+      "ምንም ግንኙነት አልተገኘም",
+
+    start:
+      "በሕይወትዎ ውስጥ አስፈላጊ የሆነን ሰው ከላይ ይጨምሩ።",
+
+    searchAgain:
+      "ሌላ የፍለጋ ቃል ይሞክሩ።",
+  },
+
+  summary: {
+    kicker:
+      "የግንኙነት ማጠቃለያ",
+
+    emptyTitle:
+      "ለእርስዎ አስፈላጊ በሆኑ ሰዎች ላይ ትኩረት መስጠት ይጀምሩ።",
+
+    oneTitle:
+      "አንድ ትርጉም ያለው ግንኙነት ጥሩ መጀመሪያ ነው።",
+
+    manyTitle:
+      "ጠንካራ ግንኙነቶች በተከታታይ እንክብካቤ ይገነባሉ።",
+
+    onePerson: "ሰው",
+
+    manyPeople: "ሰዎች",
+
+    savedLocally:
+      "በዚህ መሣሪያ ላይ ብቻ ተቀምጠዋል።",
+  },
+},
+
+    /* =====================================================
+       DAILY PLANNER — አማርኛ
+       ===================================================== */
+
+    dailyPlanner: {
+      title: "የዕለት እቅድ",
+      subtitle: "ቀኖችዎን በዓላማ ያቅዱ።",
+      yearPlanner: "የዓመት እቅድ",
+      yearTracker: "የዓመት ክትትል",
+      today: "ዛሬ",
+      tomorrow: "ነገ",
+      previous: "ቀዳሚ",
+      next: "ቀጣይ",
+      jumpToToday: "ወደ ዛሬ ሂድ",
+      day: "ቀን",
+      days: "ቀናት",
+      month: "ወር",
+      months: "ወራት",
+      plans: "እቅዶች",
+      plan: "እቅድ",
+      addPlan: "እቅድ ጨምር",
+      newPlan: "አዲስ እቅድ",
+      planDetails: "የእቅድ ዝርዝር",
+      planOverview: "የእቅድ አጠቃላይ እይታ",
+      titleLabel: "ርዕስ",
+      time: "ሰዓት",
+      location: "ቦታ",
+      priority: "ቅድሚያ",
+      notes: "ማስታወሻ",
+      tasks: "ተግባራት",
+      task: "ተግባር",
+      addTask: "ተግባር ጨምር",
+      newTask: "አዲስ ተግባር",
+      habits: "ልማዶች",
+      habit: "ልማድ",
+      addHabit: "ልማድ ጨምር",
+      newHabit: "አዲስ ልማድ",
+      progress: "እድገት",
+      completed: "ተጠናቋል",
+      incomplete: "አልተጠናቀቀም",
+      complete: "አጠናቅ",
+      savePlan: "እቅድ አስቀምጥ",
+      deletePlan: "እቅድ ሰርዝ",
+      cancel: "ሰርዝ",
+      close: "ዝጋ",
+      edit: "አርትዕ",
+      noPlans: "እስካሁን እቅድ የለም።",
+      noTasks: "እስካሁን ተግባር የለም።",
+      noHabits: "እስካሁን ልማድ የለም።",
+      addFirstPlan: "ለዚህ ቀን የመጀመሪያ እቅድዎን ይጨምሩ።",
+      addTaskPlaceholder: "ተግባር ያስገቡ...",
+      addHabitPlaceholder: "ልማድ ያስገቡ...",
+      low: "ዝቅተኛ",
+      medium: "መካከለኛ",
+      high: "ከፍተኛ",
+      morning: "ጠዋት",
+      afternoon: "ከሰዓት",
+      evening: "ማታ",
+      planCompleted: "እቅዱ ተጠናቋል",
+      markComplete: "እንደተጠናቀቀ ምልክት አድርግ",
+      markIncomplete: "እንዳልተጠናቀቀ ምልክት አድርግ",
+      deleteConfirmation: "ይህን እቅድ ለመሰረዝ እርግጠኛ ነዎት?",
+      taskCompleted: "ተግባሩ ተጠናቋል",
+      habitCompleted: "ልማዱ ተጠናቋል",
+      progressOf: "እድገት",
+      monthsNames: {
+        meskerem: "መስከረም",
+        tikimt: "ጥቅምት",
+        hidar: "ኅዳር",
+        tahsas: "ታኅሣሥ",
+        tir: "ጥር",
+        yekatit: "የካቲት",
+        megabit: "መጋቢት",
+        miazia: "ሚያዝያ",
+        ginbot: "ግንቦት",
+        sene: "ሰኔ",
+        hamle: "ሐምሌ",
+        nehase: "ነሐሴ",
+        pagumen: "ጳጉሜን",
+      },
+    },
+
+    /* =====================================================
+       HEADER
+       ===================================================== */
 
     header: {
-      systemLabel: "የግል ሕይወት OS",
-      buildYourLife: "ሕይወትዎን ይገንቡ",
-      dailyDirection: "የዕለቱ አቅጣጫ",
+      systemLabel: "የግል LIFE OS",
+      buildYourLife: "ህይወትህን ገንባ",
+      dailyDirection: "የዕለት አቅጣጫ",
       newMotivation: "አዲስ ማበረታቻ",
       profile: "መገለጫ",
 
       quotes: [
         {
           quote:
-            "የወደፊትዎ የሚፈጠረው ዛሬ በሚያደርጉት ነገር ነው።",
+            "የወደፊትህ ዛሬ በምታደርገው ነገር ይፈጠራል።",
           author: "Robert Kiyosaki",
         },
         {
           quote:
-            "በየቀኑ የሚወሰዱ ትንንሽ እርምጃዎች ትልቅ ውጤት ያመጣሉ።",
+            "በየቀኑ የሚወሰዱ ትንንሽ እርምጃዎች ትልቅ ውጤት ይፈጥራሉ።",
           author: "Life Growth",
         },
         {
           quote:
-            "ትክክለኛውን አቅጣጫ ማወቅ ከፍጥነት ይሻላል።",
+            "ወጥነት ውጤትን ያበዛል። መታየትህን ቀጥል።",
+          author: "Life Growth",
+        },
+        {
+          quote:
+            "የህይወትህ አቅጣጫ ከፍጥነትህ ይልቅ የበለጠ አስፈላጊ ነው።",
+          author: "Life Growth",
+        },
+        {
+          quote:
+            "ሙሉውን መንገድ ማየት አያስፈልግህም። ቀጣዩን እርምጃ ብቻ ውሰድ።",
           author: "Life Growth",
         },
       ],
     },
 
+    /* =====================================================
+       LANDING
+       ===================================================== */
+
+    landing: {
+      personalLifeOS: "የግል Life OS",
+      oneSystem: "አንድ ስርዓት",
+      system: "ስርዓቱ",
+      philosophyLabel: "ፍልስፍና",
+
+      badge:
+        "ህይወትህን በዓላማ ንደፍ",
+
+      heroTitle1:
+        "የምትፈልገውን",
+
+      heroTitle2:
+        "ህይወት ገንባ።",
+
+      heroDescription:
+        "Life Growth ራዕይህን፣ ግቦችህን፣ ልማዶችህን፣ እቅድህን፣ ትምህርትህን እና እድገትህን በአንድ የግል ስርዓት ያደራጃል።",
+
+      plan: "እቅድ",
+      execute: "ተግብር",
+      grow: "እደግ",
+
+      everythingTitle1:
+        "የምትፈልገው ሁሉ",
+
+      everythingTitle2:
+        "ህይወትህን ለመገንባት።",
+
+      everythingDescription:
+        "በግልጽ እንድታስብ፣ በወጥነት እንድትሰራ እና በዓላማ እንድታድግ የተዘጋጀ ሙሉ የግል ስርዓት።",
+
+      features: {
+        vision: {
+          title: "ራዕይ",
+          description:
+            "የምትፈልገውን ወደፊት እና መሆን የምትፈልገውን ሰው ግለጽ።",
+        },
+
+        goals: {
+          title: "ግቦች",
+          description:
+            "ራዕይህን ወደሚለካ ግቦች ቀይር።",
+        },
+
+        planner: {
+          title: "የዕለት እቅድ",
+          description:
+            "ቅድሚያዎችህን ወደ የዕለት ተግባር ቀይር።",
+        },
+
+        habits: {
+          title: "ልማዶች",
+          description:
+            "ወጥነትን የሚያበረታቱ ልማዶችን ገንባ።",
+        },
+
+        learning: {
+          title: "ትምህርት",
+          description:
+            "እውቀትህን፣ ክህሎቶችህን እና የመማር ጉዞህን አደራጅ።",
+        },
+
+        progress: {
+          title: "እድገት",
+          description:
+            "ጥረትህ በህይወትህ ዘርፎች ላይ እንዴት እንደሚጨምር ተመልከት።",
+        },
+      },
+
+      systemTitle:
+        "ለትርጉም ያለው እድገት ቀላል ስርዓት።",
+
+      steps: {
+        plan: {
+          title: "እቅድ",
+          text:
+            "የሚያስፈልገውን ግለጽ እና የምትሄድበትን አቅጣጫ ወስን።",
+        },
+
+        execute: {
+          title: "ተግብር",
+          text:
+            "ቅድሚያዎችህን ወደ የዕለት ተግባር ቀይር።",
+        },
+
+        review: {
+          title: "ገምግም",
+          text:
+            "እድገትህን መርምር እና መለወጥ ያለበትን ለይ።",
+        },
+
+        grow: {
+          title: "እደግ",
+          text:
+            "በቀጣይነት ተሻሻል እና የተሻለ እራስህን ገንባ።",
+        },
+      },
+
+      philosophyTitle1:
+        "ህይወትህ",
+
+      philosophyTitle2:
+        "በአጋጣሚ",
+
+      philosophyTitle3:
+        "አይፈጠርም።",
+
+      philosophyDescription:
+        "Life Growth በአንድ ሀሳብ ላይ የተመሰረተ ነው፦ በዓላማ መኖር። አቅጣጫህን ግለጽ፣ የሚደግፍህን ስርዓት ገንባ እና ቀጣዩን ትርጉም ያለውን እርምጃ ውሰድ።",
+
+      nextChapter:
+        "ቀጣዩ ምዕራፍህ",
+
+      finalTitle1:
+        "የምትኮራበትን",
+
+      finalTitle2:
+        "ህይወት ገንባ።",
+
+      footer:
+        "ለዓላማ ያለው እድገት የተገነባ።",
+    },
+
+    /* =====================================================
+       3D
+       ===================================================== */
+
+    threeD: {
+      lifeGrowth: "LIFE GROWTH",
+      personalLifeOS: "የግል LIFE OS",
+      goals: "ግቦች",
+      habits: "ልማዶች",
+      today: "ዛሬ",
+      progress: "እድገት",
+      dailyProgress: "የዕለት እድገት",
+      buildTrackGrow:
+        "ገንባ • ተከታተል • እደግ",
+    },
+
+    /* =====================================================
+       DASHBOARD
+       ===================================================== */
+
     dashboard: {
-      overview: "አጠቃላይ እይታ",
+      eyebrow: "አጠቃላይ እይታ",
       title: "ዳሽቦርድ",
       subtitle:
-        "የሕይወትዎን እድገት በአንድ ቦታ ይመልከቱ።",
+        "የህይወትህን እድገት በአንድ እይታ።",
 
-      lifeGrowth: "የሕይወት እድገት",
+      lifeGrowth:
+        "የህይወት እድገት",
+
       goals: "ግቦች",
       tasks: "ተግባራት",
-      habits: "ልምዶች",
+      habits: "ልማዶች",
 
       excellent:
-        "በጣም ጥሩ ስራ። መገንባትዎን ይቀጥሉ።",
+        "በጣም ጥሩ ስራ። መገንባትህን ቀጥል።",
 
       good:
-        "ጥሩ እድገት። በተከታታይ ይቀጥሉ።",
+        "ጥሩ እድገት። ወጥነትህን ጠብቅ።",
 
-      keepGoing:
-        "ይቀጥሉ። ትንንሽ እርምጃዎች ወሳኝ ናቸው።",
+      smallSteps:
+        "ቀጥል። ትንንሽ እርምጃዎች ያስፈልጋሉ።",
 
       start:
-        "መገንባት ይጀምሩ።",
+        "መገንባት ጀምር።",
 
-      averageDescription:
-        "ከግቦች፣ ተግባራት እና ልምዶች የተገኘ አማካይ እድገት።",
+      averageProgress:
+        "በግቦች፣ ተግባራት እና ልማዶች ያለህ አማካይ እድገት።",
 
-      goalsDescription:
-        "የረጅም ጊዜ ግቦችዎን አፈጻጸም ይከታተሉ።",
+      completedOf:
+        "ተጠናቋል",
 
-      tasksDescription:
-        "የዛሬን ስራ በተገቢው ይከታተሉ።",
+      goalTracking:
+        "የረጅም ጊዜ ግቦችህን እድገት ተከታተል።",
 
-      habitsDescription:
-        "በየቀኑ ተከታታይነትን ይገንቡ።",
+      todayWork:
+        "የዛሬን ስራ በትክክል ተከታተል።",
 
-      completedOf: "ተጠናቋል",
+      consistency:
+        "በየቀኑ ወጥነት ገንባ።",
 
-      goalStatistics: "የግብ ስታቲስቲክስ",
-      totalGoals: "ጠቅላላ ግቦች",
-      active: "በሂደት ላይ",
-      completed: "ተጠናቋል",
-      averageProgress: "አማካይ እድገት",
+      goalStatistics:
+        "የግቦች ስታቲስቲክስ",
+
+      totalGoals:
+        "ጠቅላላ ግቦች",
+
+      averageProgressLabel:
+        "አማካይ እድገት",
 
       overallGoalProgress:
         "አጠቃላይ የግብ እድገት",
 
-      overallGoalDescription:
-        "እድገትዎ ከሁሉም ግቦችዎ ይሰላል።",
+      progressCalculated:
+        "እድገትህ ከሁሉም ግቦችህ ይሰላል።",
 
-      yourGoals: "ግቦችዎ",
-      goalProgress: "የግብ እድገት",
-      noGoals:
-        "እስካሁን ምንም ግብ አልፈጠሩም።",
+      yourGoals:
+        "ግቦችህ",
+
+      goalProgress:
+        "የግብ እድገት",
     },
+    am: {
+  finance: {
+    hero: {
+      kicker: "እድገት · ፋይናንስ",
+      title: "የተሻለ",
+      titleHighlight:
+        "የፋይናንስ የወደፊት ሁኔታ ይገንቡ።",
+      description:
+        "ገንዘብዎ የት እንደሚውል ይረዱ፣ ወጪዎን ይቆጣጠሩ እና የሚፈልጉትን ሕይወት የሚደግፉ የገንዘብ ልምዶችን ይገንቡ።",
+    },
+
+    tools: {
+      kicker: "የገንዘብ አስተዳደር",
+      title: "የፋይናንስ መሳሪያዎች",
+      description:
+        "የፋይናንስ ሕይወትዎን የተለያዩ ክፍሎች ያስተዳድሩ።",
+
+      transactions: {
+        title: "የገንዘብ ግብይቶች",
+        description:
+          "ገቢዎንና ወጪዎን ይመዝግቡ እና ያስተዳድሩ።",
+      },
+
+      budget: {
+        title: "በጀት",
+        description:
+          "ወጪዎን ያቅዱ እና ገደቦችዎን ይቆጣጠሩ።",
+      },
+
+      savings: {
+        title: "የቁጠባ ግቦች",
+        description:
+          "ግቦችን ያዘጋጁ እና የቁጠባዎን እድገት ይከታተሉ።",
+      },
+    },
+
+    snapshot: {
+      income: {
+        label: "የተቀበሉት ገንዘብ",
+        description:
+          "ጠቅላላ የተመዘገበ ገቢ",
+      },
+
+      expenses: {
+        label: "የወጣ ገንዘብ",
+        description:
+          "ጠቅላላ የተመዘገበ ወጪ",
+      },
+
+      balance: {
+        label: "የአሁኑ ቀሪ ሂሳብ",
+        description:
+          "ገቢ ከወጪ ተቀንሶ",
+      },
+
+      savings: {
+        label: "የቁጠባ ግቦች",
+        saved: "የተቀመጠ",
+      },
+    },
+
+    spending: {
+      kicker: "ወጪ",
+      title: "ወጪ በምድብ",
+      description:
+        "የተመዘገቡ ወጪዎችዎ የት እንደሚሄዱ ይመልከቱ።",
+      ofExpenses: "ከጠቅላላ ወጪ",
+    },
+
+    savingsOverview: {
+      kicker: "ቁጠባ",
+      title: "የቁጠባ አጠቃላይ እይታ",
+      description:
+        "ወደ ቁጠባ ግቦችዎ ያለዎትን አጠቃላይ እድገት።",
+      totalSaved: "ጠቅላላ የተቀመጠ",
+      totalTarget: "ጠቅላላ ዒላማ",
+      remaining: "የቀረ",
+      progress: "አጠቃላይ እድገት",
+    },
+
+    actions: {
+      manage: "ያስተዳድሩ →",
+      viewAll: "ሁሉንም ይመልከቱ →",
+    },
+
+    activity: {
+      kicker: "እንቅስቃሴ",
+      title: "የቅርብ ጊዜ የገንዘብ ግብይቶች",
+      description:
+        "በቅርብ ጊዜ የተመዘገበው የፋይናንስ እንቅስቃሴዎ።",
+    },
+
+    transactions: {
+      empty: {
+        title:
+          "እስካሁን ምንም የገንዘብ ግብይት የለም",
+        description:
+          "የፋይናንስ ታሪክዎን መገንባት ለመጀመር የመጀመሪያ ገቢዎን ወይም ወጪዎን ይጨምሩ።",
+        button: "+ ግብይት ይጨምሩ",
+      },
+    },
+
+    transaction: "የገንዘብ ግብይት",
+
+    categories: {
+      other: "ሌላ",
+      food: "ምግብ",
+      transport: "መጓጓዣ",
+      education: "ትምህርት",
+      health: "ጤና",
+      shopping: "ግዢ",
+      housing: "መኖሪያ ቤት",
+      entertainment: "መዝናኛ",
+      bills: "ክፍያዎች",
+    },
+
+    goals: {
+      kicker: "የወደፊት",
+      title: "የቁጠባ ግቦች",
+      description:
+        "የፋይናንስ ግቦችዎን ሊለካ ወደሚችል እድገት ይቀይሩ።",
+      goalLabel: "የቁጠባ ግብ",
+      goal: "የቁጠባ ግብ",
+      target: "ዒላማ",
+
+      empty: {
+        title:
+          "እስካሁን የቁጠባ ግብ የለም",
+        description:
+          "ግብ ይፍጠሩ እና ትርጉም ያለውን ነገር ለመገንባት ይጀምሩ።",
+        button: "+ ግብ ይፍጠሩ",
+      },
+    },
+
+    summary: {
+      kicker: "የፋይናንስ ማጠቃለያ",
+
+      empty: {
+        title:
+          "የፋይናንስ ሁኔታዎን መገንባት ይጀምሩ።",
+        description:
+          "የአሁኑን የፋይናንስ ሁኔታዎን ለመረዳት ገቢዎንና ወጪዎን ይመዝግቡ።",
+      },
+
+      positive: {
+        title:
+          "የተመዘገበው ገቢዎ ከወጪዎ ይበልጣል።",
+        description:
+          "ወጪዎን መከታተልዎን ይቀጥሉ እና ከተረፈው ገንዘብ አንዳንዱን ትርጉም ላላቸው የፋይናንስ ግቦች ይጠቀሙ።",
+      },
+
+      negative: {
+        title:
+          "የተመዘገቡ ወጪዎችዎ ከገቢዎ ይበልጣሉ።",
+        description:
+          "ወጪዎን ይገምግሙ እና ሊቀንሱት የሚችሉትን አላስፈላጊ ወጪ ይለዩ።",
+      },
+
+      balanced: {
+        title:
+          "የተመዘገበው ገቢና ወጪዎ ሚዛናዊ ነው።",
+        description:
+          "የተሻሉ የፋይናንስ ውሳኔዎችን ማድረግ እንዲችሉ በተከታታይ መከታተልዎን ይቀጥሉ።",
+      },
+    },
+  },
+},
+
+    /* =====================================================
+       VISION — AMHARIC
+       ===================================================== */
 
     vision: {
-      eyebrow: "አቅጣጫ",
-      title: "ራዕይ",
-      subtitle:
-        "መገንባት የሚፈልጉትን የወደፊት ሕይወት ይግለጹ።",
+      /* HERO */
 
-      lifeVision: "የሕይወት ራዕይ",
+      hero: {
+        kicker:
+          "ህይወትህን አቅድ",
 
-      lifeVisionDescription:
-        "መሆን የሚፈልጉትን ሰው እና ሕይወት ግልጽ ምስል ይፍጠሩ።",
+        title:
+          "መኖር የምትፈልገውን ህይወት ገንባ።",
 
-      placeholder:
-        "ራዕይዎን እዚህ ይጻፉ...",
+        description:
+          "ራዕይህ የLife Growth ስርዓትህ መሠረት ነው። ወዴት መሄድ እንደምትፈልግ፣ ማን መሆን እንደምትፈልግ እና የሚመሩህን መርሆች ግለጽ።",
 
-      saveVision: "ራዕይ አስቀምጥ",
+        autoSave:
+          "በራስ-ሰር በመቀመጥ ላይ",
 
-      saved:
-        "ራዕይዎ ተቀምጧል።",
+        saved:
+          "ራዕይ ተቀምጧል",
 
-      empty:
-        "ራዕይዎ እስካሁን አልተገለጸም።",
+        complete:
+          "ተጠናቋል",
 
-      editVision: "ራዕይ አርትዕ",
-    },
+        vision:
+          "ራዕይ",
+      },
 
-    goalsPage: {
-      eyebrow: "እቅድ",
-      title: "ግቦች",
-      subtitle:
-        "ራዕይዎን ወደ ሊለካ የሚችል እድገት ይቀይሩ።",
+      /* PROGRESS */
 
-      addGoal: "ግብ ጨምር",
-      newGoal: "አዲስ ግብ",
+      progress: {
+        eyebrow:
+          "የእርስዎ አቅጣጫ",
 
-      goalTitle: "የግብ ርዕስ",
-      description: "መግለጫ",
-      category: "ምድብ",
-      deadline: "የመጨረሻ ቀን",
-      status: "ሁኔታ",
-      progress: "እድገት",
+        title:
+          "የራዕይ እድገት",
 
-      createGoal: "ግብ ፍጠር",
-      updateGoal: "ግብ አዘምን",
+        description:
+          "ግልጽ አቅጣጫ ያልተደራጀ ጥረትን ወደ ዓላማ ያለው እድገት ይቀይራል።",
 
-      active: "በሂደት ላይ",
-      completed: "ተጠናቋል",
+        areasDefined:
+          "ክፍሎች ተገልጸዋል",
 
-      noGoals:
-        "እስካሁን ግብ የለም። የመጀመሪያ ግብዎን ይፍጠሩ።",
-    },
+        continue:
+          "ቀጥል →",
 
-    dailyPlanner: {
-      eyebrow: "ዕለታዊ ተግባር",
-      title: "የዕለት እቅድ",
-      subtitle:
-        "ዛሬን ያቅዱ። በዓላማ ይስሩ።",
+        complete:
+          "✓ ራዕይ ተጠናቋል",
+      },
 
-      today: "ዛሬ",
-      tomorrow: "ነገ",
+      thinkDeeply:
+        "በጥልቀት አስብ",
 
-      plans: "እቅዶች",
-      planDetails: "የእቅድ ዝርዝሮች",
+      writeHonestly:
+        "በቅንነት ጻፍ። ይህ ለእርስዎ ነው።",
 
-      addPlan: "እቅድ ጨምር",
-      createPlan: "እቅድ ፍጠር",
+      fieldFooter:
+        "ቁምፊዎች",
 
-      titleLabel: "ርዕስ",
-      descriptionLabel: "መግለጫ",
-      timeLabel: "ሰዓት",
-      priorityLabel: "ቅድሚያ",
+      /* SECTIONS */
 
-      high: "ከፍተኛ",
-      medium: "መካከለኛ",
-      low: "ዝቅተኛ",
+      sections: {
+        lifeVision: {
+          number: "01",
 
-      completed: "ተጠናቋል",
-      pending: "በመጠባበቅ ላይ",
+          subtitle:
+            "መድረስ ከምትፈልግበት ጀምር።",
 
-      savePlan: "እቅድ አስቀምጥ",
-      deletePlan: "እቅድ ሰርዝ",
+          title:
+            "የህይወት ራዕይ",
 
-      noPlans:
-        "ለዚህ ቀን እስካሁን እቅድ የለም።",
-    },
+          question:
+            "ህይወትህ በእጅጉ በጥሩ ሁኔታ ብትዳብር ምን ትመስላለች?",
 
-    projects: {
-      eyebrow: "ተግባር",
-      title: "ፕሮጀክቶች",
-      subtitle:
-        "ጠቃሚ ስራዎችን ከሀሳብ እስከ ማጠናቀቅ ያስተዳድሩ።",
+          placeholder:
+            "በእውነት መፍጠር የምትፈልገውን ህይወት ግለጽ። ባህሪህን፣ ስራህን፣ ግንኙነቶችህን፣ ጤናህን፣ ፋይናንስህን፣ እምነትህን እና የዕለት ተዕለት አኗኗርህን አስብ።",
 
-      newProject: "አዲስ ፕሮጀክት",
-      projectName: "የፕሮጀክት ስም",
-      description: "መግለጫ",
-      status: "ሁኔታ",
-      progress: "እድገት",
+          maxLength: 1000,
+        },
 
-      active: "በሂደት ላይ",
-      completed: "ተጠናቋል",
+        mission: {
+          number: "02",
 
-      noProjects:
-        "እስካሁን ፕሮጀክት የለም።",
-    },
+          subtitle:
+            "ምክንያትህን ግለጽ።",
 
-    learning: {
-      eyebrow: "እድገት",
-      title: "ትምህርት",
-      subtitle:
-        "እውቀትን እና ጠቃሚ ችሎታዎችን ይገንቡ።",
+          title:
+            "የግል ተልዕኮ",
 
-      addLearning: "ትምህርት ጨምር",
-      subject: "ርዕስ",
-      skill: "ችሎታ",
-      notes: "ማስታወሻ",
+          question:
+            "ምን ዓይነት ሰው መሆን ትፈልጋለህ? ህይወትህስ ምን እንዲያበረክት ትፈልጋለህ?",
 
-      noLearning:
-        "እስካሁን የትምህርት ነገር የለም።",
-    },
+          placeholder:
+            "ተልዕኮዬ ... መሆን፣ ... ማገልገል፣ ... መገንባት እና ችሎታዬን ... ለመጠቀም ነው።",
 
-    journal: {
-      eyebrow: "ማሰላሰል",
-      title: "ጆርናል",
-      subtitle:
-        "ያስቡ፣ ይረዱ፣ ያድጉ።",
+          maxLength: 700,
+        },
 
-      newEntry: "አዲስ መዝገብ",
-      titleLabel: "ርዕስ",
-      entry: "የጆርናል መዝገብ",
-      saveEntry: "መዝገብ አስቀምጥ",
+        oneYear: {
+          number: "03A",
 
-      noEntries:
-        "እስካሁን የጆርናል መዝገብ የለም።",
-    },
+          subtitle:
+            "ራዕይህን ወደ ተግባር ቀይር።",
 
-    relationships: {
-      eyebrow: "ሰዎች",
-      title: "ግንኙነቶች",
-      subtitle:
-        "በጠቃሚ ግንኙነቶች ላይ በዓላማ ይስሩ።",
+          title:
+            "የአንድ ዓመት አቅጣጫ",
 
-      addRelationship: "ግንኙነት ጨምር",
-      name: "ስም",
-      type: "የግንኙነት አይነት",
-      notes: "ማስታወሻ",
+          question:
+            "በሚቀጥለው ዓመት ውስጥ ምን ትርጉም ያለው ውጤት ማሳካት ትፈልጋለህ?",
 
-      noRelationships:
-        "እስካሁን ግንኙነት አልተጨመረም።",
-    },
+          placeholder:
+            "በሚቀጥለው ዓመት በዚህ ጊዜ ... አግኝቼ መሆን እፈልጋለሁ።",
 
-    finance: {
-      eyebrow: "ገንዘብ",
-      title: "ፋይናንስ",
-      subtitle:
-        "የገንዘብ ሕይወትዎን ይረዱ እና ያስተዳድሩ።",
+          maxLength: 700,
+        },
 
-      overview: "አጠቃላይ እይታ",
-      transactions: "ግብይቶች",
-      budget: "በጀት",
-      savings: "የቁጠባ ግቦች",
-      accounts: "ሂሳቦች",
-      analytics: "ትንተና",
+        threeYear: {
+          number: "03B",
 
-      income: "ገቢ",
-      expenses: "ወጪ",
-      balance: "ቀሪ",
+          subtitle:
+            "ከዛሬ በላይ አስብ።",
 
-      addTransaction: "ግብይት ጨምር",
+          title:
+            "የሶስት ዓመት አቅጣጫ",
 
-      noTransactions:
-        "እስካሁን ግብይት የለም።",
-    },
+          question:
+            "በሶስት ዓመታት ውስጥ ህይወትህ፣ ባህሪህ፣ ክህሎቶችህ፣ ግንኙነቶችህ እና ስራህ ምን መምሰል አለባቸው?",
 
-    progress: {
-      eyebrow: "ግምገማ",
-      title: "እድገት",
-      subtitle:
-        "ወደፊት ምን ያህል በተከታታይ እየሄዱ እንደሆነ ይመልከቱ።",
+          placeholder:
+            "ከሶስት ዓመታት በኋላ ህይወቴ እንዲህ መምሰል እፈልጋለሁ...",
 
-      overallProgress: "አጠቃላይ እድገት",
-      goals: "ግቦች",
-      habits: "ልምዶች",
-      tasks: "ተግባራት",
+          maxLength: 700,
+        },
 
-      noProgress:
-        "እስካሁን በቂ መረጃ የለም።",
-    },
+        fiveYear: {
+          number: "03C",
 
-    reviews: {
-      eyebrow: "ማሰላሰል",
-      title: "ግምገማዎች",
-      subtitle:
-        "ቀኖችዎን፣ ሳምንታትዎን እና ወራትዎን ይገምግሙ።",
+          subtitle:
+            "ትልቁን ምስል ንደፍ።",
 
-      daily: "ዕለታዊ",
-      weekly: "ሳምንታዊ",
-      monthly: "ወርሃዊ",
+          title:
+            "የአምስት ዓመት አቅጣጫ",
 
-      review: "ግምገማ",
-      notes: "ማስታወሻ",
+          question:
+            "ምን ዓይነት የወደፊት ህይወት በዓላማ እየገነባህ ነው?",
 
-      noReviews:
-        "እስካሁን ግምገማ የለም።",
-    },
+          placeholder:
+            "ከአምስት ዓመታት በኋላ እንዲህ ያለ ሰው መሆን እፈልጋለሁ...",
 
-    achievements: {
-      eyebrow: "ደረጃዎች",
-      title: "ስኬቶች",
-      subtitle:
-        "ያገኙትን እድገት ያክብሩ።",
+          maxLength: 700,
+        },
 
-      unlocked: "ተከፍቷል",
-      locked: "ተዘግቷል",
+        futureSelf: {
+          number: "04",
 
-      noAchievements:
-        "እስካሁን ስኬት የለም።",
-    },
+          subtitle:
+            "ከስኬት በፊት ማንነት።",
 
-    settings: {
-      eyebrow: "ስርዓት",
-      title: "ቅንብሮች",
-      subtitle:
-        "የLife Growth ልምድዎን ያብጁ።",
+          title:
+            "የወደፊት ራስ",
 
-      language: "ቋንቋ",
-      appearance: "ገጽታ",
-      notifications: "ማሳወቂያዎች",
+          question:
+            "ማን እየሆንክ ነው?",
 
-      english: "English",
-      afaanOromoo: "Afaan Oromoo",
-      amharic: "አማርኛ",
+          placeholder:
+            "የወደፊት ራስህን ግለጽ። ይህ ሰው እንዴት ያስባል፣ ይሰራል፣ ይናገራል፣ ችግርን ይቋቋማል፣ ጊዜን ያስተዳድራል፣ ሰዎችን ያከብራል እና ውሳኔ ይሰጣል?",
 
-      saveSettings: "ቅንብሮችን አስቀምጥ",
+          maxLength: 900,
+        },
+      },
+
+      /* CORE VALUES */
+
+      coreValues: {
+        number: "05",
+
+        eyebrow:
+          "መርሆች",
+
+        title:
+          "ዋና እሴቶች",
+
+        compass:
+          "የውስጥ አቅጣጫህ",
+
+        question:
+          "ውሳኔዎችህን የትኞቹ መርሆች ሊመሩ ይገባል?",
+
+        description:
+          "እሴቶችህ ጊዜህን፣ ትኩረትህን፣ ኃይልህን እና ቁርጠኝነትህን ለምን ነገር መስጠት እንዳለብህ እንድትወስን ይረዱሃል።",
+
+        selected:
+          "የተመረጡ",
+
+        yourValues:
+          "የእርስዎ እሴቶች",
+
+        customPlaceholder:
+          "የራስህን እሴት ጨምር...",
+
+        addValue:
+          "+ እሴት ጨምር",
+
+        values: {
+          faith: "እምነት",
+          family: "ቤተሰብ",
+          health: "ጤና",
+          learning: "ትምህርት",
+          discipline: "ተግሣጽ",
+          integrity: "ታማኝነት",
+          growth: "እድገት",
+          freedom: "ነፃነት",
+          courage: "ድፍረት",
+          service: "አገልግሎት",
+        },
+      },
+
+      /* SUMMARY */
+
+      summary: {
+        eyebrow:
+          "የራዕይ ማጠቃለያ",
+
+        title:
+          "የራዕይ ማጠቃለያ",
+
+        defined:
+          "ተገልጿል",
+
+        complete:
+          "✓ ተጠናቋል",
+
+        lifeVision:
+          "የህይወት ራዕይ",
+
+        mission:
+          "የግል ተልዕኮ",
+
+        futureSelf:
+          "የወደፊት ራስ",
+
+        coreValues:
+          "ዋና እሴቶች",
+
+        notDefined:
+          "እስካሁን አልተገለጸም።",
+      },
+
+      /* RESET */
+
+      reset: {
+        eyebrow:
+          "እንደገና ጀምር",
+
+        description:
+          "አቅጣጫህ በእውነት ከተለወጠ ብቻ እንደገና ጀምር።",
+
+        button:
+          "ራዕይን አጽዳ",
+
+        confirmation:
+          "ሙሉውን ራዕይህን ማጥፋት እንደምትፈልግ እርግጠኛ ነህ?",
+      },
     },
   },
 };
 
 
 /* =========================================================
-   SAFE NESTED TRANSLATION
+   GET NESTED TRANSLATION
    ========================================================= */
 
 function getNestedValue(object, path) {
-  return path
-    .split(".")
-    .reduce(
-      (current, key) =>
-        current?.[key],
-      object
-    );
+  if (!object || !path) {
+    return undefined;
+  }
+
+  return path.split(".").reduce(
+    (current, key) => {
+      if (
+        current === null ||
+        current === undefined
+      ) {
+        return undefined;
+      }
+
+      return current[key];
+    },
+    object
+  );
 }
 
-
 /* =========================================================
-   PROVIDER
+   LANGUAGE PROVIDER
    ========================================================= */
 
-export function LanguageProvider({
-  children,
-}) {
-  const [language, setLanguageState] =
-    useState(() => {
-      const saved =
-        localStorage.getItem(
-          STORAGE_KEY
+export function LanguageProvider({ children }) {
+  const [language, setLanguageState] = useState(() => {
+    try {
+      const savedLanguage =
+        localStorage.getItem(STORAGE_KEY);
+
+      if (
+        SUPPORTED_LANGUAGES.includes(
+          savedLanguage
+        )
+      ) {
+        return savedLanguage;
+      }
+    } catch (error) {
+      console.error(
+        "Failed to read language:",
+        error
+      );
+    }
+
+    return "en";
+  });
+
+  /* =======================================================
+     CHANGE LANGUAGE
+     ======================================================= */
+
+  const setLanguage = useCallback(
+    (newLanguage) => {
+      if (
+        !SUPPORTED_LANGUAGES.includes(
+          newLanguage
+        )
+      ) {
+        console.warn(
+          "Unsupported language:",
+          newLanguage
         );
 
-      return translations[saved]
-        ? saved
-        : "en";
-    });
+        return;
+      }
 
+      setLanguageState(newLanguage);
 
-  const setLanguage = (newLanguage) => {
-    if (!translations[newLanguage]) {
-      return;
-    }
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          newLanguage
+        );
+      } catch (error) {
+        console.error(
+          "Failed to save language:",
+          error
+        );
+      }
+    },
+    []
+  );
 
-    setLanguageState(newLanguage);
+  /* =======================================================
+     UPDATE HTML LANGUAGE
+     ======================================================= */
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      newLanguage
+  useEffect(() => {
+    document.documentElement.lang =
+      language;
+
+    document.documentElement.dataset.language =
+      language;
+
+    document.documentElement.setAttribute(
+      "data-lang",
+      language
     );
-  };
+  }, [language]);
 
+  /* =======================================================
+     TRANSLATION FUNCTION
+     ======================================================= */
 
-  const t = (key) => {
-    const value = getNestedValue(
-      translations[language],
-      key
-    );
+  const t = useCallback(
+    (key) => {
+      if (!key) {
+        return "";
+      }
 
-    if (
-      value !== undefined &&
-      value !== null
-    ) {
-      return value;
-    }
+      const currentTranslations =
+        translations[language];
 
-    // fallback to English
-    const fallback =
-      getNestedValue(
-        translations.en,
-        key
+      const currentValue =
+        getNestedValue(
+          currentTranslations,
+          key
+        );
+
+      /* -----------------------------------------------
+         Current language exists
+         ----------------------------------------------- */
+
+      if (
+        currentValue !== undefined &&
+        currentValue !== null
+      ) {
+        return currentValue;
+      }
+
+      /* -----------------------------------------------
+         Fallback to English
+         ----------------------------------------------- */
+
+      const englishValue =
+        getNestedValue(
+          translations.en,
+          key
+        );
+
+      if (
+        englishValue !== undefined &&
+        englishValue !== null
+      ) {
+        return englishValue;
+      }
+
+      /* -----------------------------------------------
+         Final fallback
+         ----------------------------------------------- */
+
+      console.warn(
+        `Missing translation: ${language}.${key}`
       );
 
-    return (
-      fallback ??
-      key
-    );
-  };
+      return key;
+    },
+    [language]
+  );
 
+  /* =======================================================
+     CONTEXT VALUE
+     ======================================================= */
 
   const value = useMemo(
     () => ({
       language,
       setLanguage,
       t,
+      supportedLanguages:
+        SUPPORTED_LANGUAGES,
     }),
-    [language]
+    [
+      language,
+      setLanguage,
+      t,
+    ]
   );
 
-
-  useEffect(() => {
-    document.documentElement.lang =
-      language === "om"
-        ? "om"
-        : language === "am"
-        ? "am"
-        : "en";
-  }, [language]);
-
+  /* =======================================================
+     PROVIDER
+     ======================================================= */
 
   return (
     <LanguageContext.Provider
@@ -1692,7 +3437,6 @@ export function LanguageProvider({
     </LanguageContext.Provider>
   );
 }
-
 
 /* =========================================================
    HOOK
@@ -1704,9 +3448,18 @@ export function useLanguage() {
 
   if (!context) {
     throw new Error(
-      "useLanguage must be used inside LanguageProvider"
+      "useLanguage() must be used inside <LanguageProvider>."
     );
   }
 
   return context;
 }
+
+
+
+
+/* =========================================================
+   DEFAULT EXPORT
+   ========================================================= */
+
+export default LanguageContext;

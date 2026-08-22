@@ -2,155 +2,172 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate,
 } from "react-router-dom";
 
-import MainLayout from "./layouts/MainLayout";
-import Landing from "./pages/Landing";
+// =========================================================
+// LAYOUT
+// =========================================================
 
-/* PLAN */
+import Landing from "./pages/Landing";
+import MainLayout from "./layouts/MainLayout";
+
+// =========================================================
+// MAIN PAGES
+// =========================================================
+
+import Dashboard from "./pages/Dashboard";
 import Vision from "./pages/Vision";
 import Goals from "./pages/Goals";
-
-/* DO */
-import Dashboard from "./pages/Dashboard";
 import DailyPlanner from "./pages/DailyPlanner";
 import Projects from "./pages/Projects";
-
-/* GROW */
 import Learning from "./pages/Learning";
 import Journal from "./pages/Journal";
 import Relationships from "./pages/Relationships";
+
+// =========================================================
+// FINANCE
+// =========================================================
+
 import Finance from "./pages/Finance";
+import FinanceTransactions from "./pages/FinanceTransactions";
+import FinanceBudget from "./pages/FinanceBudget";
+import FinanceSavingsGoals from "./pages/FinanceSavingsGoals";
 
-/* FINANCE */
-import Transactions from "./pages/Transactions";
-import Budget from "./pages/Budget";
-import SavingsGoals from "./pages/SavingsGoals";
+// =========================================================
+// OTHER PAGES
+// =========================================================
 
-/* REVIEW */
 import Progress from "./pages/Progress";
 import Reviews from "./pages/Reviews";
 import Achievements from "./pages/Achievements";
-
-/* SETTINGS */
 import Settings from "./pages/Settings";
 
+// =========================================================
+// APP
+// =========================================================
 
 function App() {
-
   return (
     <BrowserRouter>
-
       <Routes>
 
         {/* =================================================
             LANDING
-            ================================================= */}
+        ================================================= */}
 
         <Route
           path="/"
           element={<Landing />}
         />
 
-
         {/* =================================================
-            APPLICATION
-            ================================================= */}
+            MAIN APPLICATION
+        ================================================= */}
 
         <Route element={<MainLayout />}>
 
-          {/* PLAN */}
-
-          <Route
-            path="/vision"
-            element={<Vision />}
-          />
-
-          <Route
-            path="/goals"
-            element={<Goals />}
-          />
-
-
-          {/* DO */}
-
+          {/* DASHBOARD */}
           <Route
             path="/dashboard"
             element={<Dashboard />}
           />
 
+          {/* VISION */}
+          <Route
+            path="/vision"
+            element={<Vision />}
+          />
+
+          {/* GOALS */}
+          <Route
+            path="/goals"
+            element={<Goals />}
+          />
+
+          {/* DAILY PLANNER */}
           <Route
             path="/daily-planner"
             element={<DailyPlanner />}
           />
 
+          {/* PROJECTS */}
           <Route
             path="/projects"
             element={<Projects />}
           />
 
-
-          {/* GROW */}
-
+          {/* LEARNING */}
           <Route
             path="/learning"
             element={<Learning />}
           />
 
+          {/* JOURNAL */}
           <Route
             path="/journal"
             element={<Journal />}
           />
 
+          {/* RELATIONSHIPS */}
           <Route
             path="/relationships"
             element={<Relationships />}
           />
+
+          {/* =================================================
+              FINANCE
+          ================================================= */}
 
           <Route
             path="/finance"
             element={<Finance />}
           />
 
-
-          {/* FINANCE */}
-
           <Route
             path="/finance/transactions"
-            element={<Transactions />}
+            element={<FinanceTransactions />}
           />
 
           <Route
             path="/finance/budget"
-            element={<Budget />}
+            element={<FinanceBudget />}
           />
 
           <Route
             path="/finance/savings-goals"
-            element={<SavingsGoals />}
+            element={<FinanceSavingsGoals />}
           />
 
-
-          {/* REVIEW */}
+          {/* =================================================
+              PROGRESS
+          ================================================= */}
 
           <Route
             path="/progress"
             element={<Progress />}
           />
 
+          {/* =================================================
+              REVIEWS
+          ================================================= */}
+
           <Route
             path="/reviews"
             element={<Reviews />}
           />
+
+          {/* =================================================
+              ACHIEVEMENTS
+          ================================================= */}
 
           <Route
             path="/achievements"
             element={<Achievements />}
           />
 
-
-          {/* SETTINGS */}
+          {/* =================================================
+              SETTINGS
+          ================================================= */}
 
           <Route
             path="/settings"
@@ -159,26 +176,9 @@ function App() {
 
         </Route>
 
-
-        {/* =================================================
-            UNKNOWN ROUTES
-            ================================================= */}
-
-        <Route
-          path="*"
-          element={
-            <Navigate
-              to="/"
-              replace
-            />
-          }
-        />
-
       </Routes>
-
     </BrowserRouter>
   );
 }
-
 
 export default App;

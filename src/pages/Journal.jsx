@@ -1,36 +1,75 @@
 import { useMemo, useState } from "react";
 
 import "./Journal.css";
+import { useLanguage } from "../context/LanguageContext";
 
 const STORAGE_KEY = "lifeGrowth_journal";
+
+/* =========================================================
+   MOODS
+   ========================================================= */
 
 const MOODS = [
   {
     value: "Great",
     emoji: "😄",
+    key: "journal.moods.great",
+    fallback: "Great",
   },
   {
     value: "Good",
     emoji: "🙂",
+    key: "journal.moods.good",
+    fallback: "Good",
   },
   {
     value: "Okay",
     emoji: "😐",
+    key: "journal.moods.okay",
+    fallback: "Okay",
   },
   {
     value: "Sad",
     emoji: "😔",
+    key: "journal.moods.sad",
+    fallback: "Sad",
   },
   {
     value: "Bad",
     emoji: "😞",
+    key: "journal.moods.bad",
+    fallback: "Bad",
   },
 ];
 
+/* =========================================================
+   JOURNAL
+   ========================================================= */
+
 function Journal() {
-  // =====================================================
-  // LOAD JOURNALS FROM LOCAL STORAGE
-  // =====================================================
+  const { t } = useLanguage();
+
+  /* =======================================================
+     TRANSLATION HELPER
+     ======================================================= */
+
+  const translate = (key, fallback = "") => {
+    try {
+      const result = t(key);
+
+      if (!result || result === key) {
+        return fallback;
+      }
+
+      return result;
+    } catch {
+      return fallback;
+    }
+  };
+
+  /* =======================================================
+     LOAD ENTRIES
+     ======================================================= */
 
   const [entries, setEntries] = useState(() => {
     try {
@@ -44,51 +83,51 @@ function Journal() {
 
       return Array.isArray(parsed) ? parsed : [];
     } catch (error) {
-      console.error(
-        "Failed to load journal entries:",
-        error
-      );
-
+      console.error("Failed to load journal entries:", error);
       return [];
     }
   });
 
-  // =====================================================
-  // FORM STATE
-  // =====================================================
+  /* =======================================================
+     FORM
+     ======================================================= */
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [mood, setMood] = useState("Good");
 
-  // =====================================================
-  // EDIT STATE
-  // =====================================================
+  /* =======================================================
+     EDIT
+     ======================================================= */
 
   const [editingId, setEditingId] = useState(null);
 
-  // =====================================================
-  // SEARCH
-  // =====================================================
+  /* =======================================================
+     SEARCH
+     ======================================================= */
 
   const [search, setSearch] = useState("");
 
-  // =====================================================
-  // SAVE TO LOCAL STORAGE
-  // =====================================================
+  /* =======================================================
+     SAVE
+     ======================================================= */
 
   const saveEntries = (newEntries) => {
     setEntries(newEntries);
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(newEntries)
-    );
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(newEntries)
+      );
+    } catch (error) {
+      console.error("Failed to save journal entries:", error);
+    }
   };
 
-  // =====================================================
-  // RESET FORM
-  // =====================================================
+  /* =======================================================
+     RESET FORM
+     ======================================================= */
 
   const resetForm = () => {
     setTitle("");
@@ -97,9 +136,53 @@ function Journal() {
     setEditingId(null);
   };
 
-  // =====================================================
-  // ADD / UPDATE JOURNAL
-  // =====================================================
+  /* =======================================================
+     MOOD
+     ======================================================= */
+
+  const getMoodObject = (moodValue) => {
+    return (
+      MOODS.find((item) => item.value === moodValue) ||
+      MOODS.find((item) => item.value === "Good")
+    );
+  };
+
+  const getMoodLabel = (moodValue) => {
+    const moodObject = getMoodObject(moodValue);
+
+    return translate(
+      moodObject.key,
+      moodObject.fallback
+    );
+  };
+
+  const getMoodEmoji = (moodValue) => {
+    return getMoodObject(moodValue)?.emoji || "🙂";
+  };
+
+  /* =======================================================
+     DATE FORMAT
+     ======================================================= */
+
+  const formatDate = (date) => {
+    if (!date) {
+      return "";
+    }
+
+    try {
+      return new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }).format(new Date(date));
+    } catch {
+      return "";
+    }
+  };
+
+  /* =======================================================
+     SUBMIT
+     ======================================================= */
 
   const handleSubmit = () => {
     const cleanTitle = title.trim();
@@ -109,22 +192,22 @@ function Journal() {
       return;
     }
 
-    // ===================================================
-    // UPDATE EXISTING ENTRY
-    // ===================================================
+    /* UPDATE */
 
     if (editingId !== null) {
-      const updatedEntries = entries.map((entry) =>
-        entry.id === editingId
-          ? {
-              ...entry,
-              title: cleanTitle,
-              content: cleanContent,
-              mood,
-              updatedAt: new Date().toISOString(),
-            }
-          : entry
-      );
+      const updatedEntries = entries.map((entry) => {
+        if (entry.id !== editingId) {
+          return entry;
+        }
+
+        return {
+          ...entry,
+          title: cleanTitle,
+          content: cleanContent,
+          mood,
+          updatedAt: new Date().toISOString(),
+        };
+      });
 
       saveEntries(updatedEntries);
       resetForm();
@@ -132,15 +215,19 @@ function Journal() {
       return;
     }
 
-    // ===================================================
-    // CREATE NEW ENTRY
-    // ===================================================
+    /* CREATE */
 
     const newEntry = {
-      id: Date.now(),
+      id:
+        typeof crypto !== "undefined" &&
+        crypto.randomUUID
+          ? crypto.randomUUID()
+          : Date.now(),
+
       title: cleanTitle,
       content: cleanContent,
       mood,
+
       createdAt: new Date().toISOString(),
       updatedAt: null,
     };
@@ -153,14 +240,14 @@ function Journal() {
     resetForm();
   };
 
-  // =====================================================
-  // EDIT
-  // =====================================================
+  /* =======================================================
+     EDIT
+     ======================================================= */
 
   const handleEdit = (entry) => {
     setEditingId(entry.id);
-    setTitle(entry.title);
-    setContent(entry.content);
+    setTitle(entry.title || "");
+    setContent(entry.content || "");
     setMood(entry.mood || "Good");
 
     window.scrollTo({
@@ -169,13 +256,16 @@ function Journal() {
     });
   };
 
-  // =====================================================
-  // DELETE
-  // =====================================================
+  /* =======================================================
+     DELETE
+     ======================================================= */
 
   const handleDelete = (entryId) => {
     const confirmed = window.confirm(
-      "Are you sure you want to delete this journal entry?"
+      translate(
+        "journal.deleteConfirm",
+        "Are you sure you want to delete this journal entry?"
+      )
     );
 
     if (!confirmed) {
@@ -193,219 +283,328 @@ function Journal() {
     }
   };
 
-  // =====================================================
-  // SEARCH
-  // =====================================================
+  /* =======================================================
+     SEARCH
+     ======================================================= */
 
   const filteredEntries = useMemo(() => {
-    const cleanSearch = search
-      .trim()
-      .toLowerCase();
+    const query = search.trim().toLowerCase();
 
-    if (!cleanSearch) {
+    if (!query) {
       return entries;
     }
 
     return entries.filter((entry) => {
-      const titleMatch =
-        entry.title
-          ?.toLowerCase()
-          .includes(cleanSearch);
+      const titleMatch = String(entry.title || "")
+        .toLowerCase()
+        .includes(query);
 
-      const contentMatch =
-        entry.content
-          ?.toLowerCase()
-          .includes(cleanSearch);
+      const contentMatch = String(entry.content || "")
+        .toLowerCase()
+        .includes(query);
 
-      const moodMatch =
-        entry.mood
-          ?.toLowerCase()
-          .includes(cleanSearch);
+      const moodMatch = String(entry.mood || "")
+        .toLowerCase()
+        .includes(query);
+
+      const translatedMoodMatch = getMoodLabel(entry.mood)
+        .toLowerCase()
+        .includes(query);
 
       return (
         titleMatch ||
         contentMatch ||
-        moodMatch
+        moodMatch ||
+        translatedMoodMatch
       );
     });
   }, [entries, search]);
 
-  // =====================================================
-  // STATISTICS
-  // =====================================================
+  /* =======================================================
+     STATISTICS
+     ======================================================= */
 
   const totalEntries = entries.length;
 
-  const currentMood =
+  const latestMood =
     entries.length > 0
-      ? entries[0].mood
-      : "None";
+      ? entries[0]?.mood || "Good"
+      : null;
 
-  // =====================================================
-  // FORMAT DATE
-  // =====================================================
+  const hasEntries = totalEntries > 0;
 
-  const formatDate = (date) => {
-    if (!date) {
-      return "";
-    }
+  /* =======================================================
+     FORM CHARACTER COUNT
+     ======================================================= */
 
-    return new Date(date).toLocaleDateString(
-      undefined,
-      {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      }
-    );
-  };
+  const contentLength = content.length;
 
-  // =====================================================
-  // GET MOOD EMOJI
-  // =====================================================
-
-  const getMoodEmoji = (moodValue) => {
-    const foundMood = MOODS.find(
-      (item) =>
-        item.value === moodValue
-    );
-
-    return foundMood
-      ? foundMood.emoji
-      : "🙂";
-  };
-
-  // =====================================================
-  // UI
-  // =====================================================
+  /* =======================================================
+     UI
+     ======================================================= */
 
   return (
     <div className="page journal-page">
 
-      {/* =================================================
-          HEADER
-          ================================================= */}
+      {/* ===================================================
+          HERO
+          =================================================== */}
 
-      <div className="page-header">
+      <section className="journal-hero">
 
-        <p className="eyebrow">
-          GROW
-        </p>
+        <div className="journal-hero-content">
 
-        <h1>
-          Journal
-        </h1>
-
-        <p className="dashboard-subtitle">
-          Reflect on your thoughts, experiences,
-          and growth.
-        </p>
-
-      </div>
-
-
-      {/* =================================================
-          STATISTICS
-          ================================================= */}
-
-      <div className="dashboard-grid">
-
-        <div className="dashboard-card">
-
-          <span>
-            Total Entries
-          </span>
-
-          <h2>
-            {totalEntries}
-          </h2>
-
-          <p>
-            Journal entries created
-          </p>
-
-        </div>
-
-
-        <div className="dashboard-card">
-
-          <span>
-            Latest Mood
-          </span>
-
-          <h2>
-            {currentMood === "None"
-              ? "—"
-              : `${getMoodEmoji(currentMood)} ${currentMood}`}
-          </h2>
-
-          <p>
-            From your latest entry
-          </p>
-
-        </div>
-
-
-        <div className="dashboard-card">
-
-          <span>
-            Reflection
-          </span>
-
-          <h2>
-            {totalEntries > 0
-              ? "Active"
-              : "Start"}
-          </h2>
-
-          <p>
-            Your personal reflection space
-          </p>
-
-        </div>
-
-
-        <div className="dashboard-card">
-
-          <span>
-            Entries Found
-          </span>
-
-          <h2>
-            {filteredEntries.length}
-          </h2>
-
-          <p>
-            Matching your search
-          </p>
-
-        </div>
-
-      </div>
-
-
-      {/* =================================================
-          JOURNAL FORM
-          ================================================= */}
-
-      <div className="dashboard-card large-card">
-
-        <div className="section-header">
+          <div className="journal-hero-icon">
+            📖
+          </div>
 
           <div>
 
-            <p className="eyebrow">
-              {editingId !== null
-                ? "EDIT ENTRY"
-                : "NEW ENTRY"}
+            <div className="journal-eyebrow">
+              <span className="journal-eyebrow-dot" />
+
+              {translate(
+                "journal.kicker",
+                "PERSONAL REFLECTION"
+              )}
+            </div>
+
+            <h1>
+              {translate(
+                "journal.title",
+                "Journal"
+              )}
+            </h1>
+
+            <p>
+              {translate(
+                "journal.subtitle",
+                "A quiet space to reflect, learn, and grow."
+              )}
             </p>
+
+          </div>
+
+        </div>
+
+        <div className="journal-hero-decoration">
+          <span />
+          <span />
+          <span />
+        </div>
+
+      </section>
+
+
+      {/* ===================================================
+          STATS
+          =================================================== */}
+
+      <section
+        className="journal-stats"
+        aria-label={translate(
+          "journal.stats.ariaLabel",
+          "Journal statistics"
+        )}
+      >
+
+        {/* TOTAL */}
+
+        <div className="journal-stat-card">
+
+          <div className="journal-stat-icon">
+            📝
+          </div>
+
+          <div className="journal-stat-content">
+
+            <span>
+              {translate(
+                "journal.stats.totalEntries",
+                "Total Entries"
+              )}
+            </span>
+
+            <strong>
+              {totalEntries}
+            </strong>
+
+            <small>
+              {translate(
+                "journal.stats.entriesCreated",
+                "Entries created"
+              )}
+            </small>
+
+          </div>
+
+        </div>
+
+
+        {/* LATEST MOOD */}
+
+        <div className="journal-stat-card">
+
+          <div className="journal-stat-icon mood-stat-icon">
+            {latestMood
+              ? getMoodEmoji(latestMood)
+              : "🙂"}
+          </div>
+
+          <div className="journal-stat-content">
+
+            <span>
+              {translate(
+                "journal.stats.latestMood",
+                "Latest Mood"
+              )}
+            </span>
+
+            <strong className="journal-stat-mood">
+              {latestMood
+                ? getMoodLabel(latestMood)
+                : "—"}
+            </strong>
+
+            <small>
+              {translate(
+                "journal.stats.latestMoodDescription",
+                "From your latest entry"
+              )}
+            </small>
+
+          </div>
+
+        </div>
+
+
+        {/* REFLECTION */}
+
+        <div className="journal-stat-card">
+
+          <div className="journal-stat-icon">
+            ✨
+          </div>
+
+          <div className="journal-stat-content">
+
+            <span>
+              {translate(
+                "journal.stats.reflection",
+                "Reflection"
+              )}
+            </span>
+
+            <strong>
+              {hasEntries
+                ? translate(
+                    "journal.stats.active",
+                    "Active"
+                  )
+                : translate(
+                    "journal.stats.start",
+                    "Start"
+                  )}
+            </strong>
+
+            <small>
+              {translate(
+                "journal.stats.reflectionDescription",
+                "Your personal space"
+              )}
+            </small>
+
+          </div>
+
+        </div>
+
+
+        {/* SEARCH RESULTS */}
+
+        <div className="journal-stat-card">
+
+          <div className="journal-stat-icon">
+            🔎
+          </div>
+
+          <div className="journal-stat-content">
+
+            <span>
+              {translate(
+                "journal.stats.entriesFound",
+                "Entries Found"
+              )}
+            </span>
+
+            <strong>
+              {filteredEntries.length}
+            </strong>
+
+            <small>
+              {translate(
+                "journal.stats.searchResults",
+                "Matching your search"
+              )}
+            </small>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* ===================================================
+          EDITOR
+          =================================================== */}
+
+      <section className="journal-editor-card">
+
+        <div className="journal-section-heading">
+
+          <div>
+
+            <div className="journal-section-label">
+              <span />
+              {editingId !== null
+                ? translate(
+                    "journal.editEntry",
+                    "EDIT ENTRY"
+                  )
+                : translate(
+                    "journal.newEntry",
+                    "NEW ENTRY"
+                  )}
+            </div>
 
             <h2>
               {editingId !== null
-                ? "Edit your journal"
-                : "Write today's reflection"}
+                ? translate(
+                    "journal.editTitle",
+                    "Edit your reflection"
+                  )
+                : translate(
+                    "journal.writeToday",
+                    "Write today's reflection"
+                  )}
             </h2>
 
+            <p>
+              {editingId !== null
+                ? translate(
+                    "journal.editDescription",
+                    "Update your thoughts and save your changes."
+                  )
+                : translate(
+                    "journal.writeDescription",
+                    "Capture what happened, what you learned, and what matters to you."
+                  )}
+            </p>
+
+          </div>
+
+          <div className="journal-editor-badge">
+            ✦
           </div>
 
         </div>
@@ -415,58 +614,90 @@ function Journal() {
 
           {/* TITLE */}
 
-          <div className="form-group">
+          <div className="journal-form-group">
 
-            <label>
-              Title
+            <label htmlFor="journal-title">
+              {translate(
+                "journal.form.title",
+                "Title"
+              )}
             </label>
 
             <input
+              id="journal-title"
               type="text"
               value={title}
               onChange={(event) =>
                 setTitle(event.target.value)
               }
-              placeholder="What is on your mind?"
+              placeholder={translate(
+                "journal.form.titlePlaceholder",
+                "Give this reflection a meaningful title..."
+              )}
+              autoComplete="off"
+              maxLength={120}
             />
+
+            <div className="journal-input-hint">
+              {title.length}/120
+            </div>
 
           </div>
 
 
           {/* MOOD */}
 
-          <div className="form-group">
+          <div className="journal-form-group">
 
             <label>
-              How are you feeling?
+              {translate(
+                "journal.form.moodQuestion",
+                "How are you feeling?"
+              )}
             </label>
 
-            <div className="mood-selector">
+            <div className="journal-mood-grid">
 
-              {MOODS.map((item) => (
+              {MOODS.map((item) => {
 
-                <button
-                  key={item.value}
-                  type="button"
-                  className={
-                    mood === item.value
-                      ? "mood-button active"
-                      : "mood-button"
-                  }
-                  onClick={() =>
-                    setMood(item.value)
-                  }
-                >
-                  <span>
-                    {item.emoji}
-                  </span>
+                const isActive =
+                  mood === item.value;
 
-                  <span>
-                    {item.value}
-                  </span>
-                </button>
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    className={
+                      isActive
+                        ? "journal-mood-button active"
+                        : "journal-mood-button"
+                    }
+                    onClick={() =>
+                      setMood(item.value)
+                    }
+                    aria-pressed={isActive}
+                  >
 
-              ))}
+                    <span className="journal-mood-emoji">
+                      {item.emoji}
+                    </span>
+
+                    <span className="journal-mood-name">
+                      {translate(
+                        item.key,
+                        item.fallback
+                      )}
+                    </span>
+
+                    {isActive && (
+                      <span className="journal-mood-check">
+                        ✓
+                      </span>
+                    )}
+
+                  </button>
+                );
+              })}
 
             </div>
 
@@ -475,19 +706,38 @@ function Journal() {
 
           {/* CONTENT */}
 
-          <div className="form-group">
+          <div className="journal-form-group">
 
-            <label>
-              Reflection
-            </label>
+            <div className="journal-label-row">
+
+              <label htmlFor="journal-content">
+                {translate(
+                  "journal.form.reflection",
+                  "Reflection"
+                )}
+              </label>
+
+              <span>
+                {contentLength}{" "}
+                {translate(
+                  "journal.form.characters",
+                  "characters"
+                )}
+              </span>
+
+            </div>
 
             <textarea
+              id="journal-content"
               value={content}
               onChange={(event) =>
                 setContent(event.target.value)
               }
-              placeholder="Write about your day, thoughts, lessons, gratitude, challenges..."
-              rows="8"
+              placeholder={translate(
+                "journal.form.reflectionPlaceholder",
+                "Write about your day, thoughts, lessons, gratitude, challenges, or anything you want to remember..."
+              )}
+              rows={9}
             />
 
           </div>
@@ -499,62 +749,94 @@ function Journal() {
 
             <button
               type="button"
-              className="primary-button"
+              className="journal-primary-button"
               onClick={handleSubmit}
+              disabled={
+                !title.trim() ||
+                !content.trim()
+              }
             >
+
+              <span>
+                {editingId !== null
+                  ? "✓"
+                  : "+"}
+              </span>
+
               {editingId !== null
-                ? "✓ Update Entry"
-                : "+ Save Entry"}
+                ? translate(
+                    "journal.actions.update",
+                    "Update Entry"
+                  )
+                : translate(
+                    "journal.actions.save",
+                    "Save Entry"
+                  )}
+
             </button>
 
 
             {editingId !== null && (
-
               <button
                 type="button"
-                className="secondary-button"
+                className="journal-secondary-button"
                 onClick={resetForm}
               >
-                Cancel
+                {translate(
+                  "common.cancel",
+                  "Cancel"
+                )}
               </button>
-
             )}
 
           </div>
 
         </div>
 
-      </div>
+      </section>
 
 
-      {/* =================================================
-          SEARCH
-          ================================================= */}
+      {/* ===================================================
+          ENTRIES
+          =================================================== */}
 
-      <div className="dashboard-card large-card">
+      <section className="journal-entries-card">
 
-        <div className="section-header">
+        <div className="journal-section-heading entries-heading">
 
           <div>
 
-            <p className="eyebrow">
-              YOUR JOURNAL
-            </p>
+            <div className="journal-section-label">
+              <span />
+              {translate(
+                "journal.yourJournal",
+                "YOUR JOURNAL"
+              )}
+            </div>
 
             <h2>
-              Past Reflections
+              {translate(
+                "journal.pastReflections",
+                "Past Reflections"
+              )}
             </h2>
 
           </div>
 
-          <span>
+          <div className="journal-entry-count">
             {filteredEntries.length}
-          </span>
+          </div>
 
         </div>
 
 
-        <div className="journal-search">
+        {/* SEARCH */}
+
+        <div className="journal-search-wrapper">
+
+          <span className="journal-search-icon">
+            🔎
+          </span>
 
           <input
             type="search"
@@ -562,30 +844,67 @@ function Journal() {
             onChange={(event) =>
               setSearch(event.target.value)
             }
-            placeholder="Search your journal..."
+            placeholder={translate(
+              "journal.searchPlaceholder",
+              "Search your journal..."
+            )}
+            aria-label={translate(
+              "journal.searchPlaceholder",
+              "Search your journal..."
+            )}
           />
+
+          {search && (
+            <button
+              type="button"
+              className="journal-search-clear"
+              onClick={() => setSearch("")}
+              aria-label={translate(
+                "journal.clearSearch",
+                "Clear search"
+              )}
+            >
+              ×
+            </button>
+          )}
 
         </div>
 
 
-        {/* =================================================
-            EMPTY STATE
-            ================================================= */}
+        {/* EMPTY */}
 
         {filteredEntries.length === 0 ? (
 
-          <div className="empty-state">
+          <div className="journal-empty-state">
+
+            <div className="journal-empty-icon">
+              {entries.length === 0
+                ? "📖"
+                : "🔎"}
+            </div>
 
             <h3>
               {entries.length === 0
-                ? "Your journal is empty"
-                : "No entries found"}
+                ? translate(
+                    "journal.empty.title",
+                    "Your journal is empty"
+                  )
+                : translate(
+                    "journal.empty.noResults",
+                    "No entries found"
+                  )}
             </h3>
 
             <p>
               {entries.length === 0
-                ? "Write your first reflection above."
-                : "Try a different search term."}
+                ? translate(
+                    "journal.empty.start",
+                    "Write your first reflection above and begin documenting your journey."
+                  )
+                : translate(
+                    "journal.empty.searchAgain",
+                    "Try a different search term."
+                  )}
             </p>
 
           </div>
@@ -601,38 +920,51 @@ function Journal() {
                 key={entry.id}
               >
 
-                {/* ENTRY HEADER */}
+                {/* ENTRY TOP */}
 
-                <div className="journal-entry-header">
+                <div className="journal-entry-top">
 
-                  <div>
+                  <div className="journal-entry-main">
 
                     <div className="journal-entry-title-row">
 
-                      <span className="journal-mood">
-                        {getMoodEmoji(
+                      <div
+                        className="journal-entry-mood"
+                        aria-label={getMoodLabel(
                           entry.mood
                         )}
-                      </span>
+                      >
+                        {getMoodEmoji(entry.mood)}
+                      </div>
 
-                      <h3>
-                        {entry.title}
-                      </h3>
+                      <div>
 
-                    </div>
+                        <h3>
+                          {entry.title}
+                        </h3>
 
+                        <div className="journal-entry-meta">
 
-                    <div className="journal-entry-meta">
+                          <span>
+                            📅{" "}
+                            {formatDate(
+                              entry.createdAt
+                            )}
+                          </span>
 
-                      <span>
-                        {formatDate(
-                          entry.createdAt
-                        )}
-                      </span>
+                          <span className="journal-meta-dot">
+                            •
+                          </span>
 
-                      <span>
-                        {entry.mood}
-                      </span>
+                          <span>
+                            {getMoodLabel(
+                              entry.mood
+                            )}
+                          </span>
+
+                        </div>
+
+                      </div>
 
                     </div>
 
@@ -645,23 +977,34 @@ function Journal() {
 
                     <button
                       type="button"
-                      className="edit-button"
+                      className="journal-edit-button"
                       onClick={() =>
                         handleEdit(entry)
                       }
                     >
-                      Edit
+                      ✎{" "}
+                      {translate(
+                        "common.edit",
+                        "Edit"
+                      )}
                     </button>
-
 
                     <button
                       type="button"
-                      className="delete-button"
+                      className="journal-delete-button"
                       onClick={() =>
                         handleDelete(entry.id)
                       }
+                      aria-label={translate(
+                        "common.delete",
+                        "Delete"
+                      )}
+                      title={translate(
+                        "common.delete",
+                        "Delete"
+                      )}
                     >
-                      ×
+                      🗑
                     </button>
 
                   </div>
@@ -679,6 +1022,26 @@ function Journal() {
 
                 </div>
 
+
+                {/* UPDATED */}
+
+                {entry.updatedAt && (
+                  <div className="journal-entry-footer">
+
+                    <span>
+                      ↻{" "}
+                      {translate(
+                        "journal.updated",
+                        "Updated"
+                      )}{" "}
+                      {formatDate(
+                        entry.updatedAt
+                      )}
+                    </span>
+
+                  </div>
+                )}
+
               </article>
 
             ))}
@@ -687,36 +1050,66 @@ function Journal() {
 
         )}
 
-      </div>
+      </section>
 
 
-      {/* =================================================
+      {/* ===================================================
           SUMMARY
-          ================================================= */}
+          =================================================== */}
 
-      <div className="dashboard-card">
+      <section className="journal-summary-card">
 
-        <p className="eyebrow">
-          JOURNAL SUMMARY
-        </p>
+        <div className="journal-summary-icon">
+          🌱
+        </div>
 
-        <h2>
-          {totalEntries === 0
-            ? "Start documenting your journey."
-            : totalEntries === 1
-            ? "You've started your reflection journey. Keep going."
-            : "Keep reflecting. Your past can teach your future."}
-        </h2>
+        <div>
 
-        <p>
-          {totalEntries}{" "}
-          {totalEntries === 1
-            ? "journal entry"
-            : "journal entries"}{" "}
-          saved locally on this device.
-        </p>
+          <div className="journal-section-label">
+            <span />
+            {translate(
+              "journal.summary.kicker",
+              "JOURNAL SUMMARY"
+            )}
+          </div>
 
-      </div>
+          <h2>
+            {totalEntries === 0
+              ? translate(
+                  "journal.summary.emptyTitle",
+                  "Start documenting your journey."
+                )
+              : totalEntries === 1
+              ? translate(
+                  "journal.summary.oneTitle",
+                  "You've started your reflection journey. Keep going."
+                )
+              : translate(
+                  "journal.summary.manyTitle",
+                  "Keep reflecting. Your past can teach your future."
+                )}
+          </h2>
+
+          <p>
+            {totalEntries}{" "}
+            {totalEntries === 1
+              ? translate(
+                  "journal.summary.oneEntry",
+                  "journal entry"
+                )
+              : translate(
+                  "journal.summary.manyEntries",
+                  "journal entries"
+                )}{" "}
+            {translate(
+              "journal.summary.savedLocally",
+              "saved locally on this device."
+            )}
+          </p>
+
+        </div>
+
+      </section>
 
     </div>
   );

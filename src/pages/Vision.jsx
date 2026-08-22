@@ -1,20 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import "./Vision.css";
+import { useLanguage } from "../context/LanguageContext";
 
 const STORAGE_KEY = "lifeGrowth_vision";
 
-const DEFAULT_VALUES = [
-  "Faith",
-  "Family",
-  "Health",
-  "Learning",
-  "Discipline",
-  "Integrity",
-  "Growth",
-  "Freedom",
-  "Courage",
-  "Service",
-];
+/* =========================================================
+   DEFAULT VISION DATA
+   ========================================================= */
 
 const DEFAULT_VISION = {
   lifeVision: "",
@@ -26,81 +18,76 @@ const DEFAULT_VISION = {
   coreValues: [],
 };
 
-const VISION_SECTIONS = [
+/* =========================================================
+   DEFAULT CORE VALUES
+   ========================================================= */
+
+const DEFAULT_VALUES = [
   {
-    id: "lifeVision",
-    number: "01",
-    title: "Life Vision",
-    subtitle: "Begin with the destination.",
-    question:
-      "If your life develops exceptionally well, what does it look like?",
-    placeholder:
-      "Describe the life you genuinely want to create. Think about your character, career, relationships, health, finances, faith, contribution, and daily lifestyle.",
-    maxLength: 1000,
+    key: "Faith",
+    translation: "vision.values.faith",
+    fallback: "Faith",
   },
   {
-    id: "mission",
-    number: "02",
-    title: "Personal Mission",
-    subtitle: "Define your reason.",
-    question:
-      "What kind of person do you want to be, and what do you want your life to contribute?",
-    placeholder:
-      "My mission is to become..., to serve..., to build..., and to use my abilities to...",
-    maxLength: 700,
+    key: "Family",
+    translation: "vision.values.family",
+    fallback: "Family",
   },
   {
-    id: "oneYear",
-    number: "03A",
-    title: "One-Year Direction",
-    subtitle: "Make the vision actionable.",
-    question:
-      "What meaningful results would you like to achieve within the next year?",
-    placeholder:
-      "By this time next year, I want to have...",
-    maxLength: 700,
+    key: "Health",
+    translation: "vision.values.health",
+    fallback: "Health",
   },
   {
-    id: "threeYear",
-    number: "03B",
-    title: "Three-Year Direction",
-    subtitle: "Think beyond today.",
-    question:
-      "What should your life, character, skills, relationships, and career look like in three years?",
-    placeholder:
-      "Three years from now, I want my life to look like...",
-    maxLength: 700,
+    key: "Learning",
+    translation: "vision.values.learning",
+    fallback: "Learning",
   },
   {
-    id: "fiveYear",
-    number: "03C",
-    title: "Five-Year Direction",
-    subtitle: "Design the larger picture.",
-    question:
-      "What future are you intentionally building?",
-    placeholder:
-      "Five years from now, I want to have become...",
-    maxLength: 700,
+    key: "Discipline",
+    translation: "vision.values.discipline",
+    fallback: "Discipline",
   },
   {
-    id: "futureSelf",
-    number: "04",
-    title: "Future Self",
-    subtitle: "Identity before achievement.",
-    question:
-      "Who are you becoming?",
-    placeholder:
-      "Describe your future self. How does this person think, work, communicate, handle difficulty, manage time, treat people, and make decisions?",
-    maxLength: 900,
+    key: "Integrity",
+    translation: "vision.values.integrity",
+    fallback: "Integrity",
+  },
+  {
+    key: "Growth",
+    translation: "vision.values.growth",
+    fallback: "Growth",
+  },
+  {
+    key: "Freedom",
+    translation: "vision.values.freedom",
+    fallback: "Freedom",
+  },
+  {
+    key: "Courage",
+    translation: "vision.values.courage",
+    fallback: "Courage",
+  },
+  {
+    key: "Service",
+    translation: "vision.values.service",
+    fallback: "Service",
   },
 ];
+
+/* =========================================================
+   LOAD VISION FROM LOCAL STORAGE
+   ========================================================= */
 
 function loadVision() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (!saved) {
-      return DEFAULT_VISION;
+      return {
+        ...DEFAULT_VISION,
+        coreValues: [],
+      };
     }
 
     const parsed = JSON.parse(saved);
@@ -115,20 +102,229 @@ function loadVision() {
   } catch (error) {
     console.error("Failed to load vision:", error);
 
-    return DEFAULT_VISION;
+    return {
+      ...DEFAULT_VISION,
+      coreValues: [],
+    };
   }
 }
 
+/* =========================================================
+   SAFE TRANSLATION
+   ========================================================= */
+
+function safeTranslate(t, key, fallback) {
+  const translated = t(key);
+
+  if (
+    !translated ||
+    translated === key ||
+    translated.startsWith("vision.")
+  ) {
+    return fallback;
+  }
+
+  return translated;
+}
+
+/* =========================================================
+   VISION COMPONENT
+   ========================================================= */
+
 function Vision() {
+  const { t } = useLanguage();
+
   const [vision, setVision] = useState(loadVision);
   const [saved, setSaved] = useState(false);
   const [newValue, setNewValue] = useState("");
   const [activeSection, setActiveSection] =
     useState("lifeVision");
 
-  /* =====================================================
+  /* =======================================================
+     TRANSLATED SECTIONS
+     ======================================================= */
+
+  const visionSections = useMemo(
+    () => [
+      {
+        id: "lifeVision",
+        number: "01",
+        title: safeTranslate(
+          t,
+          "vision.sections.lifeVision.title",
+          "Life Vision"
+        ),
+        subtitle: safeTranslate(
+          t,
+          "vision.sections.lifeVision.subtitle",
+          "YOUR DIRECTION"
+        ),
+        question: safeTranslate(
+          t,
+          "vision.sections.lifeVision.question",
+          "What kind of life do you want to build?"
+        ),
+        placeholder: safeTranslate(
+          t,
+          "vision.sections.lifeVision.placeholder",
+          "Describe the life you want to create..."
+        ),
+        maxLength: 1000,
+      },
+
+      {
+        id: "mission",
+        number: "02",
+        title: safeTranslate(
+          t,
+          "vision.sections.mission.title",
+          "Mission"
+        ),
+        subtitle: safeTranslate(
+          t,
+          "vision.sections.mission.subtitle",
+          "YOUR PURPOSE"
+        ),
+        question: safeTranslate(
+          t,
+          "vision.sections.mission.question",
+          "What is your purpose and what do you want to contribute?"
+        ),
+        placeholder: safeTranslate(
+          t,
+          "vision.sections.mission.placeholder",
+          "Write your personal mission..."
+        ),
+        maxLength: 700,
+      },
+
+      {
+        id: "oneYear",
+        number: "03A",
+        title: safeTranslate(
+          t,
+          "vision.sections.oneYear.title",
+          "1-Year Vision"
+        ),
+        subtitle: safeTranslate(
+          t,
+          "vision.sections.oneYear.subtitle",
+          "ONE YEAR FROM NOW"
+        ),
+        question: safeTranslate(
+          t,
+          "vision.sections.oneYear.question",
+          "Where do you want to be one year from now?"
+        ),
+        placeholder: safeTranslate(
+          t,
+          "vision.sections.oneYear.placeholder",
+          "Describe your one-year vision..."
+        ),
+        maxLength: 700,
+      },
+
+      {
+        id: "threeYear",
+        number: "03B",
+        title: safeTranslate(
+          t,
+          "vision.sections.threeYear.title",
+          "3-Year Vision"
+        ),
+        subtitle: safeTranslate(
+          t,
+          "vision.sections.threeYear.subtitle",
+          "THREE YEARS FROM NOW"
+        ),
+        question: safeTranslate(
+          t,
+          "vision.sections.threeYear.question",
+          "What do you want your life to look like in three years?"
+        ),
+        placeholder: safeTranslate(
+          t,
+          "vision.sections.threeYear.placeholder",
+          "Describe your three-year vision..."
+        ),
+        maxLength: 700,
+      },
+
+      {
+        id: "fiveYear",
+        number: "03C",
+        title: safeTranslate(
+          t,
+          "vision.sections.fiveYear.title",
+          "5-Year Vision"
+        ),
+        subtitle: safeTranslate(
+          t,
+          "vision.sections.fiveYear.subtitle",
+          "FIVE YEARS FROM NOW"
+        ),
+        question: safeTranslate(
+          t,
+          "vision.sections.fiveYear.question",
+          "What do you want to achieve within five years?"
+        ),
+        placeholder: safeTranslate(
+          t,
+          "vision.sections.fiveYear.placeholder",
+          "Describe your five-year vision..."
+        ),
+        maxLength: 700,
+      },
+
+      {
+        id: "futureSelf",
+        number: "04",
+        title: safeTranslate(
+          t,
+          "vision.sections.futureSelf.title",
+          "Future Self"
+        ),
+        subtitle: safeTranslate(
+          t,
+          "vision.sections.futureSelf.subtitle",
+          "THE PERSON YOU BECOME"
+        ),
+        question: safeTranslate(
+          t,
+          "vision.sections.futureSelf.question",
+          "Who do you want to become?"
+        ),
+        placeholder: safeTranslate(
+          t,
+          "vision.sections.futureSelf.placeholder",
+          "Describe your future self..."
+        ),
+        maxLength: 900,
+      },
+    ],
+    [t]
+  );
+
+  /* =======================================================
+     TRANSLATED CORE VALUES
+     ======================================================= */
+
+  const translatedValues = useMemo(
+    () =>
+      DEFAULT_VALUES.map((item) => ({
+        key: item.key,
+        label: safeTranslate(
+          t,
+          item.translation,
+          item.fallback
+        ),
+      })),
+    [t]
+  );
+
+  /* =======================================================
      AUTO SAVE
-     ===================================================== */
+     ======================================================= */
 
   useEffect(() => {
     try {
@@ -139,19 +335,24 @@ function Vision() {
 
       setSaved(true);
 
-      const timer = setTimeout(() => {
+      const timer = window.setTimeout(() => {
         setSaved(false);
       }, 1200);
 
-      return () => clearTimeout(timer);
+      return () => {
+        window.clearTimeout(timer);
+      };
     } catch (error) {
-      console.error("Failed to save vision:", error);
+      console.error(
+        "Failed to save vision:",
+        error
+      );
     }
   }, [vision]);
 
-  /* =====================================================
+  /* =======================================================
      UPDATE FIELD
-     ===================================================== */
+     ======================================================= */
 
   const updateField = (field, value) => {
     setVision((current) => ({
@@ -160,13 +361,14 @@ function Vision() {
     }));
   };
 
-  /* =====================================================
-     TOGGLE VALUE
-     ===================================================== */
+  /* =======================================================
+     TOGGLE CORE VALUE
+     ======================================================= */
 
   const toggleValue = (value) => {
     setVision((current) => {
-      const exists = current.coreValues.includes(value);
+      const exists =
+        current.coreValues.includes(value);
 
       return {
         ...current,
@@ -174,14 +376,17 @@ function Vision() {
           ? current.coreValues.filter(
               (item) => item !== value
             )
-          : [...current.coreValues, value],
+          : [
+              ...current.coreValues,
+              value,
+            ],
       };
     });
   };
 
-  /* =====================================================
+  /* =======================================================
      ADD CUSTOM VALUE
-     ===================================================== */
+     ======================================================= */
 
   const addCustomValue = () => {
     const value = newValue.trim();
@@ -191,7 +396,8 @@ function Vision() {
     const alreadyExists =
       vision.coreValues.some(
         (item) =>
-          item.toLowerCase() === value.toLowerCase()
+          item.toLowerCase() ===
+          value.toLowerCase()
       );
 
     if (alreadyExists) {
@@ -210,9 +416,9 @@ function Vision() {
     setNewValue("");
   };
 
-  /* =====================================================
+  /* =======================================================
      REMOVE VALUE
-     ===================================================== */
+     ======================================================= */
 
   const removeValue = (value) => {
     setVision((current) => ({
@@ -224,13 +430,17 @@ function Vision() {
     }));
   };
 
-  /* =====================================================
+  /* =======================================================
      CLEAR VISION
-     ===================================================== */
+     ======================================================= */
 
   const clearVision = () => {
     const confirmed = window.confirm(
-      "Are you sure you want to clear your entire vision?"
+      safeTranslate(
+        t,
+        "vision.actions.clearConfirm",
+        "Are you sure you want to clear your entire vision?"
+      )
     );
 
     if (!confirmed) return;
@@ -239,11 +449,14 @@ function Vision() {
       ...DEFAULT_VISION,
       coreValues: [],
     });
+
+    setNewValue("");
+    setActiveSection("lifeVision");
   };
 
-  /* =====================================================
-     COMPLETION
-     ===================================================== */
+  /* =======================================================
+     PROGRESS
+     ======================================================= */
 
   const textFields = [
     vision.lifeVision,
@@ -254,16 +467,13 @@ function Vision() {
     vision.futureSelf,
   ];
 
-  const completedFields = textFields.filter(
-    (field) =>
-      typeof field === "string" &&
-      field.trim().length > 0
-  ).length;
+  const completedFields =
+    textFields.filter(
+      (field) =>
+        typeof field === "string" &&
+        field.trim().length > 0
+    ).length;
 
-  /*
-   * Values are included as part of the overall
-   * vision system.
-   */
   const valuesCompleted =
     vision.coreValues.length > 0;
 
@@ -274,18 +484,21 @@ function Vision() {
     (valuesCompleted ? 1 : 0);
 
   const visionProgress = Math.round(
-    (completedSections / totalSections) * 100
+    (completedSections /
+      totalSections) *
+      100
   );
 
-  /* =====================================================
+  /* =======================================================
      NEXT SECTION
-     ===================================================== */
+     ======================================================= */
 
   const nextSection = useMemo(() => {
     const firstIncomplete =
-      VISION_SECTIONS.find(
+      visionSections.find(
         (section) =>
-          !vision[section.id]?.trim()
+          !vision[section.id] ||
+          !vision[section.id].trim()
       );
 
     if (firstIncomplete) {
@@ -295,36 +508,47 @@ function Vision() {
     if (!valuesCompleted) {
       return {
         id: "core-values",
-        title: "Core Values",
+        title: safeTranslate(
+          t,
+          "vision.coreValues.title",
+          "Core Values"
+        ),
       };
     }
 
     return null;
-  }, [vision, valuesCompleted]);
+  }, [
+    vision,
+    visionSections,
+    valuesCompleted,
+    t,
+  ]);
 
-  /* =====================================================
+  /* =======================================================
      SCROLL TO SECTION
-     ===================================================== */
+     ======================================================= */
 
   const scrollToSection = (id) => {
     setActiveSection(id);
 
-    const element =
-      document.getElementById(
-        `vision-${id}`
-      );
+    window.requestAnimationFrame(() => {
+      const element =
+        document.getElementById(
+          `vision-${id}`
+        );
 
-    if (!element) return;
+      if (!element) return;
 
-    element.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     });
   };
 
-  /* =====================================================
-     UI
-     ===================================================== */
+  /* =======================================================
+     RENDER
+     ======================================================= */
 
   return (
     <div className="page vision-page">
@@ -338,34 +562,74 @@ function Vision() {
         <div className="vision-hero-content">
 
           <div className="vision-kicker">
+
             <span className="vision-kicker-dot" />
-            PLAN YOUR LIFE
+
+            {safeTranslate(
+              t,
+              "vision.hero.kicker",
+              "YOUR LIFE DIRECTION"
+            )}
+
           </div>
 
           <h1>
-            Design the life
-            <span> you want to live.</span>
+            {safeTranslate(
+              t,
+              "vision.hero.title",
+              "Build Your"
+            )}
+
+            <span>
+              {" "}
+              {safeTranslate(
+                t,
+                "vision.hero.titleHighlight",
+                "Vision"
+              )}
+            </span>
           </h1>
 
           <p>
-            Your vision is the foundation of your
-            Life Growth system. Define where you
-            want to go, who you want to become,
-            and what principles will guide you.
+            {safeTranslate(
+              t,
+              "vision.hero.description",
+              "Define the life you want to build and turn your vision into a clear direction."
+            )}
           </p>
 
           <div className="vision-hero-meta">
 
             <div className="vision-save-status">
+
               <span className="save-dot" />
 
               {saved
-                ? "Vision saved"
-                : "Auto-save enabled"}
+                ? safeTranslate(
+                    t,
+                    "vision.hero.saved",
+                    "Saved"
+                  )
+                : safeTranslate(
+                    t,
+                    "vision.hero.autoSave",
+                    "Auto-saved"
+                  )}
+
             </div>
 
             <div className="vision-completion">
-              {visionProgress}% complete
+
+              {visionProgress}%
+
+              {" "}
+
+              {safeTranslate(
+                t,
+                "vision.hero.complete",
+                "complete"
+              )}
+
             </div>
 
           </div>
@@ -373,14 +637,26 @@ function Vision() {
         </div>
 
         <div className="vision-hero-orb">
+
           <div className="vision-orb-inner">
-            <span>{visionProgress}%</span>
-            <small>VISION</small>
+
+            <span>
+              {visionProgress}%
+            </span>
+
+            <small>
+              {safeTranslate(
+                t,
+                "vision.hero.vision",
+                "VISION"
+              )}
+            </small>
+
           </div>
+
         </div>
 
       </section>
-
 
       {/* =================================================
           PROGRESS
@@ -393,16 +669,33 @@ function Vision() {
           <div>
 
             <p className="eyebrow">
-              YOUR DIRECTION
+
+              {safeTranslate(
+                t,
+                "vision.progress.eyebrow",
+                "VISION PROGRESS"
+              )}
+
             </p>
 
             <h2>
-              Vision Progress
+
+              {safeTranslate(
+                t,
+                "vision.progress.title",
+                "Define Your Direction"
+              )}
+
             </h2>
 
             <p className="vision-progress-description">
-              A clear direction turns random effort
-              into intentional progress.
+
+              {safeTranslate(
+                t,
+                "vision.progress.description",
+                "Complete each area to create a clear picture of the life you want."
+              )}
+
             </p>
 
           </div>
@@ -427,28 +720,58 @@ function Vision() {
         <div className="vision-progress-footer">
 
           <span>
-            {completedSections}/{totalSections} areas defined
+
+            {completedSections}/
+            {totalSections}{" "}
+
+            {safeTranslate(
+              t,
+              "vision.progress.areasDefined",
+              "areas defined"
+            )}
+
           </span>
 
           {nextSection ? (
+
             <button
               type="button"
               onClick={() =>
-                scrollToSection(nextSection.id)
+                scrollToSection(
+                  nextSection.id
+                )
               }
             >
-              Continue →
+
+              {safeTranslate(
+                t,
+                "vision.progress.continue",
+                "Continue"
+              )}
+
+              {" →"}
+
             </button>
+
           ) : (
+
             <span className="vision-complete-text">
-              ✓ Vision complete
+
+              ✓{" "}
+
+              {safeTranslate(
+                t,
+                "vision.progress.complete",
+                "Vision complete"
+              )}
+
             </span>
+
           )}
 
         </div>
 
       </section>
-
 
       {/* =================================================
           QUICK NAVIGATION
@@ -456,52 +779,69 @@ function Vision() {
 
       <section className="vision-navigation">
 
-        {VISION_SECTIONS.map((section) => {
+        {visionSections.map(
+          (section) => {
 
-          const complete =
-            vision[section.id]?.trim().length > 0;
+            const complete =
+              typeof vision[
+                section.id
+              ] === "string" &&
+              vision[
+                section.id
+              ].trim().length > 0;
 
-          return (
-            <button
-              type="button"
-              key={section.id}
-              className={
-                activeSection === section.id
-                  ? "active"
-                  : ""
-              }
-              onClick={() =>
-                scrollToSection(section.id)
-              }
-            >
+            return (
 
-              <span className="vision-nav-number">
-                {section.number}
-              </span>
+              <button
+                type="button"
+                key={section.id}
+                className={
+                  activeSection ===
+                  section.id
+                    ? "active"
+                    : ""
+                }
+                onClick={() =>
+                  scrollToSection(
+                    section.id
+                  )
+                }
+              >
 
-              <span>
-                {section.title}
-              </span>
-
-              {complete && (
-                <span className="vision-nav-check">
-                  ✓
+                <span className="vision-nav-number">
+                  {section.number}
                 </span>
-              )}
 
-            </button>
-          );
-        })}
+                <span>
+                  {section.title}
+                </span>
+
+                {complete && (
+
+                  <span className="vision-nav-check">
+                    ✓
+                  </span>
+
+                )}
+
+              </button>
+
+            );
+          }
+        )}
 
         <button
           type="button"
           className={
-            activeSection === "core-values"
+            activeSection ===
+            "core-values"
               ? "active"
               : ""
           }
           onClick={() =>
-            scrollToSection("core-values")
+            scrollToSection(
+              "core-values"
+            )
           }
         >
 
@@ -510,19 +850,24 @@ function Vision() {
           </span>
 
           <span>
-            Core Values
+            {safeTranslate(
+              t,
+              "vision.coreValues.title",
+              "Core Values"
+            )}
           </span>
 
           {valuesCompleted && (
+
             <span className="vision-nav-check">
               ✓
             </span>
+
           )}
 
         </button>
 
       </section>
-
 
       {/* =================================================
           VISION BUILDER
@@ -534,83 +879,112 @@ function Vision() {
             TEXT SECTIONS
             ================================================= */}
 
-        {VISION_SECTIONS.map((section) => (
+        {visionSections.map(
+          (section) => (
 
-          <section
-            key={section.id}
-            id={`vision-${section.id}`}
-            className="dashboard-card vision-builder-card"
-          >
+            <section
+              key={section.id}
+              id={`vision-${section.id}`}
+              className="dashboard-card vision-builder-card"
+            >
 
-            <div className="vision-section-heading">
+              <div className="vision-section-heading">
 
-              <div className="vision-section-number">
-                {section.number}
+                <div className="vision-section-number">
+                  {section.number}
+                </div>
+
+                <div>
+
+                  <p className="eyebrow">
+                    {section.subtitle}
+                  </p>
+
+                  <h2>
+                    {section.title}
+                  </h2>
+
+                </div>
+
               </div>
 
-              <div>
+              <div className="vision-question">
 
-                <p className="eyebrow">
-                  {section.subtitle}
-                </p>
+                <span>
 
-                <h2>
-                  {section.title}
-                </h2>
+                  {safeTranslate(
+                    t,
+                    "vision.thinkDeeply",
+                    "THINK DEEPLY"
+                  )}
+
+                </span>
+
+                <h3>
+                  {section.question}
+                </h3>
 
               </div>
 
-            </div>
+              <textarea
+                value={
+                  vision[
+                    section.id
+                  ] || ""
+                }
+                onChange={(event) =>
+                  updateField(
+                    section.id,
+                    event.target.value
+                  )
+                }
+                placeholder={
+                  section.placeholder
+                }
+                maxLength={
+                  section.maxLength
+                }
+                rows={
+                  section.id ===
+                  "lifeVision"
+                    ? 8
+                    : 6
+                }
+              />
 
+              <div className="vision-field-footer">
 
-            <div className="vision-question">
+                <span>
 
-              <span>
-                THINK DEEPLY
-              </span>
+                  {safeTranslate(
+                    t,
+                    "vision.fieldFooter",
+                    "Write honestly and clearly."
+                  )}
 
-              <h3>
-                {section.question}
-              </h3>
+                </span>
 
-            </div>
+                <strong>
 
+                  {
+                    (
+                      vision[
+                        section.id
+                      ] || ""
+                    ).length
+                  }
 
-            <textarea
-              value={vision[section.id]}
-              onChange={(event) =>
-                updateField(
-                  section.id,
-                  event.target.value
-                )
-              }
-              placeholder={section.placeholder}
-              maxLength={section.maxLength}
-              rows={
-                section.id === "lifeVision"
-                  ? 8
-                  : 6
-              }
-            />
+                  /
+                  {section.maxLength}
 
+                </strong>
 
-            <div className="vision-field-footer">
+              </div>
 
-              <span>
-                Write honestly. This is for you.
-              </span>
+            </section>
 
-              <strong>
-                {vision[section.id].length}/
-                {section.maxLength}
-              </strong>
-
-            </div>
-
-          </section>
-
-        ))}
-
+          )
+        )}
 
         {/* =================================================
             CORE VALUES
@@ -630,71 +1004,111 @@ function Vision() {
             <div>
 
               <p className="eyebrow">
-                PRINCIPLES
+
+                {safeTranslate(
+                  t,
+                  "vision.coreValues.eyebrow",
+                  "YOUR PRINCIPLES"
+                )}
+
               </p>
 
               <h2>
-                Core Values
+
+                {safeTranslate(
+                  t,
+                  "vision.coreValues.title",
+                  "Core Values"
+                )}
+
               </h2>
 
             </div>
 
           </div>
 
-
           <div className="vision-question">
 
             <span>
-              YOUR INNER COMPASS
+
+              {safeTranslate(
+                t,
+                "vision.coreValues.compass",
+                "YOUR COMPASS"
+              )}
+
             </span>
 
             <h3>
-              What principles should guide
-              your decisions?
+
+              {safeTranslate(
+                t,
+                "vision.coreValues.question",
+                "What values should guide your life?"
+              )}
+
             </h3>
 
             <p>
-              Your values help you decide what
-              deserves your time, attention,
-              energy, and commitment.
+
+              {safeTranslate(
+                t,
+                "vision.coreValues.description",
+                "Choose the principles that matter most to you."
+              )}
+
             </p>
 
           </div>
 
-
           <div className="values-grid">
 
-            {DEFAULT_VALUES.map((value) => {
+            {translatedValues.map(
+              (value) => {
 
-              const selected =
-                vision.coreValues.includes(value);
+                const selected =
+                  vision.coreValues.includes(
+                    value.key
+                  );
 
-              return (
-                <button
-                  type="button"
-                  key={value}
-                  className={`value-chip ${
-                    selected ? "selected" : ""
-                  }`}
-                  onClick={() =>
-                    toggleValue(value)
-                  }
-                >
+                return (
 
-                  <span className="value-chip-icon">
-                    {selected ? "✓" : "+"}
-                  </span>
+                  <button
+                    type="button"
+                    key={value.key}
+                    className={`value-chip ${
+                      selected
+                        ? "selected"
+                        : ""
+                    }`}
+                    onClick={() =>
+                      toggleValue(
+                        value.key
+                      )
+                    }
+                  >
 
-                  {value}
+                    <span className="value-chip-icon">
 
-                </button>
-              );
-            })}
+                      {selected
+                        ? "✓"
+                        : "+"}
+
+                    </span>
+
+                    {value.label}
+
+                  </button>
+
+                );
+              }
+            )}
 
           </div>
 
-
-          {/* CUSTOM VALUE */}
+          {/* =================================================
+              CUSTOM VALUE
+              ================================================= */}
 
           <div className="custom-value-form">
 
@@ -703,31 +1117,54 @@ function Vision() {
               value={newValue}
               maxLength={40}
               onChange={(event) =>
-                setNewValue(event.target.value)
+                setNewValue(
+                  event.target.value
+                )
               }
               onKeyDown={(event) => {
-                if (event.key === "Enter") {
+
+                if (
+                  event.key ===
+                  "Enter"
+                ) {
                   event.preventDefault();
                   addCustomValue();
                 }
+
               }}
-              placeholder="Add your own value..."
+              placeholder={safeTranslate(
+                t,
+                "vision.coreValues.customPlaceholder",
+                "Add your own value..."
+              )}
             />
 
             <button
               type="button"
               className="secondary-button"
-              onClick={addCustomValue}
+              onClick={
+                addCustomValue
+              }
             >
-              + Add Value
+
+              +{" "}
+
+              {safeTranslate(
+                t,
+                "vision.coreValues.addValue",
+                "Add Value"
+              )}
+
             </button>
 
           </div>
 
+          {/* =================================================
+              SELECTED VALUES
+              ================================================= */}
 
-          {/* SELECTED VALUES */}
-
-          {vision.coreValues.length > 0 && (
+          {vision.coreValues.length >
+            0 && (
 
             <div className="selected-values">
 
@@ -736,21 +1173,35 @@ function Vision() {
                 <div>
 
                   <p className="eyebrow">
-                    SELECTED
+
+                    {safeTranslate(
+                      t,
+                      "vision.coreValues.selected",
+                      "SELECTED"
+                    )}
+
                   </p>
 
                   <h3>
-                    Your Values
+
+                    {safeTranslate(
+                      t,
+                      "vision.coreValues.yourValues",
+                      "Your Values"
+                    )}
+
                   </h3>
 
                 </div>
 
                 <span>
-                  {vision.coreValues.length}
+                  {
+                    vision.coreValues
+                      .length
+                  }
                 </span>
 
               </div>
-
 
               <div className="selected-values-list">
 
@@ -763,15 +1214,26 @@ function Vision() {
                     >
 
                       <span>
-                        {value}
+
+                        {getValueLabel(
+                          value,
+                          translatedValues
+                        )}
+
                       </span>
 
                       <button
                         type="button"
                         onClick={() =>
-                          removeValue(value)
+                          removeValue(
+                            value
+                          )
                         }
-                        aria-label={`Remove ${value}`}
+                        aria-label={`${safeTranslate(
+                          t,
+                          "vision.coreValues.remove",
+                          "Remove"
+                        )} ${value}`}
                       >
                         ×
                       </button>
@@ -789,7 +1251,6 @@ function Vision() {
 
         </section>
 
-
         {/* =================================================
             VISION SUMMARY
             ================================================= */}
@@ -801,57 +1262,128 @@ function Vision() {
             <div>
 
               <p className="eyebrow">
-                YOUR DIRECTION
+
+                {safeTranslate(
+                  t,
+                  "vision.summary.eyebrow",
+                  "YOUR VISION"
+                )}
+
               </p>
 
               <h2>
-                Vision Summary
+
+                {safeTranslate(
+                  t,
+                  "vision.summary.title",
+                  "Vision Summary"
+                )}
+
               </h2>
 
             </div>
 
             <div className="summary-status">
+
               {visionProgress === 100
-                ? "✓ Complete"
-                : `${visionProgress}% defined`}
+                ? `✓ ${safeTranslate(
+                    t,
+                    "vision.summary.complete",
+                    "Complete"
+                  )}`
+                : `${visionProgress}% ${safeTranslate(
+                    t,
+                    "vision.summary.defined",
+                    "defined"
+                  )}`}
+
             </div>
 
           </div>
 
-
           <div className="vision-summary-grid">
 
             <SummaryItem
-              label="Life Vision"
-              value={vision.lifeVision}
-            />
-
-            <SummaryItem
-              label="Mission"
-              value={vision.mission}
-            />
-
-            <SummaryItem
-              label="Future Self"
-              value={vision.futureSelf}
-            />
-
-            <SummaryItem
-              label="Core Values"
+              label={safeTranslate(
+                t,
+                "vision.summary.lifeVision",
+                "Life Vision"
+              )}
               value={
-                vision.coreValues.length > 0
-                  ? vision.coreValues.join(" • ")
+                vision.lifeVision
+              }
+              emptyText={safeTranslate(
+                t,
+                "vision.summary.notDefined",
+                "Not defined yet"
+              )}
+            />
+
+            <SummaryItem
+              label={safeTranslate(
+                t,
+                "vision.summary.mission",
+                "Mission"
+              )}
+              value={
+                vision.mission
+              }
+              emptyText={safeTranslate(
+                t,
+                "vision.summary.notDefined",
+                "Not defined yet"
+              )}
+            />
+
+            <SummaryItem
+              label={safeTranslate(
+                t,
+                "vision.summary.futureSelf",
+                "Future Self"
+              )}
+              value={
+                vision.futureSelf
+              }
+              emptyText={safeTranslate(
+                t,
+                "vision.summary.notDefined",
+                "Not defined yet"
+              )}
+            />
+
+            <SummaryItem
+              label={safeTranslate(
+                t,
+                "vision.summary.coreValues",
+                "Core Values"
+              )}
+              value={
+                vision.coreValues.length >
+                0
+                  ? vision.coreValues
+                      .map(
+                        (value) =>
+                          getValueLabel(
+                            value,
+                            translatedValues
+                          )
+                      )
+                      .join(" • ")
                   : ""
               }
+              emptyText={safeTranslate(
+                t,
+                "vision.summary.notDefined",
+                "Not defined yet"
+              )}
             />
 
           </div>
 
         </section>
 
-
         {/* =================================================
-            ACTIONS
+            RESET
             ================================================= */}
 
         <div className="vision-actions">
@@ -859,12 +1391,23 @@ function Vision() {
           <div>
 
             <p className="eyebrow">
-              RESET
+
+              {safeTranslate(
+                t,
+                "vision.reset.eyebrow",
+                "RESET VISION"
+              )}
+
             </p>
 
             <p>
-              Start over only if your direction
-              has genuinely changed.
+
+              {safeTranslate(
+                t,
+                "vision.reset.description",
+                "Clear your current vision and start again."
+              )}
+
             </p>
 
           </div>
@@ -872,9 +1415,17 @@ function Vision() {
           <button
             type="button"
             className="danger-button"
-            onClick={clearVision}
+            onClick={
+              clearVision
+            }
           >
-            Clear Vision
+
+            {safeTranslate(
+              t,
+              "vision.reset.button",
+              "Clear Vision"
+            )}
+
           </button>
 
         </div>
@@ -885,6 +1436,24 @@ function Vision() {
   );
 }
 
+/* =========================================================
+   GET VALUE LABEL
+   ========================================================= */
+
+function getValueLabel(
+  value,
+  translatedValues
+) {
+  const found =
+    translatedValues.find(
+      (item) =>
+        item.key === value
+    );
+
+  return found
+    ? found.label
+    : value;
+}
 
 /* =========================================================
    SUMMARY ITEM
@@ -893,6 +1462,7 @@ function Vision() {
 function SummaryItem({
   label,
   value,
+  emptyText,
 }) {
   return (
     <div className="vision-summary-item">
@@ -902,13 +1472,17 @@ function SummaryItem({
       </span>
 
       {value ? (
+
         <p>
           {value}
         </p>
+
       ) : (
+
         <p className="summary-empty">
-          Not defined yet.
+          {emptyText}
         </p>
+
       )}
 
     </div>

@@ -1,59 +1,67 @@
+import { useCallback, useMemo } from "react";
 import { useLocalStorage } from "./useLocalStorage";
 import { getGoalStats } from "../utils/goalUtils";
 
-// =========================================
-// DEFAULT GOALS
-// =========================================
+const STORAGE_KEY = "lifeGrowth_goals";
 
 const DEFAULT_GOALS = [];
 
+const CATEGORIES = [
+  "Personal",
+  "Career",
+  "Education",
+  "Health",
+  "Finance",
+  "Relationships",
+];
 
-// =========================================
-// HELPERS
-// =========================================
+/* =========================================================
+   SAFE HELPERS
+   ========================================================= */
 
-function normalizeProgress(value) {
-  return Math.min(
-    100,
-    Math.max(
-      0,
-      Number(value) || 0
-    )
-  );
-}
+function clampProgress(value) {
+  const number = Number(value);
 
-
-// =========================================
-// MILESTONE PROGRESS
-// =========================================
-
-function calculateMilestoneProgress(
-  milestones = []
-) {
-  if (
-    !Array.isArray(milestones) ||
-    milestones.length === 0
-  ) {
+  if (!Number.isFinite(number)) {
     return 0;
   }
 
-  const completedMilestones =
-    milestones.filter(
-      (milestone) =>
-        milestone.completed === true
-    ).length;
-
-  return Math.round(
-    (completedMilestones /
-      milestones.length) *
-      100
+  return Math.min(
+    100,
+    Math.max(0, Math.round(number))
   );
 }
 
+function createId(prefix = "goal") {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
+    return `${prefix}-${crypto.randomUUID()}`;
+  }
 
-// =========================================
-// NORMALIZE MILESTONE
-// =========================================
+  return `${prefix}-${Date.now()}-${Math.random()
+    .toString(36)
+    .slice(2, 10)}`;
+}
+
+function now() {
+  return new Date().toISOString();
+}
+
+/* =========================================================
+   CATEGORY
+   ========================================================= */
+
+function normalizeCategory(category) {
+  return CATEGORIES.includes(category)
+    ? category
+    : "Personal";
+}
+
+/* =========================================================
+   MILESTONE
+   ========================================================= */
 
 function normalizeMilestone(
   milestone = {},
@@ -62,683 +70,855 @@ function normalizeMilestone(
   return {
     id:
       milestone.id ??
-      `${Date.now()}-${index}`,
+      `milestone-${Date.now()}-${index}-${Math.random()
+        .toString(36)
+        .slice(2, 8)}`,
 
     title:
-      milestone.title?.trim() ||
-      "Untitled Milestone",
+      typeof milestone.title === "string" &&
+      milestone.title.trim()
+        ? milestone.title.trim()
+        : "Untitled Milestone",
 
     completed:
-      Boolean(
-        milestone.completed
-      ),
+      milestone.completed === true,
   };
 }
 
+function normalizeMilestones(
+  milestones
+) {
+  if (!Array.isArray(milestones)) {
+    return [];
+  }
 
-// =========================================
-// NORMALIZE GOAL
-// =========================================
+  return milestones
+    .filter(
+      (milestone) =>
+        milestone &&
+        typeof milestone === "object"
+    )
+    .map(
+      (milestone, index) =>
+        normalizeMilestone(
+          milestone,
+          index
+        )
+    );
+}
+
+/* =========================================================
+   MILESTONE PROGRESS
+   ========================================================= */
+
+function calculateMilestoneProgress(
+  milestones
+) {
+  if (
+    !Array.isArray(milestones) ||
+    milestones.length === 0
+  ) {
+    return 0;
+  }
+
+  const completed =
+    milestones.filter(
+      (milestone) =>
+        milestone.completed === true
+    ).length;
+
+  return clampProgress(
+    (completed /
+      milestones.length) *
+      100
+  );
+}
+
+/* =========================================================
+   GOAL PROGRESS
+   =========================================================
+
+   RULE:
+
+   No milestones
+   → manual progress controls progress.
+
+   Has milestones
+   → milestones control progress.
+
+   This makes ONE clear source of truth.
+   ========================================================= */
+
+function calculateGoalProgress(
+  goal
+) {
+  const milestones =
+    Array.isArray(goal?.milestones)
+      ? goal.milestones
+      : [];
+
+  if (milestones.length > 0) {
+    return calculateMilestoneProgress(
+      milestones
+    );
+  }
+
+  return clampProgress(
+    goal?.progress
+  );
+}
+
+/* =========================================================
+   GOAL STATUS
+   ========================================================= */
+
+function calculateGoalStatus(
+  progress
+) {
+  return clampProgress(progress) >= 100
+    ? "Completed"
+    : "Active";
+}
+
+/* =========================================================
+   NORMALIZE GOAL
+   =========================================================
+
+   IMPORTANT:
+
+   This function does NOT change updatedAt
+   every time React renders.
+
+   It only creates missing values.
+   ========================================================= */
 
 function normalizeGoal(
   goal = {}
 ) {
-
-  // ---------------------------------------
-  // MILESTONES
-  // ---------------------------------------
-
   const milestones =
-    Array.isArray(goal.milestones)
-      ? goal.milestones.map(
-          (milestone, index) =>
-            normalizeMilestone(
-              milestone,
-              index
-            )
-        )
-      : [];
-
-
-  // ---------------------------------------
-  // MANUAL PROGRESS
-  // ---------------------------------------
-
-  const manualProgress =
-    normalizeProgress(
-      goal.progress
+    normalizeMilestones(
+      goal.milestones
     );
 
-
-  // ---------------------------------------
-  // FINAL PROGRESS
-  // ---------------------------------------
-
-  /*
-    If the goal has milestones,
-    progress comes from milestones.
-
-    If there are no milestones,
-    progress comes from the slider.
-  */
-
   const progress =
-    milestones.length > 0
-      ? calculateMilestoneProgress(
-          milestones
-        )
-      : manualProgress;
+    calculateGoalProgress({
+      ...goal,
+      milestones,
+    });
 
+  const createdAt =
+    typeof goal.createdAt === "string" &&
+    goal.createdAt
+      ? goal.createdAt
+      : now();
 
-  // ---------------------------------------
-  // FINAL GOAL
-  // ---------------------------------------
+  const updatedAt =
+    typeof goal.updatedAt === "string" &&
+    goal.updatedAt
+      ? goal.updatedAt
+      : createdAt;
 
   return {
-
     ...goal,
 
     id:
       goal.id ??
-      Date.now(),
+      createId("goal"),
 
     title:
-      goal.title?.trim() ||
-      "Untitled Goal",
+      typeof goal.title === "string" &&
+      goal.title.trim()
+        ? goal.title.trim()
+        : "Untitled Goal",
 
     description:
-      goal.description?.trim() ||
-      "",
+      typeof goal.description ===
+      "string"
+        ? goal.description.trim()
+        : "",
 
     category:
-      goal.category ||
-      "Personal",
+      normalizeCategory(
+        goal.category
+      ),
+
+    deadline:
+      typeof goal.deadline ===
+      "string"
+        ? goal.deadline
+        : "",
 
     progress,
 
     status:
-      progress >= 100
-        ? "Completed"
-        : "In Progress",
-
-    deadline:
-      goal.deadline ||
-      "",
+      calculateGoalStatus(
+        progress
+      ),
 
     milestones,
 
-    createdAt:
-      goal.createdAt ||
-      new Date().toISOString(),
+    createdAt,
 
+    updatedAt,
   };
 }
 
+/* =========================================================
+   NORMALIZE ALL GOALS
+   ========================================================= */
 
-// =========================================
-// USE GOALS HOOK
-// =========================================
+function normalizeGoals(
+  value
+) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value
+    .filter(
+      (goal) =>
+        goal &&
+        typeof goal === "object"
+    )
+    .map(normalizeGoal);
+}
+
+/* =========================================================
+   USE GOALS
+   ========================================================= */
 
 export function useGoals() {
-
   const [
-    goals,
+    storedGoals,
     setGoals,
   ] = useLocalStorage(
-    "lifeGrowth_goals",
+    STORAGE_KEY,
     DEFAULT_GOALS
   );
 
+  /* =======================================================
+     NORMALIZED GOALS
+     ======================================================= */
 
-  // =========================================
-  // NORMALIZED GOALS
-  // =========================================
+  const goals = useMemo(
+    () =>
+      normalizeGoals(
+        storedGoals
+      ),
+    [storedGoals]
+  );
 
-  const normalizedGoals =
-    Array.isArray(goals)
-      ? goals.map(normalizeGoal)
-      : [];
+  /* =======================================================
+     ADD GOAL
+     ======================================================= */
 
+  const addGoal = useCallback(
+    (goalData = {}) => {
+      const timestamp = now();
 
-  // =========================================
-  // ADD GOAL
-  // =========================================
+      const newGoal =
+        normalizeGoal({
+          ...goalData,
 
-  const addGoal = (
-    goalData = {}
-  ) => {
+          id: createId("goal"),
 
-    const newGoal =
-      normalizeGoal({
+          progress:
+            goalData.progress ?? 0,
 
-        ...goalData,
+          milestones:
+            Array.isArray(
+              goalData.milestones
+            )
+              ? goalData.milestones
+              : [],
 
-        id:
-          Date.now(),
+          createdAt:
+            timestamp,
 
-        progress:
-          goalData.progress ?? 0,
+          updatedAt:
+            timestamp,
+        });
 
-        status:
-          "In Progress",
+      setGoals(
+        (currentGoals) => {
+          const safeCurrent =
+            Array.isArray(
+              currentGoals
+            )
+              ? currentGoals
+              : [];
 
-        milestones:
-          Array.isArray(
-            goalData.milestones
-          )
-            ? goalData.milestones
-            : [],
-
-        createdAt:
-          new Date().toISOString(),
-
-      });
-
-
-    setGoals(
-      (currentGoals) => [
-
-        ...currentGoals,
-
-        newGoal,
-
-      ]
-    );
-
-
-    return newGoal;
-  };
-
-
-  // =========================================
-  // UPDATE GOAL
-  // =========================================
-
-  const updateGoal = (
-    id,
-    updates = {}
-  ) => {
-
-    setGoals(
-      (currentGoals) =>
-
-        currentGoals.map(
-          (goal) => {
-
-            if (
-              goal.id !== id
-            ) {
-              return goal;
-            }
-
-
-            return normalizeGoal({
-
-              ...goal,
-
-              ...updates,
-
-            });
-
-          }
-        )
-    );
-  };
-
-
-  // =========================================
-  // UPDATE GOAL PROGRESS
-  // =========================================
-
-  const updateGoalProgress = (
-    id,
-    progress
-  ) => {
-
-    const safeProgress =
-      normalizeProgress(
-        progress
+          return [
+            ...safeCurrent,
+            newGoal,
+          ];
+        }
       );
 
+      return newGoal;
+    },
+    [setGoals]
+  );
 
-    setGoals(
-      (currentGoals) =>
+  /* =======================================================
+     UPDATE GOAL
+     ======================================================= */
 
-        currentGoals.map(
-          (goal) => {
+  const updateGoal = useCallback(
+    (
+      id,
+      updates = {}
+    ) => {
+      if (
+        id === null ||
+        id === undefined
+      ) {
+        return;
+      }
 
-            if (
-              goal.id !== id
-            ) {
-              return goal;
+      setGoals(
+        (currentGoals) => {
+          const safeCurrent =
+            Array.isArray(
+              currentGoals
+            )
+              ? currentGoals
+              : [];
+
+          return safeCurrent.map(
+            (goal) => {
+              if (
+                goal.id !== id
+              ) {
+                return goal;
+              }
+
+              const updatedGoal =
+                normalizeGoal({
+                  ...goal,
+                  ...updates,
+
+                  id: goal.id,
+
+                  updatedAt:
+                    now(),
+                });
+
+              return updatedGoal;
             }
+          );
+        }
+      );
+    },
+    [setGoals]
+  );
 
+  /* =======================================================
+     UPDATE GOAL PROGRESS
+     ======================================================= */
 
-            /*
-              If milestones exist,
-              milestone progress controls
-              the goal progress.
+  const updateGoalProgress =
+    useCallback(
+      (
+        id,
+        progress
+      ) => {
+        const safeProgress =
+          clampProgress(
+            progress
+          );
 
-              Therefore manual slider
-              should only control goals
-              without milestones.
-            */
-
-            if (
+        setGoals(
+          (currentGoals) => {
+            const safeCurrent =
               Array.isArray(
-                goal.milestones
-              ) &&
-              goal.milestones.length > 0
-            ) {
-              return goal;
-            }
-
-
-            return normalizeGoal({
-
-              ...goal,
-
-              progress:
-                safeProgress,
-
-            });
-
-          }
-        )
-    );
-  };
-
-
-  // =========================================
-  // DELETE GOAL
-  // =========================================
-
-  const deleteGoal = (
-    id
-  ) => {
-
-    setGoals(
-      (currentGoals) =>
-
-        currentGoals.filter(
-          (goal) =>
-            goal.id !== id
-        )
-    );
-  };
-
-
-  // =========================================
-  // COMPLETE GOAL
-  // =========================================
-
-  const completeGoal = (
-    id
-  ) => {
-
-    setGoals(
-      (currentGoals) =>
-
-        currentGoals.map(
-          (goal) => {
-
-            if (
-              goal.id !== id
-            ) {
-              return goal;
-            }
-
-
-            const milestones =
-              Array.isArray(
-                goal.milestones
+                currentGoals
               )
-                ? goal.milestones.map(
-                    (milestone) => ({
+                ? currentGoals
+                : [];
 
-                      ...milestone,
+            return safeCurrent.map(
+              (goal) => {
+                if (
+                  goal.id !== id
+                ) {
+                  return goal;
+                }
 
-                      completed:
-                        true,
+                /*
+                 * If milestones exist,
+                 * manual progress must NOT
+                 * override milestone progress.
+                 */
+                if (
+                  Array.isArray(
+                    goal.milestones
+                  ) &&
+                  goal.milestones
+                    .length > 0
+                ) {
+                  return goal;
+                }
 
-                    })
+                return normalizeGoal({
+                  ...goal,
+
+                  progress:
+                    safeProgress,
+
+                  updatedAt:
+                    now(),
+                });
+              }
+            );
+          }
+        );
+      },
+      [setGoals]
+    );
+
+  /* =======================================================
+     DELETE GOAL
+     ======================================================= */
+
+  const deleteGoal = useCallback(
+    (id) => {
+      if (
+        id === null ||
+        id === undefined
+      ) {
+        return;
+      }
+
+      setGoals(
+        (currentGoals) => {
+          const safeCurrent =
+            Array.isArray(
+              currentGoals
+            )
+              ? currentGoals
+              : [];
+
+          return safeCurrent.filter(
+            (goal) =>
+              goal.id !== id
+          );
+        }
+      );
+    },
+    [setGoals]
+  );
+
+  /* =======================================================
+     COMPLETE GOAL
+     ======================================================= */
+
+  const completeGoal =
+    useCallback(
+      (id) => {
+        setGoals(
+          (currentGoals) => {
+            const safeCurrent =
+              Array.isArray(
+                currentGoals
+              )
+                ? currentGoals
+                : [];
+
+            return safeCurrent.map(
+              (goal) => {
+                if (
+                  goal.id !== id
+                ) {
+                  return goal;
+                }
+
+                const milestones =
+                  Array.isArray(
+                    goal.milestones
                   )
+                    ? goal.milestones.map(
+                        (
+                          milestone
+                        ) => ({
+                          ...milestone,
+                          completed:
+                            true,
+                        })
+                      )
+                    : [];
+
+                /*
+                 * With milestones:
+                 * all become completed.
+                 *
+                 * Without milestones:
+                 * progress becomes 100.
+                 */
+
+                return normalizeGoal({
+                  ...goal,
+
+                  progress: 100,
+
+                  milestones,
+
+                  status:
+                    "Completed",
+
+                  updatedAt:
+                    now(),
+                });
+              }
+            );
+          }
+        );
+      },
+      [setGoals]
+    );
+
+  /* =======================================================
+     REOPEN GOAL
+     ======================================================= */
+
+  const reopenGoal =
+    useCallback(
+      (id) => {
+        setGoals(
+          (currentGoals) => {
+            const safeCurrent =
+              Array.isArray(
+                currentGoals
+              )
+                ? currentGoals
                 : [];
 
+            return safeCurrent.map(
+              (goal) => {
+                if (
+                  goal.id !== id
+                ) {
+                  return goal;
+                }
 
-            return normalizeGoal({
+                const hasMilestones =
+                  Array.isArray(
+                    goal.milestones
+                  ) &&
+                  goal.milestones
+                    .length > 0;
 
-              ...goal,
+                /*
+                 * If milestones exist,
+                 * reopen by making them
+                 * incomplete.
+                 *
+                 * Otherwise progress = 0.
+                 */
 
-              progress:
-                100,
+                const milestones =
+                  hasMilestones
+                    ? goal.milestones.map(
+                        (
+                          milestone
+                        ) => ({
+                          ...milestone,
+                          completed:
+                            false,
+                        })
+                      )
+                    : [];
 
-              status:
-                "Completed",
+                return normalizeGoal({
+                  ...goal,
 
-              milestones,
+                  milestones,
 
-            });
+                  progress: 0,
 
+                  status:
+                    "Active",
+
+                  updatedAt:
+                    now(),
+                });
+              }
+            );
           }
-        )
+        );
+      },
+      [setGoals]
     );
-  };
 
+  /* =======================================================
+     ADD MILESTONE
+     ======================================================= */
 
-  // =========================================
-  // REOPEN GOAL
-  // =========================================
+  const addMilestone =
+    useCallback(
+      (
+        goalId,
+        title
+      ) => {
+        const cleanTitle =
+          typeof title ===
+          "string"
+            ? title.trim()
+            : "";
 
-  const reopenGoal = (
-    id
-  ) => {
+        if (!cleanTitle) {
+          return false;
+        }
 
-    setGoals(
-      (currentGoals) =>
-
-        currentGoals.map(
-          (goal) => {
-
-            if (
-              goal.id !== id
-            ) {
-              return goal;
-            }
-
-
-            const milestones =
+        setGoals(
+          (currentGoals) => {
+            const safeCurrent =
               Array.isArray(
-                goal.milestones
+                currentGoals
               )
-                ? goal.milestones.map(
-                    (milestone) => ({
+                ? currentGoals
+                : [];
 
-                      ...milestone,
+            return safeCurrent.map(
+              (goal) => {
+                if (
+                  goal.id !==
+                  goalId
+                ) {
+                  return goal;
+                }
 
-                      completed:
-                        false,
-
-                    })
+                const milestones =
+                  Array.isArray(
+                    goal.milestones
                   )
-                : [];
+                    ? goal.milestones
+                    : [];
 
+                const newMilestone =
+                  {
+                    id: createId(
+                      "milestone"
+                    ),
 
-            return normalizeGoal({
-
-              ...goal,
-
-              progress:
-                milestones.length > 0
-                  ? 0
-                  : 0,
-
-              status:
-                "In Progress",
-
-              milestones,
-
-            });
-
-          }
-        )
-    );
-  };
-
-
-  // =========================================
-  // ADD MILESTONE
-  // =========================================
-
-  const addMilestone = (
-    goalId,
-    title
-  ) => {
-
-    if (
-      !title?.trim()
-    ) {
-      return false;
-    }
-
-
-    setGoals(
-      (currentGoals) =>
-
-        currentGoals.map(
-          (goal) => {
-
-            if (
-              goal.id !== goalId
-            ) {
-              return goal;
-            }
-
-
-            const milestones =
-              Array.isArray(
-                goal.milestones
-              )
-                ? goal.milestones
-                : [];
-
-
-            const newMilestone = {
-
-              id:
-                Date.now(),
-
-              title:
-                title.trim(),
-
-              completed:
-                false,
-
-            };
-
-
-            const updatedMilestones = [
-
-              ...milestones,
-
-              newMilestone,
-
-            ];
-
-
-            return normalizeGoal({
-
-              ...goal,
-
-              milestones:
-                updatedMilestones,
-
-            });
-
-          }
-        )
-    );
-
-
-    return true;
-  };
-
-
-  // =========================================
-  // TOGGLE MILESTONE
-  // =========================================
-
-  const toggleMilestone = (
-    goalId,
-    milestoneId
-  ) => {
-
-    setGoals(
-      (currentGoals) =>
-
-        currentGoals.map(
-          (goal) => {
-
-            if (
-              goal.id !== goalId
-            ) {
-              return goal;
-            }
-
-
-            const milestones =
-              Array.isArray(
-                goal.milestones
-              )
-                ? goal.milestones
-                : [];
-
-
-            const updatedMilestones =
-              milestones.map(
-                (milestone) => {
-
-                  if (
-                    milestone.id !==
-                    milestoneId
-                  ) {
-                    return milestone;
-                  }
-
-
-                  return {
-
-                    ...milestone,
+                    title:
+                      cleanTitle,
 
                     completed:
-                      !milestone.completed,
-
+                      false,
                   };
 
-                }
-              );
+                return normalizeGoal({
+                  ...goal,
 
+                  milestones: [
+                    ...milestones,
+                    newMilestone,
+                  ],
 
-            /*
-              normalizeGoal()
-              automatically recalculates
-              progress from milestones.
-            */
-
-            return normalizeGoal({
-
-              ...goal,
-
-              milestones:
-                updatedMilestones,
-
-            });
-
+                  updatedAt:
+                    now(),
+                });
+              }
+            );
           }
-        )
+        );
+
+        return true;
+      },
+      [setGoals]
     );
-  };
 
+  /* =======================================================
+     TOGGLE MILESTONE
+     ======================================================= */
 
-  // =========================================
-  // DELETE MILESTONE
-  // =========================================
-
-  const deleteMilestone = (
-    goalId,
-    milestoneId
-  ) => {
-
-    setGoals(
-      (currentGoals) =>
-
-        currentGoals.map(
-          (goal) => {
-
-            if (
-              goal.id !== goalId
-            ) {
-              return goal;
-            }
-
-
-            const milestones =
+  const toggleMilestone =
+    useCallback(
+      (
+        goalId,
+        milestoneId
+      ) => {
+        setGoals(
+          (currentGoals) => {
+            const safeCurrent =
               Array.isArray(
-                goal.milestones
+                currentGoals
               )
-                ? goal.milestones
+                ? currentGoals
                 : [];
 
+            return safeCurrent.map(
+              (goal) => {
+                if (
+                  goal.id !==
+                  goalId
+                ) {
+                  return goal;
+                }
 
-            const updatedMilestones =
-              milestones.filter(
-                (milestone) =>
-                  milestone.id !==
-                  milestoneId
-              );
+                const milestones =
+                  Array.isArray(
+                    goal.milestones
+                  )
+                    ? goal.milestones
+                    : [];
 
+                const updatedMilestones =
+                  milestones.map(
+                    (
+                      milestone
+                    ) => {
+                      if (
+                        milestone.id !==
+                        milestoneId
+                      ) {
+                        return milestone;
+                      }
 
-            return normalizeGoal({
+                      return {
+                        ...milestone,
 
-              ...goal,
+                        completed:
+                          milestone.completed !==
+                          true,
+                      };
+                    }
+                  );
 
-              milestones:
-                updatedMilestones,
+                return normalizeGoal({
+                  ...goal,
 
-            });
+                  milestones:
+                    updatedMilestones,
 
+                  updatedAt:
+                    now(),
+                });
+              }
+            );
           }
-        )
-    );
-  };
-
-
-  // =========================================
-  // GOAL STATISTICS
-  // =========================================
-
-  const stats =
-    getGoalStats(
-      normalizedGoals
+        );
+      },
+      [setGoals]
     );
 
+  /* =======================================================
+     DELETE MILESTONE
+     ======================================================= */
 
-  // =========================================
-  // RETURN
-  // =========================================
+  const deleteMilestone =
+    useCallback(
+      (
+        goalId,
+        milestoneId
+      ) => {
+        setGoals(
+          (currentGoals) => {
+            const safeCurrent =
+              Array.isArray(
+                currentGoals
+              )
+                ? currentGoals
+                : [];
+
+            return safeCurrent.map(
+              (goal) => {
+                if (
+                  goal.id !==
+                  goalId
+                ) {
+                  return goal;
+                }
+
+                const milestones =
+                  Array.isArray(
+                    goal.milestones
+                  )
+                    ? goal.milestones
+                    : [];
+
+                const updatedMilestones =
+                  milestones.filter(
+                    (
+                      milestone
+                    ) =>
+                      milestone.id !==
+                      milestoneId
+                  );
+
+                /*
+                 * IMPORTANT:
+                 *
+                 * If the LAST milestone is
+                 * deleted, manual progress
+                 * should reset to 0.
+                 *
+                 * Otherwise old milestone
+                 * progress could remain as
+                 * manual progress.
+                 */
+
+                const nextProgress =
+                  updatedMilestones.length ===
+                  0
+                    ? 0
+                    : calculateMilestoneProgress(
+                        updatedMilestones
+                      );
+
+                return normalizeGoal({
+                  ...goal,
+
+                  milestones:
+                    updatedMilestones,
+
+                  progress:
+                    nextProgress,
+
+                  updatedAt:
+                    now(),
+                });
+              }
+            );
+          }
+        );
+      },
+      [setGoals]
+    );
+
+  /* =======================================================
+     STATISTICS
+     ======================================================= */
+
+  const stats = useMemo(
+    () =>
+      getGoalStats(goals),
+    [goals]
+  );
+
+  /* =======================================================
+     RETURN
+     ======================================================= */
 
   return {
-
-    // GOALS
-    goals:
-      normalizedGoals,
+    goals,
 
     setGoals,
 
-    // GOAL CRUD
     addGoal,
-
     updateGoal,
-
     deleteGoal,
 
-    // PROGRESS
     updateGoalProgress,
 
-    // STATUS
     completeGoal,
-
     reopenGoal,
 
-    // MILESTONES
     addMilestone,
-
     toggleMilestone,
-
     deleteMilestone,
 
-    // STATISTICS
     ...stats,
-
   };
 }

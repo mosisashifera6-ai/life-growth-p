@@ -16,6 +16,7 @@ import "react-pdf/dist/Page/AnnotationLayer.css";
 import "./Learning.css";
 
 import useLearning from "../hooks/useLearning";
+import { useLanguage } from "../context/LanguageContext";
 
 /* =========================================================
    PDF WORKER
@@ -29,6 +30,11 @@ pdfjs.GlobalWorkerOptions.workerSrc =
 
 /* =========================================================
    CONSTANTS
+   =========================================================
+   IMPORTANT:
+   These values remain in English internally so existing
+   LocalStorage data and filtering continue to work.
+   They are translated only when displayed.
    ========================================================= */
 
 const CATEGORIES = [
@@ -50,10 +56,457 @@ const PRIORITIES = [
 ];
 
 /* =========================================================
+   TRANSLATIONS
+   ========================================================= */
+
+const LEARNING_TRANSLATIONS = {
+  en: {
+    /* HERO */
+    grow: "GROW",
+    learnDeeply: "Learn deeply.",
+    becomeCapable: "Become capable.",
+    heroDescription:
+      "Build a personal learning library, read your books, track exactly where you stopped, and turn focused study into lasting knowledge.",
+    learning: "LEARNING",
+
+    /* STATS */
+    learningItems: "LEARNING ITEMS",
+    booksAndSkills: "Books and skills",
+    active: "ACTIVE",
+    currentlyLearning: "Currently learning",
+    completed: "COMPLETED",
+    finishedLearning: "Finished learning",
+    averageProgress: "AVERAGE PROGRESS",
+    acrossYourLibrary: "Across your library",
+    studyTime: "STUDY TIME",
+    focusedLearning: "Focused learning",
+
+    /* ADD BOOK */
+    newLearning: "NEW LEARNING",
+    addBookTitle: "Add a book to your library",
+    addBookDescription:
+      "Import a PDF and continue reading from exactly where you stopped.",
+    pdfBook: "PDF book",
+    bookTitle: "Book title",
+    enterBookTitle: "Enter the book title",
+    author: "Author",
+    authorName: "Author name",
+    category: "Category",
+    priority: "Priority",
+    description: "Description",
+    whatLearn:
+      "What do you want to learn from this book?",
+    addToLibrary: "Add to Library",
+    choosePdf:
+      "Please choose a PDF book first.",
+    couldNotSavePdf:
+      "Could not save the PDF.",
+
+    /* LIBRARY */
+    knowledge: "KNOWLEDGE",
+    myLearningLibrary: "My Learning Library",
+    libraryDescription:
+      "Your books, reading progress, notes, and study history.",
+    item: "item",
+    items: "items",
+    searchLibrary: "Search your library...",
+    all: "All",
+    reading: "Reading",
+    notStarted: "Not Started",
+    recentlyRead: "Recently read",
+    title: "Title",
+    progress: "Progress",
+    emptyLibraryTitle:
+      "Your learning library is empty.",
+    emptyLibraryDescription:
+      "Add a PDF above and start building your personal knowledge system.",
+    read: "Read",
+    completedStatus: "✓ Completed",
+    readingStatus: "● Reading",
+    page: "Page",
+    readingProgress: "READING PROGRESS",
+    studied: "studied",
+
+    /* DELETE */
+    deleteBookConfirm:
+      'Delete "{title}" from your learning library?',
+
+    /* READER */
+    reading: "READING",
+    close: "Close",
+    loadingBook: "Loading your book...",
+    couldNotLoadPdf:
+      "Could not load this PDF.",
+    readingPosition: "READING POSITION",
+    continueReading: "Continue reading",
+    readingPositionSaved:
+      "Your reading position is saved automatically.",
+
+    /* POMODORO */
+    focusSession: "FOCUS SESSION",
+    pomodoro: "Pomodoro",
+    deepFocus: "Deep focus",
+    shortBreak: "Short break",
+    pause: "Pause",
+    start: "Start",
+    reset: "Reset",
+    completedFocusSessions:
+      "Completed focus sessions are added to this book.",
+
+    /* NOTES */
+    readingNotes: "Reading Notes",
+    hide: "Hide",
+    open: "Open",
+    notesPlaceholder:
+      "Capture ideas, questions, insights, and important lessons...",
+
+    /* BOOK DETAILS */
+    bookDetails: "BOOK DETAILS",
+    studyTimeLabel: "Study time",
+    sessions: "Sessions",
+  },
+
+  om: {
+    /* HERO */
+    grow: "GUDDADHU",
+    learnDeeply: "Gadifageenyaan baradhu.",
+    becomeCapable: "Dandeettii qabaadhu.",
+    heroDescription:
+      "Kuusaa barnootaa dhuunfaa kee ijaari, kitaabota kee dubbisi, bakka itti dhaabde sirriitti hordofi, akkasumas barnoota xiyyeeffannoo qabu gara beekumsa yeroo dheeraa turutti jijjiiri.",
+    learning: "BARNOOTA",
+
+    /* STATS */
+    learningItems: "WANTOOTA BARNOOTAA",
+    booksAndSkills: "Kitaabota fi dandeettiilee",
+    active: "HOJII IRRA JIRA",
+    currentlyLearning: "Amma barachaa jirtu",
+    completed: "XUMURAME",
+    finishedLearning: "Barnoota xumurame",
+    averageProgress: "GUDDINA GIDDU-GALEESSAA",
+    acrossYourLibrary: "Kuusaa barnootaa kee hunda keessatti",
+    studyTime: "YEROO BARNOOTAA",
+    focusedLearning: "Barnoota xiyyeeffannoo qabu",
+
+    /* ADD BOOK */
+    newLearning: "BARNOOTA HAARAA",
+    addBookTitle: "Kitaaba gara kuusaa keetti dabali",
+    addBookDescription:
+      "PDF galchiitii bakka itti dhaabde irraa itti fufi.",
+    pdfBook: "Kitaaba PDF",
+    bookTitle: "Maqaa kitaabaa",
+    enterBookTitle: "Maqaa kitaabaa galchi",
+    author: "Barreessaa",
+    authorName: "Maqaa barreessaa",
+    category: "Ramaddii",
+    priority: "Dursa",
+    description: "Ibsa",
+    whatLearn:
+      "Kitaaba kana irraa maal barachuu barbaadda?",
+    addToLibrary: "Kuusaatti Dabali",
+    choosePdf:
+      "Mee dura kitaaba PDF filadhu.",
+    couldNotSavePdf:
+      "PDF kana kuusuu hin dandeenye.",
+
+    /* LIBRARY */
+    knowledge: "BEEKUMSA",
+    myLearningLibrary: "Kuusaa Barnootaa Koo",
+    libraryDescription:
+      "Kitaabota kee, guddina dubbisaa, yaadannoo fi seenaa yeroo barnootaa kee.",
+    item: "wanta",
+    items: "wanta",
+    searchLibrary: "Kuusaa kee keessatti barbaadi...",
+    all: "Hunda",
+    reading: "DUBBISAA JIRA",
+    notStarted: "HIN JALQABNE",
+    recentlyRead: "Dhiyeenya dubbifame",
+    title: "Mata-duree",
+    progress: "Guddina",
+    emptyLibraryTitle:
+      "Kuusaan barnootaa kee duwwaa dha.",
+    emptyLibraryDescription:
+      "PDF armaan olitti jiru dabaliitii sirna beekumsa dhuunfaa kee ijaaruu jalqabi.",
+    read: "Dubbisi",
+    completedStatus: "✓ Xumurame",
+    readingStatus: "● Dubbisaa jira",
+    page: "Fuula",
+    readingProgress: "GUDDINA DUBBISAA",
+    studied: "baratame",
+
+    /* DELETE */
+    deleteBookConfirm:
+      'Kitaaba "{title}" kuusaa barnootaa kee keessaa haqhuu barbaaddaa?',
+
+    /* READER */
+    reading: "DUBBISAA JIRA",
+    close: "Cufi",
+    loadingBook: "Kitaaba kee fe'aa jira...",
+    couldNotLoadPdf:
+      "PDF kana fe'uu hin dandeenye.",
+    readingPosition: "BAKKA DUBBISAA JIRTU",
+    continueReading: "Dubbisa itti fufi",
+    readingPositionSaved:
+      "Bakka dubbisaa jirtu ofumaan ni kuufama.",
+
+    /* POMODORO */
+    focusSession: "YEROO XIYYEEFFANNAA",
+    pomodoro: "Pomodoro",
+    deepFocus: "Xiyyeeffannoo gadi fagoo",
+    shortBreak: "Boqonnaa gabaabaa",
+    pause: "Dhaabi",
+    start: "Jalqabi",
+    reset: "Irra Deebi'i",
+    completedFocusSessions:
+      "Yeroon xiyyeeffannoo xumurame kitaaba kana irratti ni dabalama.",
+
+    /* NOTES */
+    readingNotes: "Yaadannoo Dubbisaa",
+    hide: "Dhoki",
+    open: "Bani",
+    notesPlaceholder:
+      "Yaada, gaaffii, hubannoo fi barumsa barbaachisaa asitti barreessi...",
+
+    /* BOOK DETAILS */
+    bookDetails: "BAL'INA KITAABAA",
+    studyTimeLabel: "Yeroo barnootaa",
+    sessions: "Yeroo xiyyeeffannoo",
+  },
+
+  am: {
+    /* HERO */
+    grow: "እድገት",
+    learnDeeply: "በጥልቀት ተማር።",
+    becomeCapable: "ብቁ ሁን።",
+    heroDescription:
+      "የግል የመማሪያ ቤተ-መጽሐፍት ይገንቡ፣ መጽሐፍትዎን ያንብቡ፣ ያቆሙበትን ቦታ በትክክል ይከታተሉ እና በትኩረት የሚደረግ ጥናትን ወደ ዘላቂ እውቀት ይቀይሩ።",
+    learning: "ትምህርት",
+
+    /* STATS */
+    learningItems: "የመማሪያ ነገሮች",
+    booksAndSkills: "መጽሐፍት እና ክህሎቶች",
+    active: "በመማር ላይ",
+    currentlyLearning: "አሁን በመማር ላይ",
+    completed: "ተጠናቋል",
+    finishedLearning: "የተጠናቀቁ ትምህርቶች",
+    averageProgress: "አማካይ እድገት",
+    acrossYourLibrary: "በሁሉም ቤተ-መጽሐፍትዎ",
+    studyTime: "የጥናት ጊዜ",
+    focusedLearning: "በትኩረት የሚደረግ ትምህርት",
+
+    /* ADD BOOK */
+    newLearning: "አዲስ ትምህርት",
+    addBookTitle: "መጽሐፍ ወደ ቤተ-መጽሐፍትዎ ያክሉ",
+    addBookDescription:
+      "PDF ያስገቡ እና ያቆሙበት ቦታ በትክክል ከዚያ ይቀጥሉ።",
+    pdfBook: "PDF መጽሐፍ",
+    bookTitle: "የመጽሐፉ ርዕስ",
+    enterBookTitle: "የመጽሐፉን ርዕስ ያስገቡ",
+    author: "ደራሲ",
+    authorName: "የደራሲው ስም",
+    category: "ምድብ",
+    priority: "ቅድሚያ",
+    description: "መግለጫ",
+    whatLearn:
+      "ከዚህ መጽሐፍ ምን መማር ይፈልጋሉ?",
+    addToLibrary: "ወደ ቤተ-መጽሐፍት ያክሉ",
+    choosePdf:
+      "እባክዎ መጀመሪያ PDF መጽሐፍ ይምረጡ።",
+    couldNotSavePdf:
+      "PDF ማስቀመጥ አልተቻለም።",
+
+    /* LIBRARY */
+    knowledge: "እውቀት",
+    myLearningLibrary: "የእኔ የመማሪያ ቤተ-መጽሐፍት",
+    libraryDescription:
+      "መጽሐፍትዎ፣ የንባብ እድገትዎ፣ ማስታወሻዎችዎ እና የጥናት ታሪክዎ።",
+    item: "ነገር",
+    items: "ነገሮች",
+    searchLibrary: "በቤተ-መጽሐፍትዎ ውስጥ ይፈልጉ...",
+    all: "ሁሉም",
+    reading: "በማንበብ ላይ",
+    notStarted: "አልተጀመረም",
+    recentlyRead: "በቅርቡ የተነበበ",
+    title: "ርዕስ",
+    progress: "እድገት",
+    emptyLibraryTitle:
+      "የመማሪያ ቤተ-መጽሐፍትዎ ባዶ ነው።",
+    emptyLibraryDescription:
+      "ከላይ ያለውን PDF ያክሉ እና የግል የእውቀት ስርዓትዎን መገንባት ይጀምሩ።",
+    read: "አንብብ",
+    completedStatus: "✓ ተጠናቋል",
+    readingStatus: "● በማንበብ ላይ",
+    page: "ገጽ",
+    readingProgress: "የንባብ እድገት",
+    studied: "ተምሯል",
+
+    /* DELETE */
+    deleteBookConfirm:
+      '“{title}” ከየመማሪያ ቤተ-መጽሐፍትዎ ማጥፋት ይፈልጋሉ?',
+
+    /* READER */
+    reading: "ንባብ",
+    close: "ዝጋ",
+    loadingBook: "መጽሐፍዎን በመጫን ላይ...",
+    couldNotLoadPdf:
+      "ይህን PDF መጫን አልተቻለም።",
+    readingPosition: "የንባብ ቦታ",
+    continueReading: "ንባብዎን ይቀጥሉ",
+    readingPositionSaved:
+      "የንባብ ቦታዎ በራስ-ሰር ይቀመጣል።",
+
+    /* POMODORO */
+    focusSession: "የትኩረት ክፍለ ጊዜ",
+    pomodoro: "Pomodoro",
+    deepFocus: "ጥልቅ ትኩረት",
+    shortBreak: "አጭር እረፍት",
+    pause: "አቁም",
+    start: "ጀምር",
+    reset: "ዳግም አስጀምር",
+    completedFocusSessions:
+      "የተጠናቀቁ የትኩረት ክፍለ ጊዜዎች ወደዚህ መጽሐፍ ይጨመራሉ።",
+
+    /* NOTES */
+    readingNotes: "የንባብ ማስታወሻዎች",
+    hide: "ደብቅ",
+    open: "ክፈት",
+    notesPlaceholder:
+      "ሀሳቦችን፣ ጥያቄዎችን፣ ግንዛቤዎችን እና አስፈላጊ ትምህርቶችን እዚህ ይመዝግቡ...",
+
+    /* BOOK DETAILS */
+    bookDetails: "የመጽሐፍ ዝርዝሮች",
+    studyTimeLabel: "የጥናት ጊዜ",
+    sessions: "ክፍለ ጊዜዎች",
+  },
+};
+
+/* =========================================================
+   CATEGORY TRANSLATIONS
+   ========================================================= */
+
+const CATEGORY_TRANSLATIONS = {
+  en: {
+    Programming: "Programming",
+    Cybersecurity: "Cybersecurity",
+    "Artificial Intelligence": "Artificial Intelligence",
+    "Computer Science": "Computer Science",
+    Business: "Business",
+    Finance: "Finance",
+    "Personal Development": "Personal Development",
+    Communication: "Communication",
+    Other: "Other",
+  },
+
+  om: {
+    Programming: "Sagantaa Kompiitaraa",
+    Cybersecurity: "Nageenya Saayibarii",
+    "Artificial Intelligence": "Intelligence Artifishaal",
+    "Computer Science": "Saayinsii Kompiitaraa",
+    Business: "Daldala",
+    Finance: "Faayinaansii",
+    "Personal Development": "Guddina Dhuunfaa",
+    Communication: "Walqunnamtii",
+    Other: "Kan Biraa",
+  },
+
+  am: {
+    Programming: "ፕሮግራሚንግ",
+    Cybersecurity: "የሳይበር ደህንነት",
+    "Artificial Intelligence": "ሰው ሰራሽ እውቀት",
+    "Computer Science": "የኮምፒውተር ሳይንስ",
+    Business: "ንግድ",
+    Finance: "ፋይናንስ",
+    "Personal Development": "የግል እድገት",
+    Communication: "ግንኙነት",
+    Other: "ሌላ",
+  },
+};
+
+/* =========================================================
+   PRIORITY TRANSLATIONS
+   ========================================================= */
+
+const PRIORITY_TRANSLATIONS = {
+  en: {
+    Low: "Low",
+    Medium: "Medium",
+    High: "High",
+  },
+
+  om: {
+    Low: "Xiqqaa",
+    Medium: "Giddugaleessa",
+    High: "Olaanaa",
+  },
+
+  am: {
+    Low: "ዝቅተኛ",
+    Medium: "መካከለኛ",
+    High: "ከፍተኛ",
+  },
+};
+
+/* =========================================================
+   FORMAT HELPERS
+   ========================================================= */
+
+const getLanguageCode = (language) => {
+  if (
+    language === "om" ||
+    language === "am"
+  ) {
+    return language;
+  }
+
+  return "en";
+};
+
+/* =========================================================
    LEARNING
    ========================================================= */
 
 function Learning() {
+  const languageContext =
+    useLanguage();
+
+  /*
+   * Supports the common names used by the
+   * LanguageContext implementation.
+   */
+  const language = getLanguageCode(
+    languageContext?.language ||
+      languageContext?.lang ||
+      languageContext?.locale ||
+      "en"
+  );
+
+  const dictionary =
+    LEARNING_TRANSLATIONS[
+      language
+    ] || LEARNING_TRANSLATIONS.en;
+
+  const tr = (key) =>
+    dictionary[key] ||
+    LEARNING_TRANSLATIONS.en[key] ||
+    key;
+
+  const translateCategory = (
+    value
+  ) =>
+    CATEGORY_TRANSLATIONS[
+      language
+    ]?.[value] ||
+    CATEGORY_TRANSLATIONS.en[value] ||
+    value;
+
+  const translatePriority = (
+    value
+  ) =>
+    PRIORITY_TRANSLATIONS[
+      language
+    ]?.[value] ||
+    PRIORITY_TRANSLATIONS.en[value] ||
+    value;
+
   const {
     books,
     selectedBook,
@@ -290,7 +743,7 @@ function Learning() {
 
     if (!file) {
       alert(
-        "Please choose a PDF book first."
+        tr("choosePdf")
       );
 
       return;
@@ -325,7 +778,7 @@ function Learning() {
       console.error(error);
 
       alert(
-        "Could not save the PDF."
+        tr("couldNotSavePdf")
       );
     }
   };
@@ -347,10 +800,14 @@ function Learning() {
   const handleDeleteBook = async (
     book
   ) => {
-    const confirmed =
-      window.confirm(
-        `Delete "${book.title}" from your learning library?`
+    const message =
+      tr("deleteBookConfirm").replace(
+        "{title}",
+        book.title
       );
+
+    const confirmed =
+      window.confirm(message);
 
     if (!confirmed) return;
 
@@ -505,7 +962,7 @@ function Learning() {
   };
 
   /* =======================================================
-     FORMAT
+     FORMAT MINUTES
      ======================================================= */
 
   const formatMinutes = (
@@ -543,22 +1000,18 @@ function Learning() {
 
           <div className="learning-kicker">
             <span />
-            GROW
+            {tr("grow")}
           </div>
 
           <h1>
-            Learn deeply.
+            {tr("learnDeeply")}
             <span>
-              Become capable.
+              {tr("becomeCapable")}
             </span>
           </h1>
 
           <p>
-            Build a personal learning
-            library, read your books,
-            track exactly where you
-            stopped, and turn focused
-            study into lasting knowledge.
+            {tr("heroDescription")}
           </p>
 
         </div>
@@ -570,7 +1023,7 @@ function Learning() {
             </strong>
 
             <span>
-              LEARNING
+              {tr("learning")}
             </span>
           </div>
         </div>
@@ -585,35 +1038,47 @@ function Learning() {
       <section className="learning-stats">
 
         <Stat
-          label="LEARNING ITEMS"
+          label={tr("learningItems")}
           value={stats.total}
-          description="Books and skills"
+          description={tr(
+            "booksAndSkills"
+          )}
         />
 
         <Stat
-          label="ACTIVE"
+          label={tr("active")}
           value={stats.active}
-          description="Currently learning"
+          description={tr(
+            "currentlyLearning"
+          )}
         />
 
         <Stat
-          label="COMPLETED"
+          label={tr("completed")}
           value={stats.completed}
-          description="Finished learning"
+          description={tr(
+            "finishedLearning"
+          )}
         />
 
         <Stat
-          label="AVERAGE PROGRESS"
+          label={tr(
+            "averageProgress"
+          )}
           value={`${stats.progress}%`}
-          description="Across your library"
+          description={tr(
+            "acrossYourLibrary"
+          )}
         />
 
         <Stat
-          label="STUDY TIME"
+          label={tr("studyTime")}
           value={formatMinutes(
             stats.totalStudyMinutes
           )}
-          description="Focused learning"
+          description={tr(
+            "focusedLearning"
+          )}
         />
 
       </section>
@@ -630,17 +1095,17 @@ function Learning() {
           <div>
 
             <p className="eyebrow">
-              NEW LEARNING
+              {tr("newLearning")}
             </p>
 
             <h2>
-              Add a book to your library
+              {tr("addBookTitle")}
             </h2>
 
             <p>
-              Import a PDF and continue
-              reading from exactly where
-              you stopped.
+              {tr(
+                "addBookDescription"
+              )}
             </p>
 
           </div>
@@ -656,7 +1121,7 @@ function Learning() {
           <div className="form-group">
 
             <label>
-              PDF book
+              {tr("pdfBook")}
             </label>
 
             <input
@@ -685,7 +1150,7 @@ function Learning() {
             <div className="form-group">
 
               <label>
-                Book title
+                {tr("bookTitle")}
               </label>
 
               <input
@@ -696,7 +1161,9 @@ function Learning() {
                     event.target.value
                   )
                 }
-                placeholder="Enter the book title"
+                placeholder={tr(
+                  "enterBookTitle"
+                )}
                 maxLength={150}
               />
 
@@ -706,7 +1173,7 @@ function Learning() {
             <div className="form-group">
 
               <label>
-                Author
+                {tr("author")}
               </label>
 
               <input
@@ -717,7 +1184,9 @@ function Learning() {
                     event.target.value
                   )
                 }
-                placeholder="Author name"
+                placeholder={tr(
+                  "authorName"
+                )}
                 maxLength={100}
               />
 
@@ -727,7 +1196,7 @@ function Learning() {
             <div className="form-group">
 
               <label>
-                Category
+                {tr("category")}
               </label>
 
               <select
@@ -744,7 +1213,9 @@ function Learning() {
                       key={item}
                       value={item}
                     >
-                      {item}
+                      {translateCategory(
+                        item
+                      )}
                     </option>
                   )
                 )}
@@ -756,7 +1227,7 @@ function Learning() {
             <div className="form-group">
 
               <label>
-                Priority
+                {tr("priority")}
               </label>
 
               <select
@@ -773,7 +1244,9 @@ function Learning() {
                       key={item}
                       value={item}
                     >
-                      {item}
+                      {translatePriority(
+                        item
+                      )}
                     </option>
                   )
                 )}
@@ -787,7 +1260,7 @@ function Learning() {
           <div className="form-group">
 
             <label>
-              Description
+              {tr("description")}
             </label>
 
             <textarea
@@ -797,7 +1270,9 @@ function Learning() {
                   event.target.value
                 )
               }
-              placeholder="What do you want to learn from this book?"
+              placeholder={tr(
+                "whatLearn"
+              )}
               rows={3}
               maxLength={600}
             />
@@ -812,7 +1287,7 @@ function Learning() {
               type="submit"
               disabled={!file}
             >
-              + Add to Library
+              + {tr("addToLibrary")}
             </button>
 
           </div>
@@ -833,26 +1308,29 @@ function Learning() {
           <div>
 
             <p className="eyebrow">
-              KNOWLEDGE
+              {tr("knowledge")}
             </p>
 
             <h2>
-              My Learning Library
+              {tr("myLearningLibrary")}
             </h2>
 
             <p>
-              Your books, reading progress,
-              notes, and study history.
+              {tr(
+                "libraryDescription"
+              )}
             </p>
 
           </div>
 
           <span className="library-count">
             {books.length}
+
             <small>
+              {" "}
               {books.length === 1
-                ? " item"
-                : " items"}
+                ? tr("item")
+                : tr("items")}
             </small>
           </span>
 
@@ -876,7 +1354,9 @@ function Learning() {
                   event.target.value
                 )
               }
-              placeholder="Search your library..."
+              placeholder={tr(
+                "searchLibrary"
+              )}
             />
 
           </div>
@@ -885,24 +1365,38 @@ function Learning() {
           <div className="learning-filter-tabs">
 
             {[
-              "All",
-              "Reading",
-              "Completed",
-              "Not Started",
+              {
+                value: "All",
+                label: tr("all"),
+              },
+              {
+                value: "Reading",
+                label: tr("reading"),
+              },
+              {
+                value: "Completed",
+                label: tr("completed"),
+              },
+              {
+                value: "Not Started",
+                label: tr("notStarted"),
+              },
             ].map((item) => (
               <button
-                key={item}
+                key={item.value}
                 type="button"
                 className={
-                  filter === item
+                  filter === item.value
                     ? "active"
                     : ""
                 }
                 onClick={() =>
-                  setFilter(item)
+                  setFilter(
+                    item.value
+                  )
                 }
               >
-                {item}
+                {item.label}
               </button>
             ))}
 
@@ -919,15 +1413,15 @@ function Learning() {
             }
           >
             <option value="recent">
-              Recently read
+              {tr("recentlyRead")}
             </option>
 
             <option value="title">
-              Title
+              {tr("title")}
             </option>
 
             <option value="progress">
-              Progress
+              {tr("progress")}
             </option>
           </select>
 
@@ -945,14 +1439,15 @@ function Learning() {
             </div>
 
             <h3>
-              Your learning library
-              is empty.
+              {tr(
+                "emptyLibraryTitle"
+              )}
             </h3>
 
             <p>
-              Add a PDF above and start
-              building your personal
-              knowledge system.
+              {tr(
+                "emptyLibraryDescription"
+              )}
             </p>
 
           </div>
@@ -990,7 +1485,7 @@ function Learning() {
                           )
                         }
                       >
-                        Read
+                        {tr("read")}
                       </button>
 
                       <button
@@ -1011,7 +1506,9 @@ function Learning() {
 
 
                   <span className="learning-category">
-                    {book.category}
+                    {translateCategory(
+                      book.category
+                    )}
                   </span>
 
 
@@ -1044,12 +1541,16 @@ function Learning() {
                     >
                       {book.status ===
                       "Completed"
-                        ? "✓ Completed"
-                        : "● Reading"}
+                        ? tr(
+                            "completedStatus"
+                          )
+                        : tr(
+                            "readingStatus"
+                          )}
                     </span>
 
                     <span>
-                      Page{" "}
+                      {tr("page")}{" "}
                       {book.currentPage ||
                         1}
 
@@ -1066,7 +1567,9 @@ function Learning() {
                     <div className="book-progress-top">
 
                       <span>
-                        READING PROGRESS
+                        {tr(
+                          "readingProgress"
+                        )}
                       </span>
 
                       <strong>
@@ -1099,7 +1602,7 @@ function Learning() {
                       {formatMinutes(
                         book.studyMinutes
                       )}{" "}
-                      studied
+                      {tr("studied")}
                     </span>
 
                     <span>
@@ -1144,6 +1647,12 @@ function Learning() {
                   onClick={
                     closeReader
                   }
+                  aria-label={tr(
+                    "close"
+                  )}
+                  title={tr(
+                    "close"
+                  )}
                 >
                   ×
                 </button>
@@ -1151,7 +1660,7 @@ function Learning() {
                 <div>
 
                   <span>
-                    READING
+                    {tr("reading")}
                   </span>
 
                   <h2>
@@ -1176,7 +1685,7 @@ function Learning() {
                 </strong>
 
                 <span>
-                  Page{" "}
+                  {tr("page")}{" "}
                   {pageNumber}
                   {numPages
                     ? ` / ${numPages}`
@@ -1201,12 +1710,16 @@ function Learning() {
                   }
                   loading={
                     <div className="pdf-loading">
-                      Loading your book...
+                      {tr(
+                        "loadingBook"
+                      )}
                     </div>
                   }
                   error={
                     <div className="pdf-loading">
-                      Could not load this PDF.
+                      {tr(
+                        "couldNotLoadPdf"
+                      )}
                     </div>
                   }
                 >
@@ -1236,11 +1749,15 @@ function Learning() {
                 <div className="reader-panel">
 
                   <p className="eyebrow">
-                    READING POSITION
+                    {tr(
+                      "readingPosition"
+                    )}
                   </p>
 
                   <h3>
-                    Continue reading
+                    {tr(
+                      "continueReading"
+                    )}
                   </h3>
 
                   <div className="page-navigation">
@@ -1256,6 +1773,7 @@ function Learning() {
                         pageNumber <=
                         1
                       }
+                      aria-label="Previous page"
                     >
                       ←
                     </button>
@@ -1294,6 +1812,7 @@ function Learning() {
                         pageNumber >=
                           numPages
                       }
+                      aria-label="Next page"
                     >
                       →
                     </button>
@@ -1314,8 +1833,9 @@ function Learning() {
                   </div>
 
                   <small>
-                    Your reading position
-                    is saved automatically.
+                    {tr(
+                      "readingPositionSaved"
+                    )}
                   </small>
 
                 </div>
@@ -1326,18 +1846,24 @@ function Learning() {
                 <div className="reader-panel pomodoro-panel">
 
                   <p className="eyebrow">
-                    FOCUS SESSION
+                    {tr(
+                      "focusSession"
+                    )}
                   </p>
 
                   <h3>
-                    Pomodoro
+                    {tr("pomodoro")}
                   </h3>
 
                   <span className="pomodoro-mode">
                     {pomodoroMode ===
                     "focus"
-                      ? "Deep focus"
-                      : "Short break"}
+                      ? tr(
+                          "deepFocus"
+                        )
+                      : tr(
+                          "shortBreak"
+                        )}
                   </span>
 
                   <div className="pomodoro-time">
@@ -1357,8 +1883,8 @@ function Learning() {
                       }
                     >
                       {timerRunning
-                        ? "Pause"
-                        : "Start"}
+                        ? tr("pause")
+                        : tr("start")}
                     </button>
 
                     <button
@@ -1367,15 +1893,15 @@ function Learning() {
                         resetTimer
                       }
                     >
-                      Reset
+                      {tr("reset")}
                     </button>
 
                   </div>
 
                   <small>
-                    Completed focus
-                    sessions are added
-                    to this book.
+                    {tr(
+                      "completedFocusSessions"
+                    )}
                   </small>
 
                 </div>
@@ -1390,11 +1916,15 @@ function Learning() {
                     <div>
 
                       <p className="eyebrow">
-                        KNOWLEDGE
+                        {tr(
+                          "knowledge"
+                        )}
                       </p>
 
                       <h3>
-                        Reading Notes
+                        {tr(
+                          "readingNotes"
+                        )}
                       </h3>
 
                     </div>
@@ -1409,8 +1939,8 @@ function Learning() {
                       }
                     >
                       {showNotes
-                        ? "Hide"
-                        : "Open"}
+                        ? tr("hide")
+                        : tr("open")}
                     </button>
 
                   </div>
@@ -1427,7 +1957,9 @@ function Learning() {
                           event.target.value
                         )
                       }
-                      placeholder="Capture ideas, questions, insights, and important lessons..."
+                      placeholder={tr(
+                        "notesPlaceholder"
+                      )}
                       rows={8}
                     />
                   )}
@@ -1440,36 +1972,38 @@ function Learning() {
                 <div className="reader-panel reader-info">
 
                   <p className="eyebrow">
-                    BOOK DETAILS
+                    {tr("bookDetails")}
                   </p>
 
                   <div>
                     <span>
-                      Category
+                      {tr("category")}
                     </span>
 
                     <strong>
-                      {
+                      {translateCategory(
                         selectedBook.category
-                      }
+                      )}
                     </strong>
                   </div>
 
                   <div>
                     <span>
-                      Priority
+                      {tr("priority")}
                     </span>
 
                     <strong>
-                      {
+                      {translatePriority(
                         selectedBook.priority
-                      }
+                      )}
                     </strong>
                   </div>
 
                   <div>
                     <span>
-                      Study time
+                      {tr(
+                        "studyTimeLabel"
+                      )}
                     </span>
 
                     <strong>
@@ -1481,7 +2015,7 @@ function Learning() {
 
                   <div>
                     <span>
-                      Sessions
+                      {tr("sessions")}
                     </span>
 
                     <strong>

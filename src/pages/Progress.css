@@ -2,11 +2,12 @@
    LIFE GROWTH
    PROGRESS / PERSONAL ANALYTICS
    PREMIUM DARK UI
+   COMPLETE RESPONSIVE VERSION
    ========================================================= */
 
 
 /* =========================================================
-   ROOT
+   1. ROOT
    ========================================================= */
 
 .progress-page {
@@ -14,19 +15,20 @@
   min-height: 100vh;
 
   padding: 34px;
+
   box-sizing: border-box;
 
   color: #f7f8ff;
 
   background:
     radial-gradient(
-      circle at 15% 0%,
-      rgba(124, 92, 255, 0.14),
+      circle at 12% 0%,
+      rgba(124, 92, 255, 0.13),
       transparent 30%
     ),
     radial-gradient(
-      circle at 90% 12%,
-      rgba(56, 189, 248, 0.08),
+      circle at 92% 8%,
+      rgba(56, 189, 248, 0.07),
       transparent 28%
     ),
     #080a12;
@@ -34,7 +36,25 @@
 
 
 /* =========================================================
-   HERO
+   2. GLOBAL BOX SIZING
+   ========================================================= */
+
+.progress-page *,
+.progress-page *::before,
+.progress-page *::after {
+  box-sizing: border-box;
+}
+
+.progress-page h1,
+.progress-page h2,
+.progress-page h3,
+.progress-page p {
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   3. HERO
    ========================================================= */
 
 .progress-hero {
@@ -44,25 +64,28 @@
   align-items: center;
   justify-content: space-between;
 
+  gap: 40px;
+
+  width: 100%;
   min-height: 300px;
 
   padding: 42px;
 
   overflow: hidden;
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.075);
   border-radius: 28px;
 
   background:
     linear-gradient(
       135deg,
-      rgba(22, 25, 43, 0.96),
-      rgba(10, 12, 22, 0.98)
+      rgba(24, 27, 46, 0.97),
+      rgba(10, 12, 22, 0.99)
     );
 
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
 }
 
 .progress-hero::before {
@@ -70,22 +93,25 @@
 
   position: absolute;
 
-  width: 420px;
-  height: 420px;
+  width: 460px;
+  height: 460px;
 
-  right: -150px;
-  top: -180px;
+  right: -170px;
+  top: -210px;
 
   border-radius: 50%;
+
+  pointer-events: none;
 
   background:
     radial-gradient(
       circle,
-      rgba(124, 92, 255, 0.25),
-      transparent 68%
+      rgba(124, 92, 255, 0.23),
+      rgba(124, 92, 255, 0.08) 35%,
+      transparent 70%
     );
 
-  filter: blur(10px);
+  filter: blur(8px);
 }
 
 .progress-hero::after {
@@ -93,39 +119,46 @@
 
   position: absolute;
 
-  width: 240px;
-  height: 240px;
+  width: 300px;
+  height: 300px;
 
-  left: 38%;
-  bottom: -180px;
+  left: 34%;
+  bottom: -240px;
 
   border-radius: 50%;
+
+  pointer-events: none;
 
   background:
     radial-gradient(
       circle,
-      rgba(56, 189, 248, 0.12),
+      rgba(56, 189, 248, 0.11),
       transparent 70%
     );
 }
 
 .progress-hero-content {
   position: relative;
+
   z-index: 2;
 
+  width: 100%;
   max-width: 760px;
 }
 
 .progress-eyebrow {
   display: flex;
   align-items: center;
+
   gap: 9px;
 
-  margin-bottom: 18px;
+  margin: 0 0 18px;
 
   font-size: 11px;
   font-weight: 800;
+
   letter-spacing: 0.16em;
+  text-transform: uppercase;
 
   color: #9b91ff;
 }
@@ -134,13 +167,15 @@
   width: 7px;
   height: 7px;
 
+  flex: 0 0 7px;
+
   border-radius: 50%;
 
   background: #8b7cff;
 
   box-shadow:
-    0 0 0 5px rgba(139, 124, 255, 0.1),
-    0 0 20px rgba(139, 124, 255, 0.6);
+    0 0 0 5px rgba(139, 124, 255, 0.09),
+    0 0 20px rgba(139, 124, 255, 0.55);
 }
 
 .progress-hero h1 {
@@ -150,9 +185,10 @@
 
   font-size: clamp(38px, 5vw, 64px);
   line-height: 1.02;
-  letter-spacing: -0.045em;
 
   font-weight: 800;
+
+  letter-spacing: -0.045em;
 }
 
 .progress-hero h1 span {
@@ -161,8 +197,9 @@
   background:
     linear-gradient(
       90deg,
-      #a99cff,
-      #6f9cff
+      #b1a6ff 0%,
+      #8b7cff 42%,
+      #6f9cff 100%
     );
 
   -webkit-background-clip: text;
@@ -184,38 +221,69 @@
 
 .progress-date {
   display: inline-flex;
+  align-items: center;
 
   margin-top: 22px;
+
   padding: 8px 13px;
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.075);
   border-radius: 999px;
 
   background: rgba(255, 255, 255, 0.035);
 
   font-size: 12px;
+  line-height: 1.2;
+
   color: #b7bdd0;
 }
 
 
 /* =========================================================
-   LIFE SCORE ORB
+   4. LIFE SCORE ORB
    ========================================================= */
 
 .life-score-orb {
   position: relative;
+
   z-index: 2;
 
-  width: 210px;
-  height: 210px;
+  width: 220px;
+  height: 220px;
 
-  flex: 0 0 210px;
+  flex: 0 0 220px;
 
   display: grid;
   place-items: center;
 }
 
+.life-score-orb::before {
+  content: "";
+
+  position: absolute;
+
+  width: 215px;
+  height: 215px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(124, 92, 255, 0.12),
+      transparent 68%
+    );
+
+  filter: blur(12px);
+
+  pointer-events: none;
+}
+
 .life-score-ring {
+  --score: 0;
+
+  position: relative;
+
   width: 190px;
   height: 190px;
 
@@ -226,24 +294,49 @@
 
   background:
     conic-gradient(
+      from -90deg,
       #8b7cff 0deg,
-      #6577ff calc(var(--score, 0) * 3.6deg),
-      rgba(255, 255, 255, 0.06) 0deg
-    );
-
-  background:
-    conic-gradient(
-      #8b7cff,
-      #6577ff 45%,
-      #42d6ff 75%,
-      rgba(255, 255, 255, 0.06) 0
+      #6577ff calc(var(--score) * 3.6deg),
+      #42d6ff calc(var(--score) * 3.6deg + 0.01deg),
+      rgba(255, 255, 255, 0.055) calc(var(--score) * 3.6deg + 0.02deg),
+      rgba(255, 255, 255, 0.055) 360deg
     );
 
   box-shadow:
-    0 0 50px rgba(124, 92, 255, 0.18);
+    0 0 50px rgba(124, 92, 255, 0.18),
+    0 0 90px rgba(56, 189, 248, 0.05);
+
+  transition:
+    background 0.6s ease,
+    transform 0.3s ease;
+}
+
+.life-score-ring::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 3px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.03),
+      transparent 65%
+    );
+}
+
+.life-score-ring:hover {
+  transform: scale(1.025);
 }
 
 .life-score-inner {
+  position: relative;
+
+  z-index: 2;
+
   width: 148px;
   height: 148px;
 
@@ -257,18 +350,22 @@
   background:
     radial-gradient(
       circle at 35% 25%,
-      #1b1f34,
-      #0c0e18 70%
+      #1c2037,
+      #0d0f1b 70%
     );
 
   box-shadow:
-    inset 0 0 35px rgba(0, 0, 0, 0.5);
+    inset 0 0 35px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(255, 255, 255, 0.035);
 }
 
 .life-score-inner span {
   font-size: 9px;
   font-weight: 800;
+
   letter-spacing: 0.16em;
+  text-transform: uppercase;
+
   color: #777f96;
 }
 
@@ -278,38 +375,50 @@
   font-size: 48px;
   line-height: 1;
 
+  font-weight: 800;
+
   letter-spacing: -0.05em;
+
+  color: #f7f8ff;
 }
 
 .life-score-inner small {
-  margin-top: 4px;
+  margin-top: 5px;
 
   font-size: 11px;
+
   color: #737b91;
 }
 
 
 /* =========================================================
-   JOURNEY STATUS
+   5. JOURNEY STATUS
    ========================================================= */
 
 .journey-status {
   display: flex;
   align-items: center;
+
   gap: 18px;
 
+  width: 100%;
+
   margin-top: 20px;
+
   padding: 20px 22px;
 
-  border: 1px solid rgba(139, 124, 255, 0.18);
+  border: 1px solid rgba(139, 124, 255, 0.17);
   border-radius: 20px;
 
   background:
     linear-gradient(
       135deg,
-      rgba(139, 124, 255, 0.09),
-      rgba(255, 255, 255, 0.025)
+      rgba(139, 124, 255, 0.085),
+      rgba(255, 255, 255, 0.022)
     );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
 
 .journey-status-icon {
@@ -338,10 +447,19 @@
     inset 0 0 20px rgba(139, 124, 255, 0.08);
 }
 
+.journey-status > div:last-child {
+  min-width: 0;
+}
+
 .journey-status span {
+  display: block;
+
   font-size: 10px;
   font-weight: 800;
+
   letter-spacing: 0.15em;
+  text-transform: uppercase;
+
   color: #777f96;
 }
 
@@ -349,20 +467,23 @@
   margin: 4px 0;
 
   font-size: 19px;
+  line-height: 1.25;
+
   letter-spacing: -0.02em;
 }
 
 .journey-status p {
   margin: 0;
 
-  color: #9299ad;
-
   font-size: 13px;
+  line-height: 1.6;
+
+  color: #9299ad;
 }
 
 
 /* =========================================================
-   METRICS
+   6. METRICS
    ========================================================= */
 
 .progress-metrics {
@@ -379,37 +500,43 @@
 .metric-card {
   display: flex;
   align-items: center;
+
   gap: 15px;
 
+  min-width: 0;
   min-height: 120px;
 
   padding: 20px;
 
-  box-sizing: border-box;
-
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.065);
   border-radius: 20px;
 
   background:
     linear-gradient(
       145deg,
       rgba(24, 27, 43, 0.95),
-      rgba(12, 14, 24, 0.95)
+      rgba(12, 14, 24, 0.96)
     );
 
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.18);
+    0 16px 40px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
 
   transition:
     transform 0.25s ease,
-    border-color 0.25s ease;
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .metric-card:hover {
   transform: translateY(-3px);
 
   border-color:
-    rgba(139, 124, 255, 0.25);
+    rgba(139, 124, 255, 0.24);
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.24),
+    0 0 30px rgba(124, 92, 255, 0.05);
 }
 
 .metric-icon {
@@ -431,12 +558,18 @@
   font-size: 18px;
 }
 
+.metric-card > div:last-child {
+  min-width: 0;
+}
+
 .metric-card span {
   display: block;
 
   font-size: 9px;
   font-weight: 800;
+
   letter-spacing: 0.12em;
+  text-transform: uppercase;
 
   color: #737b91;
 }
@@ -447,6 +580,8 @@
   margin-top: 5px;
 
   font-size: 27px;
+  line-height: 1.1;
+
   letter-spacing: -0.04em;
 }
 
@@ -456,12 +591,14 @@
   margin-top: 4px;
 
   font-size: 11px;
+  line-height: 1.4;
+
   color: #7f879b;
 }
 
 
 /* =========================================================
-   ANALYTICS GRID
+   7. ANALYTICS GRID
    ========================================================= */
 
 .analytics-grid {
@@ -477,9 +614,11 @@
 }
 
 .analytics-card {
+  min-width: 0;
+
   padding: 26px;
 
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.065);
   border-radius: 22px;
 
   background:
@@ -490,7 +629,8 @@
     );
 
   box-shadow:
-    0 20px 55px rgba(0, 0, 0, 0.22);
+    0 20px 55px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
 }
 
 .analytics-header {
@@ -503,10 +643,18 @@
   margin-bottom: 24px;
 }
 
+.analytics-header > div:first-child {
+  min-width: 0;
+}
+
 .section-kicker {
+  display: block;
+
   font-size: 9px;
   font-weight: 800;
+
   letter-spacing: 0.15em;
+  text-transform: uppercase;
 
   color: #777f96;
 }
@@ -515,20 +663,26 @@
   margin: 6px 0 0;
 
   font-size: 21px;
+  line-height: 1.25;
+
   letter-spacing: -0.025em;
 }
 
 .analytics-header p {
   margin: 7px 0 0;
 
-  color: #858da2;
-
   font-size: 13px;
   line-height: 1.6;
+
+  color: #858da2;
 }
 
 .analytics-value {
+  flex: 0 0 auto;
+
   font-size: 29px;
+  line-height: 1;
+
   font-weight: 800;
 
   color: #a99cff;
@@ -536,23 +690,31 @@
 
 
 /* =========================================================
-   LARGE PROGRESS
+   8. LARGE PROGRESS
    ========================================================= */
 
 .large-progress {
   position: relative;
 
+  width: 100%;
   height: 13px;
 
   overflow: hidden;
 
   border-radius: 999px;
 
-  background: rgba(255, 255, 255, 0.055);
+  background:
+    rgba(255, 255, 255, 0.055);
+
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .large-progress-fill {
+  width: 0;
   height: 100%;
+
+  min-width: 0;
 
   border-radius: inherit;
 
@@ -560,14 +722,15 @@
     linear-gradient(
       90deg,
       #7568ff,
-      #8e7fff,
+      #8e7fff 45%,
       #54cfff
     );
 
   box-shadow:
     0 0 25px rgba(123, 104, 255, 0.35);
 
-  transition: width 0.6s ease;
+  transition:
+    width 0.6s ease;
 }
 
 .progress-scale {
@@ -577,14 +740,20 @@
   margin-top: 10px;
 
   font-size: 9px;
+
   color: #666e84;
 }
+
+
+/* =========================================================
+   9. GROWTH BREAKDOWN
+   ========================================================= */
 
 .growth-breakdown {
   display: grid;
 
   grid-template-columns:
-    repeat(3, 1fr);
+    repeat(3, minmax(0, 1fr));
 
   gap: 12px;
 
@@ -592,18 +761,22 @@
 }
 
 .growth-breakdown div {
+  min-width: 0;
+
   padding: 15px;
 
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 14px;
 
-  background: rgba(255, 255, 255, 0.025);
+  background:
+    rgba(255, 255, 255, 0.025);
 }
 
 .growth-breakdown span {
   display: block;
 
   font-size: 10px;
+
   color: #737b91;
 }
 
@@ -613,11 +786,12 @@
   margin-top: 5px;
 
   font-size: 20px;
+  line-height: 1.2;
 }
 
 
 /* =========================================================
-   DISTRIBUTION
+   10. DISTRIBUTION
    ========================================================= */
 
 .distribution-chart {
@@ -626,14 +800,20 @@
   justify-content: center;
 
   gap: 30px;
+
+  min-height: 180px;
 }
 
 .distribution-ring {
+  position: relative;
+
   width: 145px;
   height: 145px;
 
   display: grid;
   place-items: center;
+
+  flex: 0 0 145px;
 
   border-radius: 50%;
 
@@ -645,7 +825,8 @@
       rgba(255, 255, 255, 0.07) 75% 100%
     );
 
-  position: relative;
+  box-shadow:
+    0 0 35px rgba(124, 92, 255, 0.1);
 }
 
 .distribution-ring::after {
@@ -658,38 +839,55 @@
 
   border-radius: 50%;
 
-  background: #10121e;
+  background:
+    radial-gradient(
+      circle at 35% 25%,
+      #1a1d31,
+      #10121e 72%
+    );
+
+  box-shadow:
+    inset 0 0 25px rgba(0, 0, 0, 0.4);
 }
 
 .distribution-ring div {
   position: relative;
+
   z-index: 2;
 
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  text-align: center;
 }
 
 .distribution-ring strong {
   font-size: 30px;
+  line-height: 1;
+
+  letter-spacing: -0.04em;
 }
 
 .distribution-ring span {
-  margin-top: 2px;
+  margin-top: 4px;
 
   font-size: 10px;
+
   color: #737b91;
 }
 
 .distribution-legend {
   flex: 1;
+
+  min-width: 0;
 }
 
 .distribution-legend div {
   display: grid;
 
   grid-template-columns:
-    10px 1fr auto;
+    10px minmax(0, 1fr) auto;
 
   align-items: center;
 
@@ -698,6 +896,10 @@
   margin-bottom: 13px;
 
   font-size: 12px;
+}
+
+.distribution-legend div:last-child {
+  margin-bottom: 0;
 }
 
 .distribution-legend i {
@@ -729,7 +931,7 @@
 
 
 /* =========================================================
-   GOAL CHART
+   11. GOAL CHART
    ========================================================= */
 
 .goal-chart-card {
@@ -737,12 +939,18 @@
 }
 
 .chart-count {
+  flex: 0 0 auto;
+
   padding: 7px 11px;
 
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 999px;
 
+  background:
+    rgba(255, 255, 255, 0.02);
+
   font-size: 10px;
+
   color: #8c94a9;
 }
 
@@ -767,10 +975,18 @@
   margin-bottom: 9px;
 }
 
+.goal-chart-info > div:first-child {
+  min-width: 0;
+}
+
 .goal-chart-info span {
+  display: block;
+
   font-size: 9px;
   font-weight: 800;
+
   letter-spacing: 0.1em;
+  text-transform: uppercase;
 
   color: #777f96;
 }
@@ -779,25 +995,33 @@
   margin: 5px 0 0;
 
   font-size: 14px;
+  line-height: 1.4;
+
   font-weight: 600;
 }
 
 .goal-chart-info strong {
+  flex: 0 0 auto;
+
   font-size: 14px;
+
   color: #a99cff;
 }
 
 .goal-chart-track {
+  width: 100%;
   height: 9px;
 
   overflow: hidden;
 
   border-radius: 999px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background:
+    rgba(255, 255, 255, 0.05);
 }
 
 .goal-chart-fill {
+  width: 0;
   height: 100%;
 
   border-radius: inherit;
@@ -812,12 +1036,13 @@
   box-shadow:
     0 0 20px rgba(113, 104, 255, 0.25);
 
-  transition: width 0.5s ease;
+  transition:
+    width 0.5s ease;
 }
 
 
 /* =========================================================
-   EMPTY
+   12. EMPTY STATE
    ========================================================= */
 
 .progress-empty {
@@ -828,18 +1053,33 @@
   align-items: center;
   justify-content: center;
 
+  padding: 30px;
+
   text-align: center;
 }
 
 .progress-empty > div {
-  font-size: 35px;
+  width: 54px;
+  height: 54px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 16px;
+
+  background:
+    rgba(139, 124, 255, 0.08);
+
+  font-size: 30px;
+
   color: #8277ff;
 }
 
 .progress-empty h3 {
-  margin: 10px 0 5px;
+  margin: 12px 0 5px;
 
   font-size: 17px;
+  line-height: 1.3;
 }
 
 .progress-empty p {
@@ -847,14 +1087,15 @@
 
   max-width: 420px;
 
-  color: #7e869b;
-
   font-size: 13px;
+  line-height: 1.6;
+
+  color: #7e869b;
 }
 
 
 /* =========================================================
-   ACTIVITY
+   13. ACTIVITY SECTION
    ========================================================= */
 
 .activity-section {
@@ -869,12 +1110,17 @@
   margin: 6px 0 0;
 
   font-size: 24px;
+  line-height: 1.2;
+
+  letter-spacing: -0.025em;
 }
 
 .section-title p {
   margin: 6px 0 0;
 
   font-size: 13px;
+  line-height: 1.6;
+
   color: #80889d;
 }
 
@@ -882,15 +1128,17 @@
   display: grid;
 
   grid-template-columns:
-    repeat(3, 1fr);
+    repeat(3, minmax(0, 1fr));
 
   gap: 16px;
 }
 
 .activity-card {
+  min-width: 0;
+
   padding: 22px;
 
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.065);
   border-radius: 20px;
 
   background:
@@ -899,12 +1147,28 @@
       rgba(23, 26, 42, 0.96),
       rgba(11, 13, 22, 0.96)
     );
+
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-3px);
+
+  border-color:
+    rgba(139, 124, 255, 0.2);
 }
 
 .activity-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  gap: 15px;
 }
 
 .activity-icon {
@@ -914,21 +1178,30 @@
   display: grid;
   place-items: center;
 
+  flex: 0 0 40px;
+
   border-radius: 12px;
 
-  background: rgba(139, 124, 255, 0.1);
+  background:
+    rgba(139, 124, 255, 0.1);
 
   color: #9d92ff;
+
+  font-size: 18px;
 }
 
 .activity-card-top strong {
   font-size: 28px;
+  line-height: 1;
+
+  letter-spacing: -0.04em;
 }
 
 .activity-card h3 {
   margin: 17px 0 6px;
 
   font-size: 15px;
+  line-height: 1.3;
 }
 
 .activity-card p {
@@ -942,7 +1215,7 @@
 
 
 /* =========================================================
-   MILESTONE
+   14. MILESTONE
    ========================================================= */
 
 .milestone-card {
@@ -950,16 +1223,19 @@
 }
 
 .milestone-progress {
+  width: 100%;
   height: 10px;
 
   overflow: hidden;
 
   border-radius: 999px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background:
+    rgba(255, 255, 255, 0.05);
 }
 
 .milestone-progress div {
+  width: 0;
   height: 100%;
 
   border-radius: inherit;
@@ -970,17 +1246,23 @@
       #776aff,
       #52d2eb
     );
+
+  transition:
+    width 0.5s ease;
 }
 
 .milestone-footer {
   display: flex;
   align-items: center;
 
+  flex-wrap: wrap;
+
   gap: 8px;
 
   margin-top: 10px;
 
   font-size: 11px;
+
   color: #747c91;
 }
 
@@ -990,14 +1272,14 @@
 
 
 /* =========================================================
-   TWO COLUMNS
+   15. TWO COLUMNS
    ========================================================= */
 
 .two-column-section {
   display: grid;
 
   grid-template-columns:
-    1fr 1fr;
+    repeat(2, minmax(0, 1fr));
 
   gap: 18px;
 
@@ -1006,7 +1288,7 @@
 
 
 /* =========================================================
-   ATTENTION
+   16. ATTENTION
    ========================================================= */
 
 .attention-list {
@@ -1021,18 +1303,40 @@
   align-items: center;
   justify-content: space-between;
 
+  gap: 15px;
+
+  min-width: 0;
+
   padding: 14px;
 
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 14px;
 
-  background: rgba(255, 255, 255, 0.025);
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.attention-item:hover {
+  border-color:
+    rgba(139, 124, 255, 0.15);
+
+  background:
+    rgba(255, 255, 255, 0.035);
+}
+
+.attention-item > div:first-child {
+  min-width: 0;
 }
 
 .attention-item h3 {
   margin: 0;
 
   font-size: 13px;
+  line-height: 1.35;
 }
 
 .attention-item span {
@@ -1041,28 +1345,37 @@
   margin-top: 4px;
 
   font-size: 10px;
+
   color: #747c91;
 }
 
 .attention-item strong {
-  color: #a99cff;
+  flex: 0 0 auto;
+
   font-size: 14px;
+
+  color: #a99cff;
 }
 
 .mini-empty {
   display: flex;
   align-items: center;
+
   gap: 12px;
 
   padding: 20px;
 
   border-radius: 14px;
 
-  background: rgba(255, 255, 255, 0.025);
+  background:
+    rgba(255, 255, 255, 0.025);
 }
 
 .mini-empty span {
+  flex: 0 0 auto;
+
   color: #56d4a5;
+
   font-size: 20px;
 }
 
@@ -1070,12 +1383,14 @@
   margin: 0;
 
   font-size: 12px;
+  line-height: 1.5;
+
   color: #858da2;
 }
 
 
 /* =========================================================
-   ACHIEVEMENT
+   17. ACHIEVEMENT
    ========================================================= */
 
 .achievement-card {
@@ -1092,12 +1407,20 @@
   right: 30px;
   bottom: -25px;
 
-  font-size: 130px;
+  pointer-events: none;
 
-  color: rgba(139, 124, 255, 0.035);
+  font-size: 130px;
+  line-height: 1;
+
+  color:
+    rgba(139, 124, 255, 0.035);
 }
 
 .achievement-icon {
+  position: relative;
+
+  z-index: 2;
+
   width: 50px;
   height: 50px;
 
@@ -1122,7 +1445,8 @@
 
 .achievement-card h2 {
   position: relative;
-  z-index: 1;
+
+  z-index: 2;
 
   max-width: 420px;
 
@@ -1130,11 +1454,14 @@
 
   font-size: 20px;
   line-height: 1.35;
+
+  letter-spacing: -0.02em;
 }
 
 .achievement-card p {
   position: relative;
-  z-index: 1;
+
+  z-index: 2;
 
   max-width: 500px;
 
@@ -1148,7 +1475,7 @@
 
 
 /* =========================================================
-   ALL GOALS
+   18. ALL GOALS
    ========================================================= */
 
 .goal-details-card {
@@ -1163,19 +1490,39 @@
 }
 
 .all-goal-item {
+  min-width: 0;
+
   padding: 18px;
 
   border: 1px solid rgba(255, 255, 255, 0.055);
   border-radius: 16px;
 
-  background: rgba(255, 255, 255, 0.022);
+  background:
+    rgba(255, 255, 255, 0.022);
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.all-goal-item:hover {
+  border-color:
+    rgba(139, 124, 255, 0.16);
+
+  background:
+    rgba(255, 255, 255, 0.03);
 }
 
 .all-goal-main {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
 
   gap: 20px;
+}
+
+.all-goal-main > div:first-child {
+  min-width: 0;
 }
 
 .goal-category {
@@ -1183,6 +1530,7 @@
 
   font-size: 9px;
   font-weight: 800;
+
   letter-spacing: 0.1em;
   text-transform: uppercase;
 
@@ -1193,14 +1541,19 @@
   margin: 5px 0 0;
 
   font-size: 14px;
+  line-height: 1.4;
 }
 
 .all-goal-main strong {
+  flex: 0 0 auto;
+
   font-size: 17px;
+
   color: #a99cff;
 }
 
 .all-goal-progress {
+  width: 100%;
   height: 7px;
 
   overflow: hidden;
@@ -1209,10 +1562,12 @@
 
   border-radius: 999px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background:
+    rgba(255, 255, 255, 0.05);
 }
 
 .all-goal-progress div {
+  width: 0;
   height: 100%;
 
   border-radius: inherit;
@@ -1223,6 +1578,9 @@
       #776aff,
       #58cfea
     );
+
+  transition:
+    width 0.5s ease;
 }
 
 .all-goal-meta {
@@ -1234,6 +1592,8 @@
   margin-top: 10px;
 
   font-size: 10px;
+  line-height: 1.4;
+
   color: #727a90;
 }
 
@@ -1247,7 +1607,7 @@
 
 
 /* =========================================================
-   FINAL
+   19. FINAL CARD
    ========================================================= */
 
 .progress-final-card {
@@ -1260,6 +1620,7 @@
   gap: 30px;
 
   margin-top: 20px;
+
   padding: 32px;
 
   overflow: hidden;
@@ -1278,6 +1639,41 @@
       rgba(24, 27, 45, 0.96),
       rgba(10, 12, 21, 0.98)
     );
+
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.progress-final-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  right: -100px;
+  top: -120px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(84, 207, 255, 0.08),
+      transparent 70%
+    );
+}
+
+.progress-final-card > div:first-child {
+  position: relative;
+
+  z-index: 2;
+
+  min-width: 0;
 }
 
 .progress-final-card h2 {
@@ -1287,6 +1683,7 @@
 
   font-size: 25px;
   line-height: 1.3;
+
   letter-spacing: -0.025em;
 }
 
@@ -1295,63 +1692,120 @@
 
   margin: 0;
 
-  color: #858da2;
-
   font-size: 13px;
   line-height: 1.7;
+
+  color: #858da2;
 }
 
 .final-score {
+  position: relative;
+
+  z-index: 2;
+
   min-width: 120px;
 
   font-size: 58px;
+  line-height: 1;
+
   font-weight: 800;
 
   letter-spacing: -0.06em;
 
   color: #a99cff;
+
+  text-align: right;
 }
 
 .final-score span {
   font-size: 15px;
+
+  letter-spacing: normal;
 
   color: #6f778c;
 }
 
 
 /* =========================================================
-   RESPONSIVE
+   20. CARD COMMON EFFECT
    ========================================================= */
 
-@media (max-width: 1100px) {
+.analytics-card,
+.activity-card,
+.metric-card,
+.all-goal-item,
+.progress-final-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+
+/* =========================================================
+   21. TABLET / SMALL LAPTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
 
   .progress-page {
-    padding: 24px;
+    padding: 28px;
+  }
+
+  .progress-hero {
+    gap: 25px;
+    padding: 36px;
+  }
+
+  .life-score-orb {
+    width: 200px;
+    height: 200px;
+
+    flex-basis: 200px;
+  }
+
+  .life-score-ring {
+    width: 180px;
+    height: 180px;
+  }
+
+  .life-score-inner {
+    width: 140px;
+    height: 140px;
   }
 
   .progress-metrics {
     grid-template-columns:
-      repeat(2, 1fr);
+      repeat(2, minmax(0, 1fr));
   }
 
   .analytics-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      minmax(0, 1fr);
   }
-
 }
 
 
-@media (max-width: 800px) {
+/* =========================================================
+   22. TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .progress-page {
+    padding: 22px;
+  }
 
   .progress-hero {
-    min-height: auto;
-
     flex-direction: column;
+
     align-items: flex-start;
 
-    gap: 30px;
+    min-height: auto;
 
-    padding: 28px;
+    padding: 30px;
+  }
+
+  .progress-hero-content {
+    max-width: 100%;
   }
 
   .life-score-orb {
@@ -1359,43 +1813,165 @@
   }
 
   .activity-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
   }
 
   .two-column-section {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      1fr;
   }
 
   .progress-final-card {
     align-items: flex-start;
+
     flex-direction: column;
   }
 
+  .final-score {
+    text-align: left;
+  }
 }
 
 
-@media (max-width: 600px) {
+/* =========================================================
+   23. MOBILE LARGE
+   ========================================================= */
+
+@media (max-width: 700px) {
 
   .progress-page {
-    padding: 16px;
+    padding: 18px;
   }
 
   .progress-hero {
-    border-radius: 22px;
-    padding: 24px;
+    padding: 26px;
+
+    border-radius: 23px;
   }
 
   .progress-hero h1 {
-    font-size: 38px;
+    font-size: clamp(34px, 9vw, 48px);
   }
 
   .progress-hero p {
     font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .journey-status {
+    align-items: flex-start;
+
+    padding: 17px;
+  }
+
+  .journey-status-icon {
+    width: 46px;
+    height: 46px;
+
+    flex-basis: 46px;
+  }
+
+  .journey-status h2 {
+    font-size: 17px;
+  }
+
+  .journey-status p {
+    font-size: 12px;
+  }
+
+  .analytics-card {
+    padding: 22px;
+
+    border-radius: 19px;
+  }
+
+  .activity-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+  .growth-breakdown {
+    grid-template-columns:
+      1fr;
+  }
+
+  .distribution-chart {
+    flex-direction: column;
+
+    gap: 24px;
+  }
+
+  .distribution-legend {
+    width: 100%;
+  }
+
+  .progress-final-card {
+    padding: 25px;
+
+    border-radius: 21px;
+  }
+
+  .progress-final-card h2 {
+    font-size: 21px;
+  }
+
+  .final-score {
+    font-size: 48px;
+  }
+}
+
+
+/* =========================================================
+   24. MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .progress-page {
+    padding: 14px;
+  }
+
+  .progress-hero {
+    padding: 22px;
+
+    border-radius: 20px;
+  }
+
+  .progress-eyebrow {
+    margin-bottom: 14px;
+
+    font-size: 9px;
+  }
+
+  .progress-hero h1 {
+    font-size: 36px;
+
+    letter-spacing: -0.04em;
+  }
+
+  .progress-hero p {
+    margin-top: 15px;
+
+    font-size: 12px;
+  }
+
+  .progress-date {
+    margin-top: 17px;
+
+    font-size: 11px;
   }
 
   .life-score-orb {
-    width: 170px;
-    height: 170px;
+    width: 175px;
+    height: 175px;
+
+    flex-basis: 175px;
+  }
+
+  .life-score-orb::before {
+    width: 175px;
+    height: 175px;
   }
 
   .life-score-ring {
@@ -1413,28 +1989,42 @@
   }
 
   .journey-status {
-    align-items: flex-start;
+    gap: 12px;
   }
 
   .progress-metrics {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      1fr;
+
+    gap: 12px;
   }
 
-  .analytics-card {
-    padding: 20px;
-    border-radius: 18px;
+  .metric-card {
+    min-height: 100px;
+
+    padding: 17px;
   }
 
-  .growth-breakdown {
-    grid-template-columns: 1fr;
+  .metric-card strong {
+    font-size: 25px;
   }
 
-  .distribution-chart {
-    flex-direction: column;
+  .analytics-header {
+    gap: 12px;
+
+    margin-bottom: 20px;
   }
 
-  .distribution-legend {
-    width: 100%;
+  .analytics-header h2 {
+    font-size: 18px;
+  }
+
+  .analytics-header p {
+    font-size: 12px;
+  }
+
+  .analytics-value {
+    font-size: 24px;
   }
 
   .progress-scale {
@@ -1443,22 +2033,188 @@
 
   .goal-chart-info {
     align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  .goal-chart-info h3 {
+    font-size: 13px;
+  }
+
+  .all-goal-main {
+    gap: 12px;
+  }
+
+  .all-goal-main h3 {
+    font-size: 13px;
   }
 
   .all-goal-meta {
     flex-direction: column;
+
+    gap: 5px;
   }
 
-  .progress-final-card {
-    padding: 24px;
-  }
-
-  .progress-final-card h2 {
+  .section-title h2 {
     font-size: 21px;
   }
 
-  .final-score {
-    font-size: 45px;
+  .section-title p {
+    font-size: 12px;
   }
 
+  .activity-card {
+    padding: 19px;
+  }
+
+  .activity-card-top strong {
+    font-size: 25px;
+  }
+
+  .progress-final-card {
+    padding: 22px;
+  }
+
+  .progress-final-card h2 {
+    font-size: 20px;
+  }
+
+  .progress-final-card p {
+    font-size: 12px;
+  }
+
+  .final-score {
+    font-size: 43px;
+  }
+
+  .final-score span {
+    font-size: 13px;
+  }
+}
+
+
+/* =========================================================
+   25. VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+  .progress-page {
+    padding: 10px;
+  }
+
+  .progress-hero {
+    padding: 19px;
+  }
+
+  .progress-hero h1 {
+    font-size: 32px;
+  }
+
+  .analytics-card {
+    padding: 17px;
+  }
+
+  .journey-status {
+    padding: 14px;
+  }
+
+  .journey-status-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-basis: 42px;
+
+    font-size: 18px;
+  }
+
+  .journey-status h2 {
+    font-size: 15px;
+  }
+
+  .journey-status p {
+    font-size: 11px;
+  }
+
+  .life-score-orb {
+    transform: scale(0.94);
+  }
+
+  .distribution-ring {
+    width: 135px;
+    height: 135px;
+
+    flex-basis: 135px;
+  }
+
+  .distribution-ring::after {
+    width: 97px;
+    height: 97px;
+  }
+
+  .distribution-ring strong {
+    font-size: 27px;
+  }
+
+  .growth-breakdown {
+    gap: 9px;
+  }
+
+  .all-goal-item {
+    padding: 15px;
+  }
+}
+
+
+/* =========================================================
+   26. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .progress-page *,
+  .progress-page *::before,
+  .progress-page *::after {
+    scroll-behavior: auto !important;
+
+    transition: none !important;
+
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   27. SELECTION
+   ========================================================= */
+
+.progress-page ::selection {
+  background: rgba(139, 124, 255, 0.28);
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   28. SCROLLBAR
+   ========================================================= */
+
+.progress-page::-webkit-scrollbar {
+  width: 8px;
+}
+
+.progress-page::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.progress-page::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+
+  background:
+    rgba(139, 124, 255, 0.25);
+}
+
+.progress-page::-webkit-scrollbar-thumb:hover {
+  background:
+    rgba(139, 124, 255, 0.4);
 }

@@ -6,49 +6,89 @@ import {
   useState,
 } from "react";
 
-const STORAGE_KEY = "lifeGrowth_settings";
+/* =========================================================
+   CONSTANTS
+   ========================================================= */
+
+const STORAGE_KEY = "lifeGrowth_appSettings";
+
+/* =========================================================
+   DEFAULT SETTINGS
+   ========================================================= */
 
 const DEFAULT_SETTINGS = {
-  theme: "dark",
   language: "en",
+  theme: "dark",
 
   compactMode: false,
+
   showCompletedGoals: true,
-  dailyReminder: true,
-  achievementAlerts: true,
   autoSave: true,
+
+  dailyReminder: false,
+  achievementAlerts: true,
 };
 
-const AppSettingsContext = createContext(null);
+/* =========================================================
+   CONTEXT
+   ========================================================= */
 
-export function AppSettingsProvider({ children }) {
-  const [settings, setSettings] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+const AppSettingsContext =
+  createContext(null);
 
-      if (!saved) {
-        return DEFAULT_SETTINGS;
-      }
+/* =========================================================
+   SAFE STORAGE READ
+   ========================================================= */
 
-      const parsed = JSON.parse(saved);
-
-      return {
-        ...DEFAULT_SETTINGS,
-        ...parsed,
-      };
-    } catch (error) {
-      console.error(
-        "Failed to load LIFE GROWTH settings:",
-        error
+const readSettings = () => {
+  try {
+    const saved =
+      localStorage.getItem(
+        STORAGE_KEY
       );
 
+    if (!saved) {
       return DEFAULT_SETTINGS;
     }
-  });
 
-  /*
-   * SAVE SETTINGS
-   */
+    const parsed =
+      JSON.parse(saved);
+
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      Array.isArray(parsed)
+    ) {
+      return DEFAULT_SETTINGS;
+    }
+
+    return {
+      ...DEFAULT_SETTINGS,
+      ...parsed,
+    };
+  } catch (error) {
+    console.warn(
+      "Could not read application settings:",
+      error
+    );
+
+    return DEFAULT_SETTINGS;
+  }
+};
+
+/* =========================================================
+   PROVIDER
+   ========================================================= */
+
+export function AppSettingsProvider({
+  children,
+}) {
+  const [settings, setSettings] =
+    useState(readSettings);
+
+  /* =======================================================
+     SAVE SETTINGS
+     ======================================================= */
 
   useEffect(() => {
     try {
@@ -57,136 +97,114 @@ export function AppSettingsProvider({ children }) {
         JSON.stringify(settings)
       );
     } catch (error) {
-      console.error(
-        "Failed to save LIFE GROWTH settings:",
+      console.warn(
+        "Could not save application settings:",
         error
       );
     }
   }, [settings]);
 
-
-  /*
-   * APPLY THEME GLOBALLY
-   */
+  /* =======================================================
+     APPLY THEME
+     ======================================================= */
 
   useEffect(() => {
-    const root = document.documentElement;
+    const theme =
+      settings.theme === "light"
+        ? "light"
+        : "dark";
 
-    root.setAttribute(
-      "data-theme",
-      settings.theme
+    document.documentElement.dataset.theme =
+      theme;
+
+    document.documentElement.classList.toggle(
+      "light-theme",
+      theme === "light"
     );
 
-    root.classList.remove(
-      "theme-dark",
-      "theme-light"
+    document.documentElement.classList.toggle(
+      "dark-theme",
+      theme === "dark"
     );
 
-    root.classList.add(
-      `theme-${settings.theme}`
-    );
-
-    document.body.classList.remove(
-      "theme-dark",
-      "theme-light"
-    );
-
-    document.body.classList.add(
-      `theme-${settings.theme}`
-    );
+    document.body.dataset.theme =
+      theme;
   }, [settings.theme]);
 
-
-  /*
-   * APPLY LANGUAGE TO HTML
-   */
-
-  useEffect(() => {
-    const languageMap = {
-      en: "en",
-      om: "om",
-      am: "am",
-    };
-
-    document.documentElement.lang =
-      languageMap[settings.language] || "en";
-  }, [settings.language]);
-
-
-  /*
-   * COMPACT MODE
-   */
+  /* =======================================================
+     APPLY COMPACT MODE
+     ======================================================= */
 
   useEffect(() => {
     document.documentElement.classList.toggle(
       "compact-mode",
-      settings.compactMode
+      Boolean(settings.compactMode)
     );
   }, [settings.compactMode]);
 
+  /* =======================================================
+     UPDATE ONE SETTING
+     ======================================================= */
 
-  /*
-   * UPDATE SETTING
-   */
-
-  const updateSetting = (key, value) => {
+  const updateSetting = (
+    key,
+    value
+  ) => {
     setSettings((previous) => ({
       ...previous,
       [key]: value,
     }));
   };
 
+  /* =======================================================
+     UPDATE MULTIPLE SETTINGS
+     ======================================================= */
 
-  /*
-   * THEME
-   */
-
-  const setTheme = (theme) => {
-    updateSetting("theme", theme);
-  };
-
-
-  /*
-   * LANGUAGE
-   */
-
-  const setLanguage = (language) => {
-    if (!["en", "om", "am"].includes(language)) {
+  const updateSettings = (
+    updates
+  ) => {
+    if (
+      !updates ||
+      typeof updates !== "object" ||
+      Array.isArray(updates)
+    ) {
       return;
     }
 
-    updateSetting("language", language);
+    setSettings((previous) => ({
+      ...previous,
+      ...updates,
+    }));
   };
 
-
-  /*
-   * RESET
-   */
+  /* =======================================================
+     RESET SETTINGS
+     ======================================================= */
 
   const resetSettings = () => {
-    setSettings(DEFAULT_SETTINGS);
+    setSettings({
+      ...DEFAULT_SETTINGS,
+    });
   };
 
+  /* =======================================================
+     VALUE
+     ======================================================= */
 
   const value = useMemo(
     () => ({
       settings,
 
-      theme: settings.theme,
-
-      language: settings.language,
-
       updateSetting,
 
-      setTheme,
-
-      setLanguage,
+      updateSettings,
 
       resetSettings,
+
+      DEFAULT_SETTINGS,
     }),
     [settings]
   );
-
 
   return (
     <AppSettingsContext.Provider
@@ -197,11 +215,15 @@ export function AppSettingsProvider({ children }) {
   );
 }
 
+/* =========================================================
+   HOOK
+   ========================================================= */
 
 export function useAppSettings() {
-  const context = useContext(
-    AppSettingsContext
-  );
+  const context =
+    useContext(
+      AppSettingsContext
+    );
 
   if (!context) {
     throw new Error(
@@ -211,3 +233,5 @@ export function useAppSettings() {
 
   return context;
 }
+
+export default AppSettingsContext;

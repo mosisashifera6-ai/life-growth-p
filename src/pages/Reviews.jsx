@@ -1,227 +1,136 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-
 import { useGoals } from "../hooks/useGoals";
-import { useTasks } from "../hooks/useTasks";
-import { useHabits } from "../hooks/useHabits";
-
 import "./Reviews.css";
 
-const REVIEWS_STORAGE_KEY = "lifeGrowth_reviews";
+/* =========================================================
+   STORAGE KEYS
+========================================================= */
 
-const REVIEW_TYPES = [
-  {
-    id: "daily",
-    label: "Daily",
-    description: "Reflect on today",
-    icon: "◷",
-  },
-  {
-    id: "weekly",
-    label: "Weekly",
-    description: "Review the week",
-    icon: "▦",
-  },
-  {
-    id: "monthly",
-    label: "Monthly",
-    description: "Measure the month",
-    icon: "◫",
-  },
-];
+const DAILY_PLANNER_KEY = "lifeGrowth_dailyPlanner";
+const FINANCE_KEY = "lifeGrowth_finance_transactions";
 
-const MOODS = [
-  { value: 1, label: "Very low", icon: "☹" },
-  { value: 2, label: "Low", icon: "◔" },
-  { value: 3, label: "Okay", icon: "◐" },
-  { value: 4, label: "Good", icon: "◕" },
-  { value: 5, label: "Excellent", icon: "☺" },
-];
+/* =========================================================
+   HELPERS
+========================================================= */
 
-const ENERGIES = [
-  { value: 1, label: "Drained" },
-  { value: 2, label: "Low" },
-  { value: 3, label: "Balanced" },
-  { value: 4, label: "Strong" },
-  { value: 5, label: "Peak" },
-];
+function readStorage(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
 
-const FOCUS_LEVELS = [
-  { value: 1, label: "Distracted" },
-  { value: 2, label: "Low" },
-  { value: 3, label: "Moderate" },
-  { value: 4, label: "Focused" },
-  { value: 5, label: "Deep focus" },
-];
+    if (!saved) {
+      return fallback;
+    }
+
+    const parsed = JSON.parse(saved);
+
+    return parsed ?? fallback;
+  } catch (error) {
+    console.error(`Failed to read ${key}:`, error);
+    return fallback;
+  }
+}
+
+function safeNumber(value) {
+  const number = Number(value);
+
+  return Number.isFinite(number) ? number : 0;
+}
+
+function formatMoney(value) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "ETB",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(safeNumber(value));
+}
+
+/* =========================================================
+   REVIEWS
+========================================================= */
 
 function Reviews() {
-  // =========================================================
-  // DATA
-  // =========================================================
+  /* =======================================================
+     STATE
+  ======================================================= */
 
-  const { goals = [] } = useGoals();
-  const { tasks = [] } = useTasks();
-  const { habits = [] } = useHabits();
+  const [reviewPeriod, setReviewPeriod] = useState("week");
 
-  // =========================================================
-  // REVIEW STATE
-  // =========================================================
+  const [reflection, setReflection] = useState(() => {
+    return readStorage(
+      "lifeGrowth_reviews_reflection",
+      ""
+    );
+  });
 
-  const [reviews, setReviews] = useState([]);
+  /* =======================================================
+     GOALS
+  ======================================================= */
 
-  const [reviewType, setReviewType] = useState("weekly");
+  const goalData = useGoals();
 
-  const [mood, setMood] = useState(3);
-  const [energy, setEnergy] = useState(3);
-  const [focus, setFocus] = useState(3);
+  const goals = Array.isArray(goalData?.goals)
+    ? goalData.goals
+    : [];
 
-  const [wins, setWins] = useState("");
-  const [challenges, setChallenges] = useState("");
-  const [lessons, setLessons] = useState("");
-  const [improvements, setImprovements] = useState("");
-  const [gratitude, setGratitude] = useState("");
-  const [priorities, setPriorities] = useState("");
+  /* =======================================================
+     DAILY PLANNER DATA
+  ======================================================= */
 
-  const [editingReviewId, setEditingReviewId] =
-    useState(null);
-
-  const [search, setSearch] = useState("");
-  const [historyFilter, setHistoryFilter] =
-    useState("all");
-
-  // =========================================================
-  // LOAD REVIEWS
-  // =========================================================
-
-  useEffect(() => {
-    try {
-      const saved =
-        localStorage.getItem(
-          REVIEWS_STORAGE_KEY
-        );
-
-      if (!saved) {
-        setReviews([]);
-        return;
-      }
-
-      const parsed = JSON.parse(saved);
-
-      setReviews(
-        Array.isArray(parsed)
-          ? parsed
-          : []
-      );
-    } catch (error) {
-      console.error(
-        "Failed to load reviews:",
-        error
-      );
-
-      setReviews([]);
-    }
+  const plannerData = useMemo(() => {
+    return readStorage(
+      DAILY_PLANNER_KEY,
+      {}
+    );
   }, []);
 
-  // =========================================================
-  // SAVE REVIEWS
-  // =========================================================
+  /* =======================================================
+     FINANCE DATA
+  ======================================================= */
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        REVIEWS_STORAGE_KEY,
-        JSON.stringify(reviews)
-      );
-    } catch (error) {
-      console.error(
-        "Failed to save reviews:",
-        error
-      );
-    }
-  }, [reviews]);
+  const transactions = useMemo(() => {
+    const data = readStorage(
+      FINANCE_KEY,
+      []
+    );
 
-  // =========================================================
-  // TASK STATISTICS
-  // =========================================================
+    return Array.isArray(data) ? data : [];
+  }, []);
 
-  const taskStats = useMemo(() => {
-    const total = tasks.length;
-
-    const completed = tasks.filter(
-      (task) =>
-        task.completed === true ||
-        task.status === "Completed"
-    ).length;
-
-    const percentage =
-      total > 0
-        ? Math.round(
-            (completed / total) * 100
-          )
-        : 0;
-
-    return {
-      total,
-      completed,
-      percentage,
-    };
-  }, [tasks]);
-
-  // =========================================================
-  // HABIT STATISTICS
-  // =========================================================
-
-  const habitStats = useMemo(() => {
-    const total = habits.length;
-
-    const completed = habits.filter(
-      (habit) =>
-        habit.completed === true ||
-        habit.todayCompleted === true ||
-        habit.status === "Completed"
-    ).length;
-
-    const percentage =
-      total > 0
-        ? Math.round(
-            (completed / total) * 100
-          )
-        : 0;
-
-    return {
-      total,
-      completed,
-      percentage,
-    };
-  }, [habits]);
-
-  // =========================================================
-  // GOAL STATISTICS
-  // =========================================================
+  /* =======================================================
+     GOAL STATISTICS
+  ======================================================= */
 
   const goalStats = useMemo(() => {
     const total = goals.length;
 
     const completed = goals.filter(
       (goal) =>
-        goal.status === "Completed" ||
-        Number(goal.progress) >= 100
+        goal?.status === "Completed" ||
+        safeNumber(goal?.progress) >= 100
     ).length;
 
-    const average =
+    const active = goals.filter(
+      (goal) =>
+        goal?.status !== "Completed" &&
+        safeNumber(goal?.progress) < 100
+    ).length;
+
+    const progress =
       total > 0
         ? Math.round(
             goals.reduce(
               (sum, goal) =>
                 sum +
                 Math.min(
-                  100,
                   Math.max(
-                    0,
-                    Number(
-                      goal.progress || 0
-                    )
-                  )
+                    safeNumber(
+                      goal?.progress
+                    ),
+                    0
+                  ),
+                  100
                 ),
               0
             ) / total
@@ -231,377 +140,460 @@ function Reviews() {
     return {
       total,
       completed,
-      average,
+      active,
+      progress,
     };
   }, [goals]);
 
-  // =========================================================
-  // LIFE SCORE
-  // =========================================================
+  /* =======================================================
+     PLANNER STATISTICS
+  ======================================================= */
 
-  const lifeScore = useMemo(() => {
-    const taskScore =
-      taskStats.percentage;
+  const plannerStats = useMemo(() => {
+    let totalPlans = 0;
+    let completedPlans = 0;
 
-    const habitScore =
-      habitStats.percentage;
+    if (
+      Array.isArray(plannerData)
+    ) {
+      plannerData.forEach((day) => {
+        const plans = Array.isArray(
+          day?.plans
+        )
+          ? day.plans
+          : [];
 
+        totalPlans += plans.length;
+
+        completedPlans += plans.filter(
+          (plan) =>
+            plan?.completed === true
+        ).length;
+      });
+    } else if (
+      plannerData &&
+      typeof plannerData === "object"
+    ) {
+      Object.values(
+        plannerData
+      ).forEach((day) => {
+        const plans = Array.isArray(
+          day?.plans
+        )
+          ? day.plans
+          : [];
+
+        totalPlans += plans.length;
+
+        completedPlans += plans.filter(
+          (plan) =>
+            plan?.completed === true
+        ).length;
+      });
+    }
+
+    const completion =
+      totalPlans > 0
+        ? Math.round(
+            (completedPlans /
+              totalPlans) *
+              100
+          )
+        : 0;
+
+    return {
+      totalPlans,
+      completedPlans,
+      completion,
+    };
+  }, [plannerData]);
+
+  /* =======================================================
+     FINANCE STATISTICS
+  ======================================================= */
+
+  const financeStats = useMemo(() => {
+    let income = 0;
+    let expenses = 0;
+
+    transactions.forEach(
+      (transaction) => {
+        const amount = Math.abs(
+          safeNumber(
+            transaction?.amount
+          )
+        );
+
+        const type =
+          String(
+            transaction?.type || ""
+          ).toLowerCase();
+
+        if (type === "income") {
+          income += amount;
+        }
+
+        if (type === "expense") {
+          expenses += amount;
+        }
+      }
+    );
+
+    return {
+      income,
+      expenses,
+      balance:
+        income - expenses,
+    };
+  }, [transactions]);
+
+  /* =======================================================
+     OVERALL SCORE
+  ======================================================= */
+
+  const overallScore = useMemo(() => {
     const goalScore =
-      goalStats.average;
+      goalStats.progress;
 
-    const reflectionScore =
-      reviews.length > 0
+    const plannerScore =
+      plannerStats.completion;
+
+    const financeScore =
+      financeStats.income > 0
         ? Math.min(
-            reviews.length * 10,
+            Math.round(
+              (financeStats.balance /
+                financeStats.income) *
+                100
+            ),
             100
           )
         : 0;
 
-    return Math.round(
-      taskScore * 0.35 +
-        habitScore * 0.25 +
-        goalScore * 0.3 +
-        reflectionScore * 0.1
+    return Math.max(
+      0,
+      Math.min(
+        Math.round(
+          goalScore * 0.5 +
+          plannerScore * 0.3 +
+          financeScore * 0.2
+        ),
+        100
+      )
     );
   }, [
-    taskStats,
-    habitStats,
     goalStats,
-    reviews,
+    plannerStats,
+    financeStats,
   ]);
 
-  // =========================================================
-  // RESET FORM
-  // =========================================================
+  /* =======================================================
+     SAVE REFLECTION
+  ======================================================= */
 
-  const resetForm = () => {
-    setEditingReviewId(null);
+  const saveReflection = () => {
+    try {
+      localStorage.setItem(
+        "lifeGrowth_reviews_reflection",
+        reflection
+      );
 
-    setReviewType("weekly");
-
-    setMood(3);
-    setEnergy(3);
-    setFocus(3);
-
-    setWins("");
-    setChallenges("");
-    setLessons("");
-    setImprovements("");
-    setGratitude("");
-    setPriorities("");
-  };
-
-  // =========================================================
-  // EDIT REVIEW
-  // =========================================================
-
-  const editReview = (review) => {
-    setEditingReviewId(review.id);
-
-    setReviewType(
-      review.type || "weekly"
-    );
-
-    setMood(review.mood || 3);
-    setEnergy(review.energy || 3);
-    setFocus(review.focus || 3);
-
-    setWins(review.wins || "");
-    setChallenges(
-      review.challenges || ""
-    );
-    setLessons(review.lessons || "");
-    setImprovements(
-      review.improvements || ""
-    );
-    setGratitude(
-      review.gratitude || ""
-    );
-    setPriorities(
-      review.priorities || ""
-    );
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  // =========================================================
-  // SUBMIT
-  // =========================================================
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    const review = {
-      id:
-        editingReviewId ||
-        `${Date.now()}-${Math.random()
-          .toString(36)
-          .slice(2)}`,
-
-      type: reviewType,
-
-      mood,
-      energy,
-      focus,
-
-      wins: wins.trim(),
-      challenges: challenges.trim(),
-      lessons: lessons.trim(),
-      improvements:
-        improvements.trim(),
-      gratitude:
-        gratitude.trim(),
-      priorities:
-        priorities.trim(),
-
-      stats: {
-        tasksCompleted:
-          taskStats.completed,
-
-        tasksTotal:
-          taskStats.total,
-
-        habitsCompleted:
-          habitStats.completed,
-
-        habitsTotal:
-          habitStats.total,
-
-        goalProgress:
-          goalStats.average,
-
-        lifeScore,
-      },
-
-      date:
-        editingReviewId
-          ? reviews.find(
-              (item) =>
-                item.id ===
-                editingReviewId
-            )?.date ||
-            new Date().toISOString()
-          : new Date().toISOString(),
-
-      updatedAt:
-        new Date().toISOString(),
-    };
-
-    if (editingReviewId) {
-      setReviews((current) =>
-        current.map((item) =>
-          item.id ===
-          editingReviewId
-            ? review
-            : item
+      window.dispatchEvent(
+        new Event(
+          "reviewsDataUpdated"
         )
       );
-    } else {
-      setReviews((current) => [
-        review,
-        ...current,
-      ]);
-    }
-
-    resetForm();
-  };
-
-  // =========================================================
-  // DELETE REVIEW
-  // =========================================================
-
-  const deleteReview = (id) => {
-    const confirmed =
-      window.confirm(
-        "Delete this review permanently?"
+    } catch (error) {
+      console.error(
+        "Failed to save reflection:",
+        error
       );
-
-    if (!confirmed) return;
-
-    setReviews((current) =>
-      current.filter(
-        (review) =>
-          review.id !== id
-      )
-    );
-
-    if (editingReviewId === id) {
-      resetForm();
     }
   };
 
-  // =========================================================
-  // FILTER HISTORY
-  // =========================================================
+  /* =======================================================
+     PERIOD TEXT
+  ======================================================= */
 
-  const filteredReviews = useMemo(() => {
-    const normalizedSearch =
-      search
-        .trim()
-        .toLowerCase();
+  const periodLabel =
+    reviewPeriod === "week"
+      ? "This Week"
+      : reviewPeriod === "month"
+      ? "This Month"
+      : "This Year";
 
-    return reviews.filter(
-      (review) => {
-        const matchesType =
-          historyFilter === "all" ||
-          review.type ===
-            historyFilter;
-
-        if (!matchesType) {
-          return false;
-        }
-
-        if (!normalizedSearch) {
-          return true;
-        }
-
-        const content = [
-          review.wins,
-          review.challenges,
-          review.lessons,
-          review.improvements,
-          review.gratitude,
-          review.priorities,
-        ]
-          .join(" ")
-          .toLowerCase();
-
-        return content.includes(
-          normalizedSearch
-        );
-      }
-    );
-  }, [
-    reviews,
-    search,
-    historyFilter,
-  ]);
-
-  // =========================================================
-  // FORMAT DATE
-  // =========================================================
-
-  const formatDate = (date) => {
-    if (!date) return "";
-
-    const parsed =
-      new Date(date);
-
-    if (
-      Number.isNaN(
-        parsed.getTime()
-      )
-    ) {
-      return "";
-    }
-
-    return parsed.toLocaleDateString(
-      undefined,
-      {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      }
-    );
-  };
-
-  // =========================================================
-  // REVIEW LABEL
-  // =========================================================
-
-  const getReviewType = (type) => {
-    return (
-      REVIEW_TYPES.find(
-        (item) =>
-          item.id === type
-      ) ||
-      REVIEW_TYPES[1]
-    );
-  };
-
-  // =========================================================
-  // UI
-  // =========================================================
+  /* =======================================================
+     RENDER
+  ======================================================= */
 
   return (
     <div className="page reviews-page">
 
-      {/* =====================================================
-          HERO
-          ===================================================== */}
+      {/* ===================================================
+          HEADER
+      =================================================== */}
 
-      <section className="reviews-hero">
+      <div className="page-header">
 
-        <div className="reviews-hero-content">
-
+        <div>
           <p className="eyebrow">
             REVIEW
           </p>
 
           <h1>
-            Understand your
-            <span> progress.</span>
+            Reviews
           </h1>
 
-          <p className="reviews-hero-description">
-            Reflection turns experience into
-            insight. Review what happened,
-            understand what worked, and decide
-            what deserves your attention next.
+          <p className="dashboard-subtitle">
+            Review your progress, understand
+            your patterns, and decide what to
+            improve next.
           </p>
+        </div>
 
-          <div className="reviews-hero-actions">
+        <div className="review-period-selector">
 
-            <a
-              href="#new-review"
-              className="reviews-primary-button"
-            >
-              + Start Review
-            </a>
+          <button
+            type="button"
+            className={
+              reviewPeriod === "week"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              setReviewPeriod("week")
+            }
+          >
+            Week
+          </button>
 
-            <a
-              href="#review-history"
-              className="reviews-secondary-button"
-            >
-              View History
-            </a>
+          <button
+            type="button"
+            className={
+              reviewPeriod === "month"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              setReviewPeriod("month")
+            }
+          >
+            Month
+          </button>
+
+          <button
+            type="button"
+            className={
+              reviewPeriod === "year"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              setReviewPeriod("year")
+            }
+          >
+            Year
+          </button>
+
+        </div>
+
+      </div>
+
+      {/* ===================================================
+          REVIEW INTRO
+      =================================================== */}
+
+      <section className="dashboard-card large-card">
+
+        <div className="review-intro">
+
+          <div className="review-intro-icon">
+            ✦
+          </div>
+
+          <div>
+            <p className="eyebrow">
+              {periodLabel}
+            </p>
+
+            <h2>
+              Reflection creates direction.
+            </h2>
+
+            <p>
+              Look at what you actually did,
+              not only what you planned. Use
+              your data to make your next
+              decisions more intentional.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* ===================================================
+          OVERALL SCORE
+      =================================================== */}
+
+      <section className="dashboard-card review-score-card">
+
+        <div className="review-score-content">
+
+          <div>
+
+            <p className="eyebrow">
+              OVERALL REVIEW
+            </p>
+
+            <h2>
+              Your Growth Score
+            </h2>
+
+            <p>
+              A simple snapshot based on your
+              goals and planned activity.
+            </p>
+
+          </div>
+
+          <div className="review-score-circle">
+
+            <strong>
+              {overallScore}%
+            </strong>
+
+            <span>
+              Progress
+            </span>
 
           </div>
 
         </div>
 
+        <div className="progress-bar">
 
-        {/* LIFE SCORE */}
+          <div
+            style={{
+              width: `${overallScore}%`,
+            }}
+          />
 
-        <div className="life-score-card">
+        </div>
 
-          <div className="life-score-ring">
-            <span>
-              {lifeScore}
-            </span>
+      </section>
+
+      {/* ===================================================
+          CORE METRICS
+      =================================================== */}
+
+      <section className="reviews-stats-grid">
+
+        {/* GOALS */}
+
+        <div className="dashboard-card review-stat-card">
+
+          <div className="review-stat-icon">
+            🎯
           </div>
 
           <div>
 
             <span>
-              LIFE SCORE
+              GOALS
             </span>
 
             <strong>
-              {lifeScore >= 80
-                ? "Excellent momentum"
-                : lifeScore >= 60
-                ? "Moving forward"
-                : lifeScore >= 30
-                ? "Keep building"
-                : "Time to begin"}
+              {goalStats.progress}%
             </strong>
 
             <small>
-              Based on your current activity
+              {goalStats.completed} completed ·{" "}
+              {goalStats.active} active
+            </small>
+
+          </div>
+
+        </div>
+
+        {/* PLANS */}
+
+        <div className="dashboard-card review-stat-card">
+
+          <div className="review-stat-icon">
+            📅
+          </div>
+
+          <div>
+
+            <span>
+              PLANNER
+            </span>
+
+            <strong>
+              {plannerStats.completion}%
+            </strong>
+
+            <small>
+              {plannerStats.completedPlans} of{" "}
+              {plannerStats.totalPlans} plans
+              completed
+            </small>
+
+          </div>
+
+        </div>
+
+        {/* INCOME */}
+
+        <div className="dashboard-card review-stat-card">
+
+          <div className="review-stat-icon">
+            ↗
+          </div>
+
+          <div>
+
+            <span>
+              INCOME
+            </span>
+
+            <strong>
+              {formatMoney(
+                financeStats.income
+              )}
+            </strong>
+
+            <small>
+              Recorded income
+            </small>
+
+          </div>
+
+        </div>
+
+        {/* EXPENSE */}
+
+        <div className="dashboard-card review-stat-card">
+
+          <div className="review-stat-icon">
+            ↘
+          </div>
+
+          <div>
+
+            <span>
+              EXPENSES
+            </span>
+
+            <strong>
+              {formatMoney(
+                financeStats.expenses
+              )}
+            </strong>
+
+            <small>
+              Recorded spending
             </small>
 
           </div>
@@ -610,842 +602,134 @@ function Reviews() {
 
       </section>
 
+      {/* ===================================================
+          GOALS REVIEW
+      =================================================== */}
 
-      {/* =====================================================
-          OVERVIEW
-          ===================================================== */}
+      <section className="dashboard-card large-card">
 
-      <section className="review-overview">
-
-        <div className="review-overview-card">
-
-          <span>
-            GOAL PROGRESS
-          </span>
-
-          <strong>
-            {goalStats.average}%
-          </strong>
-
-          <div className="mini-progress">
-            <div
-              style={{
-                width:
-                  `${goalStats.average}%`,
-              }}
-            />
-          </div>
-
-          <small>
-            {goalStats.completed} of{" "}
-            {goalStats.total} completed
-          </small>
-
-        </div>
-
-
-        <div className="review-overview-card">
-
-          <span>
-            TASK COMPLETION
-          </span>
-
-          <strong>
-            {taskStats.percentage}%
-          </strong>
-
-          <div className="mini-progress">
-            <div
-              style={{
-                width:
-                  `${taskStats.percentage}%`,
-              }}
-            />
-          </div>
-
-          <small>
-            {taskStats.completed} of{" "}
-            {taskStats.total} completed
-          </small>
-
-        </div>
-
-
-        <div className="review-overview-card">
-
-          <span>
-            HABIT CONSISTENCY
-          </span>
-
-          <strong>
-            {habitStats.percentage}%
-          </strong>
-
-          <div className="mini-progress">
-            <div
-              style={{
-                width:
-                  `${habitStats.percentage}%`,
-              }}
-            />
-          </div>
-
-          <small>
-            {habitStats.completed} of{" "}
-            {habitStats.total} completed
-          </small>
-
-        </div>
-
-
-        <div className="review-overview-card">
-
-          <span>
-            REVIEWS COMPLETED
-          </span>
-
-          <strong>
-            {reviews.length}
-          </strong>
-
-          <small>
-            Reflection sessions
-          </small>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          REVIEW BUILDER
-          ===================================================== */}
-
-      <section
-        className="review-builder dashboard-card"
-        id="new-review"
-      >
-
-        <div className="review-builder-header">
+        <div className="section-header">
 
           <div>
 
             <p className="eyebrow">
-              {editingReviewId
-                ? "EDIT REFLECTION"
-                : "REFLECTION"}
+              GOALS
             </p>
 
             <h2>
-              {editingReviewId
-                ? "Update your review"
-                : "Take a moment to reflect"}
+              Goal Review
             </h2>
 
             <p>
-              Honest reflection helps you make
-              better decisions about what comes next.
+              Check whether your actions are
+              moving your important goals
+              forward.
             </p>
 
           </div>
 
-          {editingReviewId && (
-            <button
-              type="button"
-              className="review-cancel-button"
-              onClick={resetForm}
-            >
-              Cancel
-            </button>
-          )}
+          <Link
+            to="/goals"
+            className="finance-view-link"
+          >
+            Open Goals →
+          </Link>
 
         </div>
 
+        {goals.length === 0 ? (
 
-        {/* REVIEW TYPE */}
+          <div className="empty-state">
 
-        <div className="review-type-selector">
-
-          {REVIEW_TYPES.map(
-            (type) => (
-
-              <button
-                type="button"
-                key={type.id}
-                className={
-                  reviewType ===
-                  type.id
-                    ? "review-type active"
-                    : "review-type"
-                }
-                onClick={() =>
-                  setReviewType(
-                    type.id
-                  )
-                }
-              >
-
-                <span className="review-type-icon">
-                  {type.icon}
-                </span>
-
-                <span>
-
-                  <strong>
-                    {type.label}
-                  </strong>
-
-                  <small>
-                    {type.description}
-                  </small>
-
-                </span>
-
-              </button>
-
-            )
-          )}
-
-        </div>
-
-
-        <form
-          className="review-form"
-          onSubmit={handleSubmit}
-        >
-
-          {/* =================================================
-              RATINGS
-              ================================================= */}
-
-          <div className="review-ratings">
-
-            {/* MOOD */}
-
-            <div className="rating-card">
-
-              <div className="rating-header">
-
-                <span>
-                  Mood
-                </span>
-
-                <strong>
-                  {
-                    MOODS.find(
-                      (item) =>
-                        item.value ===
-                        mood
-                    )?.label
-                  }
-                </strong>
-
-              </div>
-
-              <div className="rating-options">
-
-                {MOODS.map(
-                  (item) => (
-
-                    <button
-                      type="button"
-                      key={
-                        item.value
-                      }
-                      className={
-                        mood ===
-                        item.value
-                          ? "rating-option active"
-                          : "rating-option"
-                      }
-                      onClick={() =>
-                        setMood(
-                          item.value
-                        )
-                      }
-                    >
-
-                      <span>
-                        {item.icon}
-                      </span>
-
-                      <small>
-                        {item.value}
-                      </small>
-
-                    </button>
-
-                  )
-                )}
-
-              </div>
-
-            </div>
-
-
-            {/* ENERGY */}
-
-            <div className="rating-card">
-
-              <div className="rating-header">
-
-                <span>
-                  Energy
-                </span>
-
-                <strong>
-                  {
-                    ENERGIES.find(
-                      (item) =>
-                        item.value ===
-                        energy
-                    )?.label
-                  }
-                </strong>
-
-              </div>
-
-              <div className="rating-options">
-
-                {ENERGIES.map(
-                  (item) => (
-
-                    <button
-                      type="button"
-                      key={
-                        item.value
-                      }
-                      className={
-                        energy ===
-                        item.value
-                          ? "rating-option active"
-                          : "rating-option"
-                      }
-                      onClick={() =>
-                        setEnergy(
-                          item.value
-                        )
-                      }
-                    >
-
-                      <span>
-                        {item.value}
-                      </span>
-
-                    </button>
-
-                  )
-                )}
-
-              </div>
-
-            </div>
-
-
-            {/* FOCUS */}
-
-            <div className="rating-card">
-
-              <div className="rating-header">
-
-                <span>
-                  Focus
-                </span>
-
-                <strong>
-                  {
-                    FOCUS_LEVELS.find(
-                      (item) =>
-                        item.value ===
-                        focus
-                    )?.label
-                  }
-                </strong>
-
-              </div>
-
-              <div className="rating-options">
-
-                {FOCUS_LEVELS.map(
-                  (item) => (
-
-                    <button
-                      type="button"
-                      key={
-                        item.value
-                      }
-                      className={
-                        focus ===
-                        item.value
-                          ? "rating-option active"
-                          : "rating-option"
-                      }
-                      onClick={() =>
-                        setFocus(
-                          item.value
-                        )
-                      }
-                    >
-
-                      <span>
-                        {item.value}
-                      </span>
-
-                    </button>
-
-                  )
-                )}
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-          {/* =================================================
-              REFLECTION QUESTIONS
-              ================================================= */}
-
-          <div className="reflection-grid">
-
-            <div className="reflection-field">
-
-              <label>
-                What went well?
-              </label>
-
-              <textarea
-                value={wins}
-                onChange={(event) =>
-                  setWins(
-                    event.target.value
-                  )
-                }
-                placeholder="Record your wins, progress, or moments you are proud of..."
-                rows={5}
-              />
-
-            </div>
-
-
-            <div className="reflection-field">
-
-              <label>
-                What was difficult?
-              </label>
-
-              <textarea
-                value={challenges}
-                onChange={(event) =>
-                  setChallenges(
-                    event.target.value
-                  )
-                }
-                placeholder="What blocked you, distracted you, or did not go as planned?"
-                rows={5}
-              />
-
-            </div>
-
-
-            <div className="reflection-field">
-
-              <label>
-                What did you learn?
-              </label>
-
-              <textarea
-                value={lessons}
-                onChange={(event) =>
-                  setLessons(
-                    event.target.value
-                  )
-                }
-                placeholder="Capture an important lesson or insight..."
-                rows={5}
-              />
-
-            </div>
-
-
-            <div className="reflection-field">
-
-              <label>
-                What should improve?
-              </label>
-
-              <textarea
-                value={improvements}
-                onChange={(event) =>
-                  setImprovements(
-                    event.target.value
-                  )
-                }
-                placeholder="What would you change if you could repeat this period?"
-                rows={5}
-              />
-
-            </div>
-
-
-            <div className="reflection-field">
-
-              <label>
-                What are you grateful for?
-              </label>
-
-              <textarea
-                value={gratitude}
-                onChange={(event) =>
-                  setGratitude(
-                    event.target.value
-                  )
-                }
-                placeholder="Write down something meaningful you appreciate..."
-                rows={4}
-              />
-
-            </div>
-
-
-            <div className="reflection-field">
-
-              <label>
-                What comes next?
-              </label>
-
-              <textarea
-                value={priorities}
-                onChange={(event) =>
-                  setPriorities(
-                    event.target.value
-                  )
-                }
-                placeholder="Choose the most important priorities for the next period..."
-                rows={4}
-              />
-
-            </div>
-
-          </div>
-
-
-          {/* =================================================
-              SNAPSHOT
-              ================================================= */}
-
-          <div className="review-snapshot">
-
-            <div>
-
-              <span>
-                CURRENT SNAPSHOT
-              </span>
-
-              <strong>
-                {lifeScore}% life momentum
-              </strong>
-
-            </div>
-
-            <div className="snapshot-items">
-
-              <span>
-                ✓ {taskStats.completed} tasks
-              </span>
-
-              <span>
-                ✓ {habitStats.completed} habits
-              </span>
-
-              <span>
-                ◈ {goalStats.average}% goals
-              </span>
-
-            </div>
-
-          </div>
-
-
-          <div className="review-form-actions">
-
-            <button
-              type="submit"
-              className="reviews-primary-button"
-            >
-              {editingReviewId
-                ? "Save Review"
-                : "Complete Review"}
-            </button>
-
-            {editingReviewId && (
-              <button
-                type="button"
-                className="reviews-secondary-button"
-                onClick={resetForm}
-              >
-                Cancel
-              </button>
-            )}
-
-          </div>
-
-        </form>
-
-      </section>
-
-
-      {/* =====================================================
-          HISTORY
-          ===================================================== */}
-
-      <section
-        className="review-history dashboard-card"
-        id="review-history"
-      >
-
-        <div className="review-history-header">
-
-          <div>
-
-            <p className="eyebrow">
-              REFLECTION HISTORY
-            </p>
-
-            <h2>
-              Your Reviews
-            </h2>
-
-            <p>
-              Look back and identify patterns in
-              your growth.
-            </p>
-
-          </div>
-
-          <span className="review-history-count">
-            {reviews.length}{" "}
-            {reviews.length === 1
-              ? "review"
-              : "reviews"}
-          </span>
-
-        </div>
-
-
-        {/* FILTER */}
-
-        <div className="review-history-controls">
-
-          <div className="review-search">
-
-            <span>
-              ⌕
-            </span>
-
-            <input
-              type="text"
-              value={search}
-              onChange={(event) =>
-                setSearch(
-                  event.target.value
-                )
-              }
-              placeholder="Search your reflections..."
-            />
-
-          </div>
-
-
-          <div className="review-filters">
-
-            {[
-              "all",
-              "daily",
-              "weekly",
-              "monthly",
-            ].map((filter) => (
-
-              <button
-                type="button"
-                key={filter}
-                className={
-                  historyFilter ===
-                  filter
-                    ? "active"
-                    : ""
-                }
-                onClick={() =>
-                  setHistoryFilter(
-                    filter
-                  )
-                }
-              >
-                {filter === "all"
-                  ? "All"
-                  : filter
-                      .charAt(0)
-                      .toUpperCase() +
-                    filter.slice(1)}
-              </button>
-
-            ))}
-
-          </div>
-
-        </div>
-
-
-        {/* HISTORY LIST */}
-
-        {filteredReviews.length === 0 ? (
-
-          <div className="reviews-empty">
-
-            <div className="reviews-empty-icon">
-              ◫
+            <div className="empty-state-icon">
+              🎯
             </div>
 
             <h3>
-              No reflections yet
+              No goals yet
             </h3>
 
             <p>
-              Your review history will appear
-              here after you complete your first
-              reflection.
+              Create goals before reviewing
+              your long-term progress.
             </p>
 
-            <a
-              href="#new-review"
-              className="reviews-primary-button"
+            <Link
+              to="/goals"
+              className="primary-button"
             >
-              Start Your First Review
-            </a>
+              Create Goal
+            </Link>
 
           </div>
 
         ) : (
 
-          <div className="review-history-list">
+          <div className="review-goals-list">
 
-            {filteredReviews.map(
-              (review) => {
+            {goals
+              .slice(0, 5)
+              .map((goal, index) => {
 
-                const type =
-                  getReviewType(
-                    review.type
+                const progress =
+                  Math.min(
+                    Math.max(
+                      safeNumber(
+                        goal?.progress
+                      ),
+                      0
+                    ),
+                    100
                   );
 
                 return (
 
-                  <article
-                    className="review-history-item"
-                    key={review.id}
+                  <div
+                    className="review-goal-row"
+                    key={
+                      goal?.id ||
+                      `${goal?.title || "goal"}-${index}`
+                    }
                   >
 
-                    <div className="review-history-icon">
-                      {type.icon}
+                    <div>
+
+                      <h3>
+                        {goal?.title ||
+                          goal?.name ||
+                          "Untitled Goal"}
+                      </h3>
+
+                      <span>
+                        {goal?.status ||
+                          "Active"}
+                      </span>
+
                     </div>
 
+                    <div className="review-goal-progress">
 
-                    <div className="review-history-content">
+                      <div className="progress-bar">
 
-                      <div className="review-history-title">
-
-                        <div>
-
-                          <span className="review-type-badge">
-                            {type.label}
-                          </span>
-
-                          <h3>
-                            {type.label} Reflection
-                          </h3>
-
-                        </div>
-
-                        <time>
-                          {formatDate(
-                            review.date
-                          )}
-                        </time>
+                        <div
+                          style={{
+                            width:
+                              `${progress}%`,
+                          }}
+                        />
 
                       </div>
 
-
-                      <div className="review-history-metrics">
-
-                        <span>
-                          Mood{" "}
-                          {review.mood}/5
-                        </span>
-
-                        <span>
-                          Energy{" "}
-                          {review.energy}/5
-                        </span>
-
-                        <span>
-                          Focus{" "}
-                          {review.focus}/5
-                        </span>
-
-                        <span>
-                          Life{" "}
-                          {review.stats
-                            ?.lifeScore ??
-                            0}%
-                        </span>
-
-                      </div>
-
-
-                      {review.wins && (
-                        <p>
-                          <strong>
-                            Win:
-                          </strong>{" "}
-                          {review.wins}
-                        </p>
-                      )}
+                      <strong>
+                        {progress}%
+                      </strong>
 
                     </div>
 
-
-                    <div className="review-history-actions">
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          editReview(
-                            review
-                          )
-                        }
-                      >
-                        Edit
-                      </button>
-
-                      <button
-                        type="button"
-                        className="danger"
-                        onClick={() =>
-                          deleteReview(
-                            review.id
-                          )
-                        }
-                      >
-                        Delete
-                      </button>
-
-                    </div>
-
-                  </article>
+                  </div>
 
                 );
-              }
-            )}
+              })}
 
           </div>
 
@@ -1453,36 +737,261 @@ function Reviews() {
 
       </section>
 
+      {/* ===================================================
+          FINANCE REVIEW
+      =================================================== */}
 
-      {/* =====================================================
-          GUIDANCE
-          ===================================================== */}
+      <section className="dashboard-card large-card">
 
-      <section className="review-guidance">
+        <div className="section-header">
 
-        <div className="guidance-icon">
-          ✦
+          <div>
+
+            <p className="eyebrow">
+              FINANCE
+            </p>
+
+            <h2>
+              Financial Review
+            </h2>
+
+            <p>
+              Review your recorded money flow
+              and current balance.
+            </p>
+
+          </div>
+
+          <Link
+            to="/finance"
+            className="finance-view-link"
+          >
+            Open Finance →
+          </Link>
+
+        </div>
+
+        <div className="review-finance-grid">
+
+          <div className="review-finance-item">
+
+            <span>
+              INCOME
+            </span>
+
+            <strong className="money-income">
+              +{formatMoney(
+                financeStats.income
+              )}
+            </strong>
+
+          </div>
+
+          <div className="review-finance-item">
+
+            <span>
+              EXPENSES
+            </span>
+
+            <strong className="money-expense">
+              -{formatMoney(
+                financeStats.expenses
+              )}
+            </strong>
+
+          </div>
+
+          <div className="review-finance-item">
+
+            <span>
+              BALANCE
+            </span>
+
+            <strong>
+              {formatMoney(
+                financeStats.balance
+              )}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* ===================================================
+          PLANNER REVIEW
+      =================================================== */}
+
+      <section className="dashboard-card large-card">
+
+        <div className="section-header">
+
+          <div>
+
+            <p className="eyebrow">
+              EXECUTION
+            </p>
+
+            <h2>
+              Planner Review
+            </h2>
+
+            <p>
+              Compare what you planned with
+              what you completed.
+            </p>
+
+          </div>
+
+          <Link
+            to="/daily-planner"
+            className="finance-view-link"
+          >
+            Open Planner →
+          </Link>
+
+        </div>
+
+        <div className="review-planner-summary">
+
+          <div className="review-planner-number">
+
+            <strong>
+              {plannerStats.completedPlans}
+            </strong>
+
+            <span>
+              Completed Plans
+            </span>
+
+          </div>
+
+          <div className="review-planner-number">
+
+            <strong>
+              {plannerStats.totalPlans}
+            </strong>
+
+            <span>
+              Total Plans
+            </span>
+
+          </div>
+
+          <div className="review-planner-number">
+
+            <strong>
+              {plannerStats.completion}%
+            </strong>
+
+            <span>
+              Completion Rate
+            </span>
+
+          </div>
+
+        </div>
+
+        <div className="progress-bar">
+
+          <div
+            style={{
+              width:
+                `${plannerStats.completion}%`,
+            }}
+          />
+
+        </div>
+
+      </section>
+
+      {/* ===================================================
+          REFLECTION
+      =================================================== */}
+
+      <section className="dashboard-card large-card">
+
+        <div className="section-header">
+
+          <div>
+
+            <p className="eyebrow">
+              REFLECTION
+            </p>
+
+            <h2>
+              Personal Reflection
+            </h2>
+
+            <p>
+              Write down what you learned from
+              this period.
+            </p>
+
+          </div>
+
+        </div>
+
+        <textarea
+          className="review-reflection-input"
+          rows={8}
+          value={reflection}
+          onChange={(event) =>
+            setReflection(
+              event.target.value
+            )
+          }
+          placeholder="What went well? What did not go well? What should you change next?"
+        />
+
+        <div className="review-reflection-actions">
+
+          <button
+            type="button"
+            className="primary-button"
+            onClick={saveReflection}
+          >
+            Save Reflection
+          </button>
+
+        </div>
+
+      </section>
+
+      {/* ===================================================
+          NEXT ACTION
+      =================================================== */}
+
+      <section className="dashboard-card review-next-action">
+
+        <div className="review-next-icon">
+          →
         </div>
 
         <div>
 
           <p className="eyebrow">
-            REMEMBER
+            NEXT STEP
           </p>
 
           <h2>
-            Progress is easier to understand
-            when you stop and look back.
+            Turn the review into action.
           </h2>
 
           <p>
-            Do not use reviews to judge yourself.
-            Use them to discover patterns, adjust
-            your strategy, and make the next step
-            clearer.
+            Choose one important improvement
+            and add it to your goals or planner.
           </p>
 
         </div>
+
+        <Link
+          to="/goals"
+          className="primary-button"
+        >
+          Improve Something →
+        </Link>
 
       </section>
 

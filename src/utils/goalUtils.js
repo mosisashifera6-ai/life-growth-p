@@ -1,71 +1,172 @@
-// =========================================
+// =========================================================
 // GOAL STATISTICS
-// =========================================
+// SINGLE SOURCE OF TRUTH
+// =========================================================
 
-export function getGoalStats(goals = []) {
+function clampProgress(value) {
+  const number = Number(value);
 
-  const total = goals.length;
+  if (!Number.isFinite(number)) {
+    return 0;
+  }
 
-  const completed = goals.filter(
-    (goal) =>
-      goal.status === "Completed" ||
-      Number(goal.progress) >= 100
-  ).length;
+  return Math.min(
+    100,
+    Math.max(0, Math.round(number))
+  );
+}
 
-  const active = goals.filter(
-    (goal) =>
-      goal.status !== "Completed" &&
-      Number(goal.progress) < 100
-  ).length;
+// =========================================================
+// GET EFFECTIVE GOAL PROGRESS
+// =========================================================
 
-  const averageProgress =
-    total === 0
-      ? 0
-      : Math.round(
-          goals.reduce(
-            (sum, goal) =>
-              sum +
-              Math.min(
-                100,
-                Math.max(
-                  0,
-                  Number(goal.progress) || 0
-                )
-              ),
-            0
-          ) / total
+export function getGoalProgress(goal) {
+  if (!goal || typeof goal !== "object") {
+    return 0;
+  }
+
+  const milestones = Array.isArray(
+    goal.milestones
+  )
+    ? goal.milestones
+    : [];
+
+  /*
+   * If milestones exist,
+   * milestone completion is the source of truth.
+   */
+  if (milestones.length > 0) {
+    const completedMilestones =
+      milestones.filter(
+        (milestone) =>
+          milestone &&
+          milestone.completed === true
+      ).length;
+
+    return clampProgress(
+      (completedMilestones /
+        milestones.length) *
+        100
+    );
+  }
+
+  /*
+   * If there are no milestones,
+   * use manual progress.
+   */
+  return clampProgress(
+    goal.progress
+  );
+}
+
+// =========================================================
+// GET GOAL STATUS
+// =========================================================
+
+export function getGoalStatus(goal) {
+  const progress =
+    getGoalProgress(goal);
+
+  return progress >= 100
+    ? "Completed"
+    : "Active";
+}
+
+// =========================================================
+// GET MILESTONE STATS
+// =========================================================
+
+export function getMilestoneStats(
+  goal
+) {
+  const milestones =
+    Array.isArray(
+      goal?.milestones
+    )
+      ? goal.milestones
+      : [];
+
+  const total =
+    milestones.length;
+
+  const completed =
+    milestones.filter(
+      (milestone) =>
+        milestone &&
+        milestone.completed === true
+    ).length;
+
+  const progress =
+    total > 0
+      ? clampProgress(
+          (completed / total) * 100
+        )
+      : clampProgress(
+          goal?.progress
         );
 
   return {
     total,
     completed,
-    active,
-    averageProgress,
+    remaining: Math.max(
+      0,
+      total - completed
+    ),
+    progress,
   };
 }
 
+// =========================================================
+// GET GOAL STATS
+// =========================================================
 
-// =========================================
-// MILESTONE PROGRESS
-// =========================================
-
-export function getMilestoneProgress(
-  milestones = []
+export function getGoalStats(
+  goals = []
 ) {
+  const safeGoals =
+    Array.isArray(goals)
+      ? goals.filter(
+          (goal) =>
+            goal &&
+            typeof goal === "object"
+        )
+      : [];
 
-  if (milestones.length === 0) {
-    return 0;
-  }
+  const total =
+    safeGoals.length;
 
-  const completedMilestones =
-    milestones.filter(
-      (milestone) =>
-        milestone.completed
+  const completed =
+    safeGoals.filter(
+      (goal) =>
+        getGoalStatus(goal) ===
+        "Completed"
     ).length;
 
-  return Math.round(
-    (completedMilestones /
-      milestones.length) *
-      100
-  );
+  const active =
+    Math.max(
+      0,
+      total - completed
+    );
+
+  const totalProgress =
+    safeGoals.reduce(
+      (sum, goal) =>
+        sum +
+        getGoalProgress(goal),
+      0
+    );
+
+  const average =
+    total > 0
+      ? clampProgress(
+          totalProgress / total
+        )
+      : 0;
+
+  return {
+    total,
+    active,
+    completed,
+    average,
+  };
 }

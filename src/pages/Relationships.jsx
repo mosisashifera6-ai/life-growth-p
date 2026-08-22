@@ -1,22 +1,81 @@
 import { useMemo, useState } from "react";
 
 import "./Relationships.css";
+import { useLanguage } from "../context/LanguageContext";
 
 const STORAGE_KEY = "lifeGrowth_relationships";
 
+/* =========================================================
+   RELATIONSHIP TYPES
+   ========================================================= */
+
 const RELATIONSHIP_TYPES = [
-  "Family",
-  "Friend",
-  "Partner",
-  "Mentor",
-  "Colleague",
-  "Other",
+  {
+    value: "Family",
+    key: "relationships.types.family",
+    fallback: "Family",
+    emoji: "👨‍👩‍👧‍👦",
+  },
+  {
+    value: "Friend",
+    key: "relationships.types.friend",
+    fallback: "Friend",
+    emoji: "🤝",
+  },
+  {
+    value: "Partner",
+    key: "relationships.types.partner",
+    fallback: "Partner",
+    emoji: "❤️",
+  },
+  {
+    value: "Mentor",
+    key: "relationships.types.mentor",
+    fallback: "Mentor",
+    emoji: "🧭",
+  },
+  {
+    value: "Colleague",
+    key: "relationships.types.colleague",
+    fallback: "Colleague",
+    emoji: "💼",
+  },
+  {
+    value: "Other",
+    key: "relationships.types.other",
+    fallback: "Other",
+    emoji: "👤",
+  },
 ];
 
+/* =========================================================
+   COMPONENT
+   ========================================================= */
+
 function Relationships() {
-  // =====================================================
-  // LOAD FROM LOCAL STORAGE
-  // =====================================================
+  const { t } = useLanguage();
+
+  /* =======================================================
+     TRANSLATION HELPER
+     ======================================================= */
+
+  const translate = (key, fallback = "") => {
+    try {
+      const result = t(key);
+
+      if (!result || result === key) {
+        return fallback;
+      }
+
+      return result;
+    } catch {
+      return fallback;
+    }
+  };
+
+  /* =======================================================
+     LOAD RELATIONSHIPS
+     ======================================================= */
 
   const [relationships, setRelationships] = useState(() => {
     try {
@@ -39,42 +98,49 @@ function Relationships() {
     }
   });
 
-  // =====================================================
-  // FORM STATE
-  // =====================================================
+  /* =======================================================
+     FORM STATE
+     ======================================================= */
 
   const [name, setName] = useState("");
   const [type, setType] = useState("Family");
   const [notes, setNotes] = useState("");
 
-  // =====================================================
-  // EDIT STATE
-  // =====================================================
+  /* =======================================================
+     EDIT STATE
+     ======================================================= */
 
   const [editingId, setEditingId] = useState(null);
 
-  // =====================================================
-  // SEARCH
-  // =====================================================
+  /* =======================================================
+     SEARCH
+     ======================================================= */
 
   const [search, setSearch] = useState("");
 
-  // =====================================================
-  // SAVE
-  // =====================================================
+  /* =======================================================
+     SAVE
+     ======================================================= */
 
   const saveRelationships = (newRelationships) => {
     setRelationships(newRelationships);
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(newRelationships)
-    );
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(newRelationships)
+      );
+    } catch (error) {
+      console.error(
+        "Failed to save relationships:",
+        error
+      );
+    }
   };
 
-  // =====================================================
-  // RESET FORM
-  // =====================================================
+  /* =======================================================
+     RESET
+     ======================================================= */
 
   const resetForm = () => {
     setName("");
@@ -83,9 +149,49 @@ function Relationships() {
     setEditingId(null);
   };
 
-  // =====================================================
-  // ADD / UPDATE
-  // =====================================================
+  /* =======================================================
+     TYPE HELPERS
+     ======================================================= */
+
+  const getTypeObject = (typeValue) => {
+    return (
+      RELATIONSHIP_TYPES.find(
+        (item) => item.value === typeValue
+      ) || RELATIONSHIP_TYPES[0]
+    );
+  };
+
+  const getTypeLabel = (typeValue) => {
+    const typeObject = getTypeObject(typeValue);
+
+    return translate(
+      typeObject.key,
+      typeObject.fallback
+    );
+  };
+
+  const getTypeEmoji = (typeValue) => {
+    return getTypeObject(typeValue)?.emoji || "👤";
+  };
+
+  /* =======================================================
+     INITIAL
+     ======================================================= */
+
+  const getInitial = (personName) => {
+    if (!personName) {
+      return "?";
+    }
+
+    return personName
+      .trim()
+      .charAt(0)
+      .toUpperCase();
+  };
+
+  /* =======================================================
+     SUBMIT
+     ======================================================= */
 
   const handleSubmit = () => {
     const cleanName = name.trim();
@@ -95,7 +201,8 @@ function Relationships() {
       return;
     }
 
-    // UPDATE
+    /* UPDATE */
+
     if (editingId !== null) {
       const updatedRelationships =
         relationships.map((person) =>
@@ -105,7 +212,8 @@ function Relationships() {
                 name: cleanName,
                 type,
                 notes: cleanNotes,
-                updatedAt: new Date().toISOString(),
+                updatedAt:
+                  new Date().toISOString(),
               }
             : person
         );
@@ -116,13 +224,22 @@ function Relationships() {
       return;
     }
 
-    // CREATE
+    /* CREATE */
+
     const newRelationship = {
-      id: Date.now(),
+      id:
+        typeof crypto !== "undefined" &&
+        crypto.randomUUID
+          ? crypto.randomUUID()
+          : Date.now(),
+
       name: cleanName,
       type,
       notes: cleanNotes,
-      createdAt: new Date().toISOString(),
+
+      createdAt:
+        new Date().toISOString(),
+
       updatedAt: null,
     };
 
@@ -134,13 +251,13 @@ function Relationships() {
     resetForm();
   };
 
-  // =====================================================
-  // EDIT
-  // =====================================================
+  /* =======================================================
+     EDIT
+     ======================================================= */
 
   const handleEdit = (person) => {
     setEditingId(person.id);
-    setName(person.name);
+    setName(person.name || "");
     setType(person.type || "Family");
     setNotes(person.notes || "");
 
@@ -150,13 +267,16 @@ function Relationships() {
     });
   };
 
-  // =====================================================
-  // DELETE
-  // =====================================================
+  /* =======================================================
+     DELETE
+     ======================================================= */
 
   const handleDelete = (id) => {
     const confirmed = window.confirm(
-      "Are you sure you want to delete this relationship?"
+      translate(
+        "relationships.deleteConfirm",
+        "Are you sure you want to delete this relationship?"
+      )
     );
 
     if (!confirmed) {
@@ -175,9 +295,9 @@ function Relationships() {
     }
   };
 
-  // =====================================================
-  // SEARCH
-  // =====================================================
+  /* =======================================================
+     SEARCH
+     ======================================================= */
 
   const filteredRelationships = useMemo(() => {
     const cleanSearch = search
@@ -189,160 +309,322 @@ function Relationships() {
     }
 
     return relationships.filter((person) => {
+      const nameMatch = String(
+        person.name || ""
+      )
+        .toLowerCase()
+        .includes(cleanSearch);
+
+      const typeMatch = String(
+        person.type || ""
+      )
+        .toLowerCase()
+        .includes(cleanSearch);
+
+      const translatedTypeMatch =
+        getTypeLabel(person.type)
+          .toLowerCase()
+          .includes(cleanSearch);
+
+      const notesMatch = String(
+        person.notes || ""
+      )
+        .toLowerCase()
+        .includes(cleanSearch);
+
       return (
-        person.name
-          ?.toLowerCase()
-          .includes(cleanSearch) ||
-        person.type
-          ?.toLowerCase()
-          .includes(cleanSearch) ||
-        person.notes
-          ?.toLowerCase()
-          .includes(cleanSearch)
+        nameMatch ||
+        typeMatch ||
+        translatedTypeMatch ||
+        notesMatch
       );
     });
   }, [relationships, search]);
 
-  // =====================================================
-  // STATISTICS
-  // =====================================================
+  /* =======================================================
+     STATISTICS
+     ======================================================= */
 
   const totalRelationships =
     relationships.length;
 
-  const familyCount = relationships.filter(
-    (person) => person.type === "Family"
-  ).length;
+  const familyCount =
+    relationships.filter(
+      (person) =>
+        person.type === "Family"
+    ).length;
 
-  const friendsCount = relationships.filter(
-    (person) => person.type === "Friend"
-  ).length;
+  const friendsCount =
+    relationships.filter(
+      (person) =>
+        person.type === "Friend"
+    ).length;
 
-  const mentorsCount = relationships.filter(
-    (person) => person.type === "Mentor"
-  ).length;
+  const mentorsCount =
+    relationships.filter(
+      (person) =>
+        person.type === "Mentor"
+    ).length;
 
-  // =====================================================
-  // UI
-  // =====================================================
+  /* =======================================================
+     UI
+     ======================================================= */
 
   return (
     <div className="page relationships-page">
 
-      {/* HEADER */}
+      {/* ===================================================
+          HERO
+          =================================================== */}
 
-      <div className="page-header">
+      <section className="relationships-hero">
 
-        <p className="eyebrow">
-          GROW
-        </p>
+        <div className="relationships-hero-content">
 
-        <h1>
-          Relationships
-        </h1>
-
-        <p className="dashboard-subtitle">
-          Build meaningful relationships and stay
-          connected with the people who matter.
-        </p>
-
-      </div>
-
-
-      {/* STATISTICS */}
-
-      <div className="dashboard-grid">
-
-        <div className="dashboard-card">
-
-          <span>
-            Total People
-          </span>
-
-          <h2>
-            {totalRelationships}
-          </h2>
-
-          <p>
-            People in your network
-          </p>
-
-        </div>
-
-
-        <div className="dashboard-card">
-
-          <span>
-            Family
-          </span>
-
-          <h2>
-            {familyCount}
-          </h2>
-
-          <p>
-            Family relationships
-          </p>
-
-        </div>
-
-
-        <div className="dashboard-card">
-
-          <span>
-            Friends
-          </span>
-
-          <h2>
-            {friendsCount}
-          </h2>
-
-          <p>
-            Friends
-          </p>
-
-        </div>
-
-
-        <div className="dashboard-card">
-
-          <span>
-            Mentors
-          </span>
-
-          <h2>
-            {mentorsCount}
-          </h2>
-
-          <p>
-            Mentors and guides
-          </p>
-
-        </div>
-
-      </div>
-
-
-      {/* FORM */}
-
-      <div className="dashboard-card large-card">
-
-        <div className="section-header">
+          <div className="relationships-hero-icon">
+            🤝
+          </div>
 
           <div>
 
-            <p className="eyebrow">
-              {editingId !== null
-                ? "EDIT RELATIONSHIP"
-                : "NEW RELATIONSHIP"}
+            <div className="relationships-eyebrow">
+
+              <span className="relationships-eyebrow-dot" />
+
+              {translate(
+                "relationships.kicker",
+                "CONNECTION & GROWTH"
+              )}
+
+            </div>
+
+            <h1>
+              {translate(
+                "relationships.title",
+                "Relationships"
+              )}
+            </h1>
+
+            <p>
+              {translate(
+                "relationships.subtitle",
+                "Build meaningful relationships and stay connected with the people who matter."
+              )}
             </p>
+
+          </div>
+
+        </div>
+
+        <div className="relationships-hero-decoration">
+          <span />
+          <span />
+          <span />
+        </div>
+
+      </section>
+
+
+      {/* ===================================================
+          STATISTICS
+          =================================================== */}
+
+      <section
+        className="relationships-stats"
+        aria-label={translate(
+          "relationships.stats.ariaLabel",
+          "Relationship statistics"
+        )}
+      >
+
+        {/* TOTAL */}
+
+        <div className="relationship-stat-card">
+
+          <div className="relationship-stat-icon">
+            👥
+          </div>
+
+          <div className="relationship-stat-content">
+
+            <span>
+              {translate(
+                "relationships.stats.total",
+                "Total People"
+              )}
+            </span>
+
+            <strong>
+              {totalRelationships}
+            </strong>
+
+            <small>
+              {translate(
+                "relationships.stats.totalDescription",
+                "People in your network"
+              )}
+            </small>
+
+          </div>
+
+        </div>
+
+
+        {/* FAMILY */}
+
+        <div className="relationship-stat-card">
+
+          <div className="relationship-stat-icon family-icon">
+            👨‍👩‍👧‍👦
+          </div>
+
+          <div className="relationship-stat-content">
+
+            <span>
+              {translate(
+                "relationships.stats.family",
+                "Family"
+              )}
+            </span>
+
+            <strong>
+              {familyCount}
+            </strong>
+
+            <small>
+              {translate(
+                "relationships.stats.familyDescription",
+                "Family relationships"
+              )}
+            </small>
+
+          </div>
+
+        </div>
+
+
+        {/* FRIENDS */}
+
+        <div className="relationship-stat-card">
+
+          <div className="relationship-stat-icon friend-icon">
+            🤝
+          </div>
+
+          <div className="relationship-stat-content">
+
+            <span>
+              {translate(
+                "relationships.stats.friends",
+                "Friends"
+              )}
+            </span>
+
+            <strong>
+              {friendsCount}
+            </strong>
+
+            <small>
+              {translate(
+                "relationships.stats.friendsDescription",
+                "Friends in your life"
+              )}
+            </small>
+
+          </div>
+
+        </div>
+
+
+        {/* MENTORS */}
+
+        <div className="relationship-stat-card">
+
+          <div className="relationship-stat-icon mentor-icon">
+            🧭
+          </div>
+
+          <div className="relationship-stat-content">
+
+            <span>
+              {translate(
+                "relationships.stats.mentors",
+                "Mentors"
+              )}
+            </span>
+
+            <strong>
+              {mentorsCount}
+            </strong>
+
+            <small>
+              {translate(
+                "relationships.stats.mentorsDescription",
+                "Mentors and guides"
+              )}
+            </small>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* ===================================================
+          FORM
+          =================================================== */}
+
+      <section className="relationships-editor-card">
+
+        <div className="relationships-section-heading">
+
+          <div>
+
+            <div className="relationships-section-label">
+
+              <span />
+
+              {editingId !== null
+                ? translate(
+                    "relationships.editRelationship",
+                    "EDIT RELATIONSHIP"
+                  )
+                : translate(
+                    "relationships.newRelationship",
+                    "NEW RELATIONSHIP"
+                  )}
+
+            </div>
 
             <h2>
               {editingId !== null
-                ? "Edit relationship"
-                : "Add someone important"}
+                ? translate(
+                    "relationships.editTitle",
+                    "Edit relationship"
+                  )
+                : translate(
+                    "relationships.addTitle",
+                    "Add someone important"
+                  )}
             </h2>
 
+            <p>
+              {editingId !== null
+                ? translate(
+                    "relationships.editDescription",
+                    "Update this person's information and save your changes."
+                  )
+                : translate(
+                    "relationships.addDescription",
+                    "Keep track of the people who support, inspire, and matter to you."
+                  )}
+            </p>
+
+          </div>
+
+          <div className="relationships-editor-badge">
+            ✦
           </div>
 
         </div>
@@ -350,91 +632,168 @@ function Relationships() {
 
         <div className="relationship-form">
 
-          <div className="form-group">
+          {/* NAME */}
 
-            <label>
-              Name
+          <div className="relationship-form-group">
+
+            <label htmlFor="relationship-name">
+              {translate(
+                "relationships.form.name",
+                "Name"
+              )}
             </label>
 
             <input
+              id="relationship-name"
               type="text"
               value={name}
               onChange={(event) =>
-                setName(event.target.value)
+                setName(
+                  event.target.value
+                )
               }
-              placeholder="Example: John"
+              placeholder={translate(
+                "relationships.form.namePlaceholder",
+                "Example: John"
+              )}
+              autoComplete="off"
+              maxLength={100}
             />
 
           </div>
 
 
-          <div className="form-group">
+          {/* RELATIONSHIP TYPE */}
 
-            <label>
-              Relationship
+          <div className="relationship-form-group">
+
+            <label htmlFor="relationship-type">
+              {translate(
+                "relationships.form.type",
+                "Relationship"
+              )}
             </label>
 
-            <select
-              value={type}
-              onChange={(event) =>
-                setType(event.target.value)
-              }
-            >
+            <div className="relationship-select-wrapper">
 
-              {RELATIONSHIP_TYPES.map(
-                (relationshipType) => (
-                  <option
-                    key={relationshipType}
-                    value={relationshipType}
-                  >
-                    {relationshipType}
-                  </option>
-                )
-              )}
+              <span className="relationship-select-icon">
+                {getTypeEmoji(type)}
+              </span>
 
-            </select>
+              <select
+                id="relationship-type"
+                value={type}
+                onChange={(event) =>
+                  setType(
+                    event.target.value
+                  )
+                }
+              >
+
+                {RELATIONSHIP_TYPES.map(
+                  (relationshipType) => (
+                    <option
+                      key={
+                        relationshipType.value
+                      }
+                      value={
+                        relationshipType.value
+                      }
+                    >
+                      {relationshipType.emoji}{" "}
+                      {translate(
+                        relationshipType.key,
+                        relationshipType.fallback
+                      )}
+                    </option>
+                  )
+                )}
+
+              </select>
+
+            </div>
 
           </div>
 
 
-          <div className="form-group">
+          {/* NOTES */}
 
-            <label>
-              Notes
-            </label>
+          <div className="relationship-form-group">
+
+            <div className="relationship-label-row">
+
+              <label htmlFor="relationship-notes">
+                {translate(
+                  "relationships.form.notes",
+                  "Notes"
+                )}
+              </label>
+
+              <span>
+                {notes.length}/500
+              </span>
+
+            </div>
 
             <textarea
+              id="relationship-notes"
               value={notes}
               onChange={(event) =>
-                setNotes(event.target.value)
+                setNotes(
+                  event.target.value
+                )
               }
-              placeholder="Important things to remember about this person..."
-              rows="5"
+              placeholder={translate(
+                "relationships.form.notesPlaceholder",
+                "Important things to remember about this person..."
+              )}
+              rows={5}
+              maxLength={500}
             />
 
           </div>
 
+
+          {/* ACTIONS */}
 
           <div className="relationship-form-actions">
 
             <button
               type="button"
-              className="primary-button"
+              className="relationship-primary-button"
               onClick={handleSubmit}
+              disabled={!name.trim()}
             >
+
+              <span>
+                {editingId !== null
+                  ? "✓"
+                  : "+"}
+              </span>
+
               {editingId !== null
-                ? "✓ Update Relationship"
-                : "+ Add Relationship"}
+                ? translate(
+                    "relationships.actions.update",
+                    "Update Relationship"
+                  )
+                : translate(
+                    "relationships.actions.add",
+                    "Add Relationship"
+                  )}
+
             </button>
 
 
             {editingId !== null && (
               <button
                 type="button"
-                className="secondary-button"
+                className="relationship-secondary-button"
                 onClick={resetForm}
               >
-                Cancel
+                {translate(
+                  "common.cancel",
+                  "Cancel"
+                )}
               </button>
             )}
 
@@ -442,30 +801,49 @@ function Relationships() {
 
         </div>
 
-      </div>
+      </section>
 
 
-      {/* PEOPLE LIST */}
+      {/* ===================================================
+          PEOPLE LIST
+          =================================================== */}
 
-      <div className="dashboard-card large-card">
+      <section className="relationships-list-card">
 
-        <div className="section-header">
+        <div className="relationships-section-heading people-heading">
 
           <div>
 
-            <p className="eyebrow">
-              YOUR PEOPLE
-            </p>
+            <div className="relationships-section-label">
+
+              <span />
+
+              {translate(
+                "relationships.yourPeople",
+                "YOUR PEOPLE"
+              )}
+
+            </div>
 
             <h2>
-              Relationships
+              {translate(
+                "relationships.peopleTitle",
+                "People who matter"
+              )}
             </h2>
+
+            <p>
+              {translate(
+                "relationships.peopleDescription",
+                "Your personal network in one place."
+              )}
+            </p>
 
           </div>
 
-          <span>
+          <div className="relationship-count">
             {filteredRelationships.length}
-          </span>
+          </div>
 
         </div>
 
@@ -474,14 +852,43 @@ function Relationships() {
 
         <div className="relationship-search">
 
+          <span className="relationship-search-icon">
+            🔎
+          </span>
+
           <input
             type="search"
             value={search}
             onChange={(event) =>
-              setSearch(event.target.value)
+              setSearch(
+                event.target.value
+              )
             }
-            placeholder="Search relationships..."
+            placeholder={translate(
+              "relationships.searchPlaceholder",
+              "Search relationships..."
+            )}
+            aria-label={translate(
+              "relationships.searchPlaceholder",
+              "Search relationships..."
+            )}
           />
+
+          {search && (
+            <button
+              type="button"
+              className="relationship-search-clear"
+              onClick={() =>
+                setSearch("")
+              }
+              aria-label={translate(
+                "relationships.clearSearch",
+                "Clear search"
+              )}
+            >
+              ×
+            </button>
+          )}
 
         </div>
 
@@ -490,18 +897,36 @@ function Relationships() {
 
         {filteredRelationships.length === 0 ? (
 
-          <div className="empty-state">
+          <div className="relationships-empty-state">
+
+            <div className="relationships-empty-icon">
+              {relationships.length === 0
+                ? "🤝"
+                : "🔎"}
+            </div>
 
             <h3>
               {relationships.length === 0
-                ? "No relationships yet"
-                : "No relationships found"}
+                ? translate(
+                    "relationships.empty.title",
+                    "No relationships yet"
+                  )
+                : translate(
+                    "relationships.empty.noResults",
+                    "No relationships found"
+                  )}
             </h3>
 
             <p>
               {relationships.length === 0
-                ? "Add someone important to your life above."
-                : "Try a different search term."}
+                ? translate(
+                    "relationships.empty.start",
+                    "Add someone important to your life above."
+                  )
+                : translate(
+                    "relationships.empty.searchAgain",
+                    "Try a different search term."
+                  )}
             </p>
 
           </div>
@@ -518,30 +943,43 @@ function Relationships() {
                   key={person.id}
                 >
 
-                  {/* INFO */}
+                  {/* PERSON INFO */}
 
                   <div className="relationship-info">
 
                     <div className="relationship-avatar">
-                      {person.name
-                        .charAt(0)
-                        .toUpperCase()}
+
+                      {getInitial(
+                        person.name
+                      )}
+
                     </div>
 
 
-                    <div>
+                    <div className="relationship-person-content">
 
-                      <h3>
-                        {person.name}
-                      </h3>
+                      <div className="relationship-name-row">
 
-                      <div className="relationship-meta">
+                        <h3>
+                          {person.name}
+                        </h3>
 
-                        <span>
-                          {person.type}
+                        <span className="relationship-type-badge">
+
+                          <span>
+                            {getTypeEmoji(
+                              person.type
+                            )}
+                          </span>
+
+                          {getTypeLabel(
+                            person.type
+                          )}
+
                         </span>
 
                       </div>
+
 
                       {person.notes && (
                         <p>
@@ -560,24 +998,37 @@ function Relationships() {
 
                     <button
                       type="button"
-                      className="edit-button"
+                      className="relationship-edit-button"
                       onClick={() =>
                         handleEdit(person)
                       }
                     >
-                      Edit
+                      ✎{" "}
+                      {translate(
+                        "common.edit",
+                        "Edit"
+                      )}
                     </button>
 
 
                     <button
                       type="button"
-                      className="delete-button"
+                      className="relationship-delete-button"
                       onClick={() =>
-                        handleDelete(person.id)
+                        handleDelete(
+                          person.id
+                        )
                       }
-                      aria-label="Delete relationship"
+                      aria-label={translate(
+                        "common.delete",
+                        "Delete"
+                      )}
+                      title={translate(
+                        "common.delete",
+                        "Delete"
+                      )}
                     >
-                      ×
+                      🗑
                     </button>
 
                   </div>
@@ -591,34 +1042,75 @@ function Relationships() {
 
         )}
 
-      </div>
+      </section>
 
 
-      {/* SUMMARY */}
+      {/* ===================================================
+          SUMMARY
+          =================================================== */}
 
-      <div className="dashboard-card">
+      <section className="relationships-summary-card">
 
-        <p className="eyebrow">
-          RELATIONSHIP SUMMARY
-        </p>
+        <div className="relationships-summary-icon">
+          ❤️
+        </div>
 
-        <h2>
-          {totalRelationships === 0
-            ? "Start investing in the people who matter."
-            : totalRelationships === 1
-            ? "One meaningful connection is a good beginning."
-            : "Strong relationships are built through consistent care."}
-        </h2>
+        <div>
 
-        <p>
-          {totalRelationships}{" "}
-          {totalRelationships === 1
-            ? "person"
-            : "people"}{" "}
-          saved locally on this device.
-        </p>
+          <div className="relationships-section-label">
 
-      </div>
+            <span />
+
+            {translate(
+              "relationships.summary.kicker",
+              "RELATIONSHIP SUMMARY"
+            )}
+
+          </div>
+
+          <h2>
+
+            {totalRelationships === 0
+              ? translate(
+                  "relationships.summary.emptyTitle",
+                  "Start investing in the people who matter."
+                )
+              : totalRelationships === 1
+              ? translate(
+                  "relationships.summary.oneTitle",
+                  "One meaningful connection is a good beginning."
+                )
+              : translate(
+                  "relationships.summary.manyTitle",
+                  "Strong relationships are built through consistent care."
+                )}
+
+          </h2>
+
+          <p>
+
+            {totalRelationships}{" "}
+
+            {totalRelationships === 1
+              ? translate(
+                  "relationships.summary.onePerson",
+                  "person"
+                )
+              : translate(
+                  "relationships.summary.manyPeople",
+                  "people"
+                )}{" "}
+
+            {translate(
+              "relationships.summary.savedLocally",
+              "saved locally on this device."
+            )}
+
+          </p>
+
+        </div>
+
+      </section>
 
     </div>
   );

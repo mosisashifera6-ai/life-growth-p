@@ -1,6 +1,11 @@
-import "./Goals.css";
 import { useMemo, useState } from "react";
+import "./Goals.css";
 import { useGoals } from "../hooks/useGoals";
+import { useLanguage } from "../context/LanguageContext";
+
+/* =========================================================
+   CONSTANTS
+   ========================================================= */
 
 const CATEGORIES = [
   "Personal",
@@ -10,6 +15,400 @@ const CATEGORIES = [
   "Finance",
   "Relationships",
 ];
+
+const DEFAULT_CATEGORY = "Personal";
+
+const MAX_TITLE_LENGTH = 150;
+const MAX_DESCRIPTION_LENGTH = 1000;
+const MAX_MILESTONE_LENGTH = 180;
+
+/* =========================================================
+   GOALS PAGE TRANSLATIONS
+   ========================================================= */
+
+const GOALS_TRANSLATIONS = {
+  en: {
+    heroKicker: "LONG-TERM DIRECTION",
+    heroTitle1: "Turn your vision",
+    heroTitle2: "into progress.",
+    heroDescription:
+      "Define meaningful goals, break them into milestones, and build the future one deliberate step at a time.",
+
+    totalGoals: "TOTAL GOALS",
+    totalGoalsDescription: "Goals you're building",
+
+    active: "ACTIVE",
+    activeDescription: "Currently in progress",
+
+    completed: "COMPLETED",
+    completedDescription: "Goals achieved",
+
+    averageProgress: "AVERAGE PROGRESS",
+    averageProgressDescription: "Across all goals",
+
+    editGoal: "EDIT GOAL",
+    newGoal: "NEW GOAL",
+
+    refineGoal: "Refine your goal",
+    createMeaningfulGoal: "Create a meaningful goal",
+
+    refineDescription:
+      "Make it specific enough to guide your daily actions.",
+
+    createDescription:
+      "Make it specific enough to guide your daily actions.",
+
+    cancelEditing: "Cancel editing",
+
+    goalTitle: "Goal title",
+    goalTitlePlaceholder:
+      "e.g. Become a professional software engineer",
+
+    whyMatter: "Why does this matter?",
+    descriptionPlaceholder:
+      "Describe why this goal matters and what achieving it will change.",
+
+    area: "Area",
+    targetDate: "Target date",
+
+    saveChanges: "Save Changes",
+    createGoal: "+ Create Goal",
+    cancel: "Cancel",
+
+    yourDirection: "YOUR DIRECTION",
+    goals: "Goals",
+    goalsDescription:
+      "The outcomes you're intentionally working toward.",
+
+    goal: "goal",
+    goalsPlural: "goals",
+
+    emptyTitle: "Your future starts here.",
+    emptyDescription:
+      "Create your first meaningful goal and turn your vision into something you can act on.",
+
+    edit: "Edit goal",
+    delete: "Delete goal",
+
+    completedStatus: "Completed",
+    activeStatus: "Active",
+
+    currentProgress: "CURRENT PROGRESS",
+    adjustProgress: "Adjust progress manually",
+
+    milestones: "Milestones",
+    breakItDown: "BREAK IT DOWN",
+    milestonesCompleted: "milestones completed",
+
+    addMilestonesEmpty:
+      "Add milestones to make this goal actionable.",
+
+    addMilestonePlaceholder: "Add a milestone...",
+    add: "+ Add",
+
+    untitledGoal: "Untitled Goal",
+    untitledMilestone: "Untitled milestone",
+
+    markMilestoneIncomplete:
+      "Mark milestone incomplete",
+
+    completeMilestone: "Complete milestone",
+
+    deleteMilestone: "Delete milestone",
+
+    reopenGoal: "↻ Reopen Goal",
+    markComplete: "✓ Mark Complete",
+
+    confirmDelete:
+      "Are you sure you want to permanently delete this goal?",
+
+    categories: {
+      Personal: "Personal",
+      Career: "Career",
+      Education: "Education",
+      Health: "Health",
+      Finance: "Finance",
+      Relationships: "Relationships",
+    },
+  },
+
+  om: {
+    heroKicker: "QAJEE LCHA YEROO DHEERAA",
+    heroTitle1: "Mul'ata kee",
+    heroTitle2: "gara adeemsaatti jijjiiri.",
+    heroDescription:
+      "Kaayyoo hiika qabu kaa'i, gara milestooneetti qoodi, fuuldura kee tarkaanfii itti yaadame tokko tokkoon ijaari.",
+
+    totalGoals: "KAAYYOO HUNDA",
+    totalGoalsDescription: "Kaayyoo ati ijaaraa jirtu",
+
+    active: "HOJII IRRA",
+    activeDescription: "Amma adeemsa irra jiru",
+
+    completed: "XUMURAME",
+    completedDescription: "Kaayyoo galmaan ga'ame",
+
+    averageProgress: "ADEEMSA GIDDU-GALEESSAA",
+    averageProgressDescription: "Kaayyoo hunda irratti",
+
+    editGoal: "KAAYYOO GULAALI",
+    newGoal: "KAAYYOO HAARAA",
+
+    refineGoal: "Kaayyoo kee fooyyeessi",
+    createMeaningfulGoal: "Kaayyoo hiika qabu uumi",
+
+    refineDescription:
+      "Hojii guyyaa guyyaa kee qajeelchuuf ifaafi murtaa'aa godhi.",
+
+    createDescription:
+      "Hojii guyyaa guyyaa kee qajeelchuuf ifaafi murtaa'aa godhi.",
+
+    cancelEditing: "Gulaaluu dhiisi",
+
+    goalTitle: "Mata-duree kaayyoo",
+    goalTitlePlaceholder:
+      "fakkeenyaaf: Injiinarii software ogummaa qabu ta'uu",
+
+    whyMatter: "Maaliif kun barbaachisaa dha?",
+    descriptionPlaceholder:
+      "Kaayyoon kun maaliif akka barbaachisaa ta'eefi yoo galmaan ga'am maal akka jijjiiru ibsi.",
+
+    area: "Kutaa",
+    targetDate: "Guyyaa galmaa",
+
+    saveChanges: "Jijjiirama Olkaa'i",
+    createGoal: "+ Kaayyoo Uumi",
+    cancel: "Haqi",
+
+    yourDirection: "QAJEE LCHA KEE",
+    goals: "Kaayyoo",
+    goalsDescription:
+      "Bu'aawwan ati kaayyoodhaan irratti hojjechaa jirtu.",
+
+    goal: "kaayyoo",
+    goalsPlural: "kaayyoo",
+
+    emptyTitle: "Fuuldurri kee as irraa jalqaba.",
+    emptyDescription:
+      "Kaayyoo hiika qabu isa jalqabaa uumi; mul'ata kee gara waan irratti hojjechuu dandeessutti jijjiiri.",
+
+    edit: "Kaayyoo gulaali",
+    delete: "Kaayyoo haqi",
+
+    completedStatus: "Xumurame",
+    activeStatus: "Hojii irra",
+
+    currentProgress: "ADEEMSA AMMAA",
+    adjustProgress: "Adeemsa harkaan sirreessi",
+
+    milestones: "Milestoonee",
+    breakItDown: "GARA KUTAATTI QOQI",
+    milestonesCompleted: "milestoonee xumurame",
+
+    addMilestonesEmpty:
+      "Kaayyoo kana hojii irra oolchuuf milestoonee dabali.",
+
+    addMilestonePlaceholder: "Milestoonee dabali...",
+    add: "+ Dabali",
+
+    untitledGoal: "Kaayyoo Mata-duree Hin Qabne",
+    untitledMilestone: "Milestoonee mata-duree hin qabne",
+
+    markMilestoneIncomplete:
+      "Milestoonee akka hin xumuramne mallatteessi",
+
+    completeMilestone:
+      "Milestoonee xumuri",
+
+    deleteMilestone:
+      "Milestoonee haqi",
+
+    reopenGoal: "↻ Kaayyoo Irra Deebi'i",
+    markComplete: "✓ Xumurame Jedhi",
+
+    confirmDelete:
+      "Dhugumaan kaayyoo kana guutummaatti haquu barbaaddaa?",
+
+    categories: {
+      Personal: "Dhuunfaa",
+      Career: "Hojii",
+      Education: "Barnoota",
+      Health: "Fayyaa",
+      Finance: "Maallaqa",
+      Relationships: "Hariiroo",
+    },
+  },
+
+  am: {
+    heroKicker: "የረጅም ጊዜ አቅጣጫ",
+    heroTitle1: "ራዕይህን",
+    heroTitle2: "ወደ እድገት ቀይር።",
+    heroDescription:
+      "ትርጉም ያላቸውን ግቦች ግለጽ፣ ወደ ደረጃዎች ከፋፍላቸው እና ወደፊትህን በተሰላ እርምጃ ገንባ።",
+
+    totalGoals: "ጠቅላላ ግቦች",
+    totalGoalsDescription: "እየገነባሃቸው ያሉ ግቦች",
+
+    active: "ንቁ",
+    activeDescription: "በአሁኑ ጊዜ በሂደት ላይ",
+
+    completed: "ተጠናቋል",
+    completedDescription: "የተሳኩ ግቦች",
+
+    averageProgress: "አማካይ እድገት",
+    averageProgressDescription: "በሁሉም ግቦች",
+
+    editGoal: "ግብ አርትዕ",
+    newGoal: "አዲስ ግብ",
+
+    refineGoal: "ግብህን አሻሽል",
+    createMeaningfulGoal: "ትርጉም ያለው ግብ ፍጠር",
+
+    refineDescription:
+      "የዕለት ተግባራትህን እንዲመራ በቂ ግልጽ አድርገው።",
+
+    createDescription:
+      "የዕለት ተግባራትህን እንዲመራ በቂ ግልጽ አድርገው።",
+
+    cancelEditing: "አርትዖትን ሰርዝ",
+
+    goalTitle: "የግብ ርዕስ",
+    goalTitlePlaceholder:
+      "ለምሳሌ፦ ፕሮፌሽናል ሶፍትዌር ኢንጂነር መሆን",
+
+    whyMatter: "ይህ ለምን አስፈላጊ ነው?",
+    descriptionPlaceholder:
+      "ይህ ግብ ለምን አስፈላጊ እንደሆነ እና ሲሳካ ምን እንደሚቀይር ግለጽ።",
+
+    area: "ዘርፍ",
+    targetDate: "የታለመበት ቀን",
+
+    saveChanges: "ለውጦችን አስቀምጥ",
+    createGoal: "+ ግብ ፍጠር",
+    cancel: "ሰርዝ",
+
+    yourDirection: "የእርስዎ አቅጣጫ",
+    goals: "ግቦች",
+    goalsDescription:
+      "በዓላማ ላይ እየሰራህባቸው ያሉ ውጤቶች።",
+
+    goal: "ግብ",
+    goalsPlural: "ግቦች",
+
+    emptyTitle: "የወደፊትህ እዚህ ይጀምራል።",
+    emptyDescription:
+      "የመጀመሪያ ትርጉም ያለውን ግብህን ፍጠር እና ራዕይህን ወደ ተግባር ቀይር።",
+
+    edit: "ግብ አርትዕ",
+    delete: "ግብ ሰርዝ",
+
+    completedStatus: "ተጠናቋል",
+    activeStatus: "ንቁ",
+
+    currentProgress: "የአሁኑ እድገት",
+    adjustProgress: "እድገትን በእጅ አስተካክል",
+
+    milestones: "የግብ ደረጃዎች",
+    breakItDown: "ወደ ደረጃዎች ከፋፍለው",
+    milestonesCompleted: "ደረጃዎች ተጠናቀዋል",
+
+    addMilestonesEmpty:
+      "ይህን ግብ ተግባራዊ ለማድረግ ደረጃዎችን ጨምር።",
+
+    addMilestonePlaceholder: "የግብ ደረጃ ጨምር...",
+    add: "+ ጨምር",
+
+    untitledGoal: "ርዕስ የሌለው ግብ",
+    untitledMilestone: "ርዕስ የሌለው ደረጃ",
+
+    markMilestoneIncomplete:
+      "ደረጃውን እንዳልተጠናቀቀ ምልክት አድርግ",
+
+    completeMilestone:
+      "ደረጃውን አጠናቅ",
+
+    deleteMilestone:
+      "ደረጃውን ሰርዝ",
+
+    reopenGoal: "↻ ግብን እንደገና ክፈት",
+    markComplete: "✓ እንደተጠናቀቀ ምልክት አድርግ",
+
+    confirmDelete:
+      "ይህን ግብ ለዘላለም መሰረዝ እንደምትፈልግ እርግጠኛ ነህ?",
+
+    categories: {
+      Personal: "የግል",
+      Career: "ሙያ",
+      Education: "ትምህርት",
+      Health: "ጤና",
+      Finance: "ፋይናንስ",
+      Relationships: "ግንኙነቶች",
+    },
+  },
+};
+
+/* =========================================================
+   SAFE HELPERS
+   ========================================================= */
+
+function safeString(value, fallback = "") {
+  if (typeof value === "string") {
+    return value;
+  }
+
+  if (value === null || value === undefined) {
+    return fallback;
+  }
+
+  return String(value);
+}
+
+function clampProgress(value) {
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) {
+    return 0;
+  }
+
+  return Math.min(
+    100,
+    Math.max(0, Math.round(number))
+  );
+}
+
+function normalizeCategory(category) {
+  return CATEGORIES.includes(category)
+    ? category
+    : DEFAULT_CATEGORY;
+}
+
+function normalizeMilestones(milestones) {
+  if (!Array.isArray(milestones)) {
+    return [];
+  }
+
+  return milestones.filter(
+    (milestone) =>
+      milestone &&
+      typeof milestone === "object"
+  );
+}
+
+function getGoalId(goal) {
+  return goal?.id ?? null;
+}
+
+function isGoalCompleted(goal) {
+  return (
+    safeString(goal?.status).toLowerCase() ===
+      "completed" ||
+    clampProgress(goal?.progress) >= 100
+  );
+}
+
+/* =========================================================
+   GOALS
+   ========================================================= */
 
 function Goals() {
   const {
@@ -24,118 +423,205 @@ function Goals() {
     deleteMilestone,
   } = useGoals();
 
-  // =========================================================
-  // FORM STATE
-  // =========================================================
+  /* =======================================================
+     LANGUAGE
+     ======================================================= */
+
+  const { language } = useLanguage();
+
+  const text =
+    GOALS_TRANSLATIONS[language] ||
+    GOALS_TRANSLATIONS.en;
+
+  /* =======================================================
+     SAFE GOALS
+     ======================================================= */
+
+  const safeGoals = useMemo(() => {
+    if (!Array.isArray(goals)) {
+      return [];
+    }
+
+    return goals.filter(
+      (goal) =>
+        goal &&
+        typeof goal === "object"
+    );
+  }, [goals]);
+
+  /* =======================================================
+     FORM STATE
+     ======================================================= */
 
   const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("Personal");
-  const [deadline, setDeadline] = useState("");
+  const [description, setDescription] =
+    useState("");
 
-  const [editingGoalId, setEditingGoalId] = useState(null);
+  const [category, setCategory] =
+    useState(DEFAULT_CATEGORY);
 
-  const [milestoneInputs, setMilestoneInputs] = useState({});
+  const [deadline, setDeadline] =
+    useState("");
 
-  // =========================================================
-  // SUMMARY
-  // =========================================================
+  const [editingGoalId, setEditingGoalId] =
+    useState(null);
+
+  const [milestoneInputs, setMilestoneInputs] =
+    useState({});
+
+  /* =======================================================
+     STATISTICS
+     ======================================================= */
 
   const stats = useMemo(() => {
-    const total = goals.length;
+    const total = safeGoals.length;
 
-    const completed = goals.filter(
-      (goal) => goal.status === "Completed"
+    const completed = safeGoals.filter(
+      (goal) => isGoalCompleted(goal)
     ).length;
 
-    const active = goals.filter(
-      (goal) => goal.status !== "Completed"
-    ).length;
+    const active = Math.max(
+      0,
+      total - completed
+    );
+
+    const progressTotal =
+      safeGoals.reduce(
+        (sum, goal) =>
+          sum + getGoalProgress(goal),
+        0
+      );
 
     const average =
       total > 0
         ? Math.round(
-            goals.reduce(
-              (sum, goal) =>
-                sum + Number(goal.progress || 0),
-              0
-            ) / total
+            progressTotal / total
           )
         : 0;
 
     return {
       total,
-      completed,
       active,
-      average,
+      completed,
+      average:
+        clampProgress(average),
     };
-  }, [goals]);
+  }, [safeGoals]);
 
-  // =========================================================
-  // CLEAR FORM
-  // =========================================================
+  /* =======================================================
+     CLEAR FORM
+     ======================================================= */
 
   const clearForm = () => {
     setTitle("");
     setDescription("");
-    setCategory("Personal");
+    setCategory(DEFAULT_CATEGORY);
     setDeadline("");
   };
 
-  // =========================================================
-  // CANCEL EDIT
-  // =========================================================
+  /* =======================================================
+     CANCEL EDIT
+     ======================================================= */
 
   const cancelEdit = () => {
     setEditingGoalId(null);
     clearForm();
   };
 
-  // =========================================================
-  // SUBMIT
-  // =========================================================
+  /* =======================================================
+     SUBMIT
+     ======================================================= */
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const cleanTitle = title.trim();
-    const cleanDescription = description.trim();
+    const cleanTitle =
+      safeString(title).trim();
 
-    if (!cleanTitle) return;
-
-    if (editingGoalId !== null) {
-      updateGoal(editingGoalId, {
-        title: cleanTitle,
-        description: cleanDescription,
-        category,
-        deadline,
-      });
-
-      cancelEdit();
+    if (!cleanTitle) {
       return;
     }
 
-    addGoal({
-      title: cleanTitle,
-      description: cleanDescription,
-      category,
-      deadline,
-    });
+    const cleanDescription =
+      safeString(description).trim();
+
+    const cleanCategory =
+      normalizeCategory(category);
+
+    const cleanDeadline =
+      safeString(deadline).trim();
+
+    const data = {
+      title: cleanTitle.slice(
+        0,
+        MAX_TITLE_LENGTH
+      ),
+
+      description:
+        cleanDescription.slice(
+          0,
+          MAX_DESCRIPTION_LENGTH
+        ),
+
+      category: cleanCategory,
+
+      deadline: cleanDeadline,
+    };
+
+    if (editingGoalId !== null) {
+      updateGoal(
+        editingGoalId,
+        data
+      );
+
+      cancelEdit();
+
+      return;
+    }
+
+    addGoal(data);
 
     clearForm();
   };
 
-  // =========================================================
-  // EDIT
-  // =========================================================
+  /* =======================================================
+     EDIT
+     ======================================================= */
 
   const handleEditGoal = (goal) => {
-    setEditingGoalId(goal.id);
+    if (!goal) {
+      return;
+    }
 
-    setTitle(goal.title || "");
-    setDescription(goal.description || "");
-    setCategory(goal.category || "Personal");
-    setDeadline(goal.deadline || "");
+    const goalId =
+      getGoalId(goal);
+
+    if (
+      goalId === null ||
+      goalId === undefined
+    ) {
+      return;
+    }
+
+    setEditingGoalId(goalId);
+
+    setTitle(
+      safeString(goal.title)
+    );
+
+    setDescription(
+      safeString(goal.description)
+    );
+
+    setCategory(
+      normalizeCategory(
+        goal.category
+      )
+    );
+
+    setDeadline(
+      safeString(goal.deadline)
+    );
 
     window.scrollTo({
       top: 0,
@@ -143,123 +629,258 @@ function Goals() {
     });
   };
 
-  // =========================================================
-  // DELETE
-  // =========================================================
+  /* =======================================================
+     DELETE
+     ======================================================= */
 
-  const handleDeleteGoal = (id) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to permanently delete this goal?"
-    );
+  const handleDeleteGoal = (
+    goalId
+  ) => {
+    if (
+      goalId === null ||
+      goalId === undefined
+    ) {
+      return;
+    }
 
-    if (!confirmed) return;
+    const confirmed =
+      window.confirm(
+        text.confirmDelete
+      );
 
-    deleteGoal(id);
+    if (!confirmed) {
+      return;
+    }
 
-    if (editingGoalId === id) {
+    deleteGoal(goalId);
+
+    if (
+      editingGoalId === goalId
+    ) {
       cancelEdit();
     }
+
+    setMilestoneInputs(
+      (current) => {
+        const next = {
+          ...current,
+        };
+
+        delete next[goalId];
+
+        return next;
+      }
+    );
   };
 
-  // =========================================================
-  // MILESTONE INPUT
-  // =========================================================
+  /* =======================================================
+     GOAL PROGRESS
+     ======================================================= */
+
+  function getGoalProgress(goal) {
+    const milestones =
+      normalizeMilestones(
+        goal?.milestones
+      );
+
+    if (milestones.length > 0) {
+      const completedMilestones =
+        milestones.filter(
+          (milestone) =>
+            milestone?.completed ===
+            true
+        ).length;
+
+      return clampProgress(
+        Math.round(
+          (completedMilestones /
+            milestones.length) *
+            100
+        )
+      );
+    }
+
+    return clampProgress(
+      goal?.progress
+    );
+  }
+
+  /* =======================================================
+     MANUAL PROGRESS
+     ======================================================= */
+
+  const handleProgressChange = (
+    goalId,
+    value
+  ) => {
+    if (
+      goalId === null ||
+      goalId === undefined
+    ) {
+      return;
+    }
+
+    const progress =
+      clampProgress(value);
+
+    updateGoal(
+      goalId,
+      {
+        progress,
+      }
+    );
+  };
+
+  /* =======================================================
+     MILESTONE INPUT
+     ======================================================= */
 
   const handleMilestoneInputChange = (
     goalId,
     value
   ) => {
-    setMilestoneInputs((current) => ({
-      ...current,
-      [goalId]: value,
-    }));
+    setMilestoneInputs(
+      (current) => ({
+        ...current,
+
+        [goalId]:
+          safeString(value).slice(
+            0,
+            MAX_MILESTONE_LENGTH
+          ),
+      })
+    );
   };
 
-  // =========================================================
-  // ADD MILESTONE
-  // =========================================================
+  /* =======================================================
+     ADD MILESTONE
+     ======================================================= */
 
-  const handleAddMilestone = (goalId) => {
+  const handleAddMilestone = (
+    goalId
+  ) => {
+    if (
+      goalId === null ||
+      goalId === undefined
+    ) {
+      return;
+    }
+
     const value =
-      milestoneInputs[goalId] || "";
+      safeString(
+        milestoneInputs[goalId]
+      ).trim();
 
-    if (!value.trim()) return;
+    if (!value) {
+      return;
+    }
 
     addMilestone(
       goalId,
-      value.trim()
+      value.slice(
+        0,
+        MAX_MILESTONE_LENGTH
+      )
     );
 
-    setMilestoneInputs((current) => ({
-      ...current,
-      [goalId]: "",
-    }));
+    setMilestoneInputs(
+      (current) => ({
+        ...current,
+        [goalId]: "",
+      })
+    );
   };
 
-  // =========================================================
-  // MILESTONE ENTER
-  // =========================================================
+  /* =======================================================
+     MILESTONE ENTER
+     ======================================================= */
 
   const handleMilestoneKeyDown = (
     event,
     goalId
   ) => {
-    if (event.key !== "Enter") return;
+    if (event.key !== "Enter") {
+      return;
+    }
 
     event.preventDefault();
 
     handleAddMilestone(goalId);
   };
 
-  // =========================================================
-  // MILESTONE STATS
-  // =========================================================
+  /* =======================================================
+     MILESTONE STATS
+     ======================================================= */
 
-  const getMilestoneStats = (goal) => {
-    const milestones = Array.isArray(
-      goal.milestones
-    )
-      ? goal.milestones
-      : [];
+  const getMilestoneStats = (
+    goal
+  ) => {
+    const milestones =
+      normalizeMilestones(
+        goal?.milestones
+      );
 
-    const completed = milestones.filter(
-      (milestone) =>
-        milestone.completed === true
-    ).length;
+    const total =
+      milestones.length;
 
-    const total = milestones.length;
+    const completed =
+      milestones.filter(
+        (milestone) =>
+          milestone?.completed ===
+          true
+      ).length;
 
     const progress =
       total > 0
         ? Math.round(
-            (completed / total) * 100
+            (completed / total) *
+              100
           )
-        : Number(goal.progress || 0);
+        : clampProgress(
+            goal?.progress
+          );
 
     return {
       total,
       completed,
-      progress,
+      progress:
+        clampProgress(progress),
     };
   };
 
-  // =========================================================
-  // DATE FORMAT
-  // =========================================================
+  /* =======================================================
+     DATE FORMAT
+     ======================================================= */
 
-  const formatDeadline = (date) => {
-    if (!date) return "";
+  const formatDeadline = (
+    date
+  ) => {
+    const cleanDate =
+      safeString(date).trim();
 
-    const parsed = new Date(
-      `${date}T00:00:00`
-    );
+    if (!cleanDate) {
+      return "";
+    }
 
-    if (Number.isNaN(parsed.getTime())) {
-      return date;
+    const parsed =
+      new Date(
+        `${cleanDate}T00:00:00`
+      );
+
+    if (
+      Number.isNaN(
+        parsed.getTime()
+      )
+    ) {
+      return cleanDate;
     }
 
     return parsed.toLocaleDateString(
-      undefined,
+      language === "om"
+        ? "om-ET"
+        : language === "am"
+        ? "am-ET"
+        : "en-US",
       {
         month: "short",
         day: "numeric",
@@ -268,20 +889,55 @@ function Goals() {
     );
   };
 
-  // =========================================================
-  // DEADLINE STATUS
-  // =========================================================
+  /* =======================================================
+     DEADLINE STATE
+     ======================================================= */
 
-  const getDeadlineState = (deadline) => {
-    if (!deadline) {
+  const getDeadlineState = (
+    deadlineValue,
+    completed = false
+  ) => {
+    const cleanDeadline =
+      safeString(
+        deadlineValue
+      ).trim();
+
+    if (!cleanDeadline) {
       return "none";
     }
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    if (completed) {
+      return "normal";
+    }
 
-    const target = new Date(
-      `${deadline}T00:00:00`
+    const target =
+      new Date(
+        `${cleanDeadline}T00:00:00`
+      );
+
+    if (
+      Number.isNaN(
+        target.getTime()
+      )
+    ) {
+      return "none";
+    }
+
+    const today =
+      new Date();
+
+    today.setHours(
+      0,
+      0,
+      0,
+      0
+    );
+
+    target.setHours(
+      0,
+      0,
+      0,
+      0
     );
 
     if (target < today) {
@@ -291,7 +947,10 @@ function Goals() {
     const difference =
       Math.ceil(
         (target - today) /
-          (1000 * 60 * 60 * 24)
+          (1000 *
+            60 *
+            60 *
+            24)
       );
 
     if (difference <= 7) {
@@ -301,16 +960,16 @@ function Goals() {
     return "normal";
   };
 
-  // =========================================================
-  // UI
-  // =========================================================
+  /* =======================================================
+     RENDER
+     ======================================================= */
 
   return (
     <div className="goals-page">
 
-      {/* =====================================================
+      {/* ===================================================
           HERO
-          ===================================================== */}
+          =================================================== */}
 
       <section className="goals-hero">
 
@@ -318,18 +977,21 @@ function Goals() {
 
           <div className="goals-kicker">
             <span className="goals-kicker-dot" />
-            LONG-TERM DIRECTION
+
+            {text.heroKicker}
           </div>
 
           <h1>
-            Turn your vision
-            <span> into progress.</span>
+            {text.heroTitle1}
+
+            <span>
+              {" "}
+              {text.heroTitle2}
+            </span>
           </h1>
 
           <p>
-            Define meaningful goals, break them
-            into milestones, and build the future
-            one deliberate step at a time.
+            {text.heroDescription}
           </p>
 
         </div>
@@ -340,17 +1002,16 @@ function Goals() {
 
       </section>
 
-
-      {/* =====================================================
-          STATS
-          ===================================================== */}
+      {/* ===================================================
+          STATISTICS
+          =================================================== */}
 
       <section className="goals-stats">
 
         <div className="goal-stat-card">
 
           <span className="goal-stat-label">
-            TOTAL GOALS
+            {text.totalGoals}
           </span>
 
           <strong>
@@ -358,16 +1019,15 @@ function Goals() {
           </strong>
 
           <small>
-            Goals you're building
+            {text.totalGoalsDescription}
           </small>
 
         </div>
 
-
         <div className="goal-stat-card">
 
           <span className="goal-stat-label">
-            ACTIVE
+            {text.active}
           </span>
 
           <strong>
@@ -375,16 +1035,15 @@ function Goals() {
           </strong>
 
           <small>
-            Currently in progress
+            {text.activeDescription}
           </small>
 
         </div>
 
-
         <div className="goal-stat-card">
 
           <span className="goal-stat-label">
-            COMPLETED
+            {text.completed}
           </span>
 
           <strong>
@@ -392,16 +1051,15 @@ function Goals() {
           </strong>
 
           <small>
-            Goals achieved
+            {text.completedDescription}
           </small>
 
         </div>
 
-
         <div className="goal-stat-card goal-stat-progress">
 
           <span className="goal-stat-label">
-            AVERAGE PROGRESS
+            {text.averageProgress}
           </span>
 
           <strong>
@@ -409,17 +1067,16 @@ function Goals() {
           </strong>
 
           <small>
-            Across all goals
+            {text.averageProgressDescription}
           </small>
 
         </div>
 
       </section>
 
-
-      {/* =====================================================
-          CREATE / EDIT
-          ===================================================== */}
+      {/* ===================================================
+          CREATE / EDIT GOAL
+          =================================================== */}
 
       <section className="goal-builder dashboard-card">
 
@@ -429,19 +1086,20 @@ function Goals() {
 
             <p className="eyebrow">
               {editingGoalId !== null
-                ? "EDIT GOAL"
-                : "NEW GOAL"}
+                ? text.editGoal
+                : text.newGoal}
             </p>
 
             <h2>
               {editingGoalId !== null
-                ? "Refine your goal"
-                : "Create a meaningful goal"}
+                ? text.refineGoal
+                : text.createMeaningfulGoal}
             </h2>
 
             <p>
-              Make it specific enough to guide
-              your daily actions.
+              {editingGoalId !== null
+                ? text.refineDescription
+                : text.createDescription}
             </p>
 
           </div>
@@ -452,12 +1110,11 @@ function Goals() {
               className="goal-cancel-top"
               onClick={cancelEdit}
             >
-              Cancel editing
+              {text.cancelEditing}
             </button>
           )}
 
         </div>
-
 
         <form
           className="goal-form"
@@ -469,7 +1126,7 @@ function Goals() {
           <div className="form-group form-group-full">
 
             <label htmlFor="goal-title">
-              Goal title
+              {text.goalTitle}
             </label>
 
             <input
@@ -477,21 +1134,31 @@ function Goals() {
               type="text"
               value={title}
               onChange={(event) =>
-                setTitle(event.target.value)
+                setTitle(
+                  event.target.value.slice(
+                    0,
+                    MAX_TITLE_LENGTH
+                  )
+                )
               }
-              placeholder="e.g. Become a ...."
-              maxLength={150}
+              placeholder={
+                text.goalTitlePlaceholder
+              }
+              maxLength={
+                MAX_TITLE_LENGTH
+              }
+              autoComplete="off"
+              required
             />
 
           </div>
-
 
           {/* DESCRIPTION */}
 
           <div className="form-group form-group-full">
 
             <label htmlFor="goal-description">
-              Why does this matter?
+              {text.whyMatter}
             </label>
 
             <textarea
@@ -499,25 +1166,31 @@ function Goals() {
               value={description}
               onChange={(event) =>
                 setDescription(
-                  event.target.value
+                  event.target.value.slice(
+                    0,
+                    MAX_DESCRIPTION_LENGTH
+                  )
                 )
               }
-              placeholder="Describe why this goal matters and what achieving it will change."
+              placeholder={
+                text.descriptionPlaceholder
+              }
               rows={4}
-              maxLength={1000}
+              maxLength={
+                MAX_DESCRIPTION_LENGTH
+              }
             />
 
           </div>
 
-
-          {/* CATEGORY */}
+          {/* CATEGORY + DEADLINE */}
 
           <div className="goal-form-grid">
 
             <div className="form-group">
 
               <label htmlFor="goal-category">
-                Area
+                {text.area}
               </label>
 
               <select
@@ -525,7 +1198,9 @@ function Goals() {
                 value={category}
                 onChange={(event) =>
                   setCategory(
-                    event.target.value
+                    normalizeCategory(
+                      event.target.value
+                    )
                   )
                 }
               >
@@ -535,7 +1210,11 @@ function Goals() {
                       key={item}
                       value={item}
                     >
-                      {item}
+                      {
+                        text.categories[
+                          item
+                        ]
+                      }
                     </option>
                   )
                 )}
@@ -543,11 +1222,10 @@ function Goals() {
 
             </div>
 
-
             <div className="form-group">
 
               <label htmlFor="goal-deadline">
-                Target date
+                {text.targetDate}
               </label>
 
               <input
@@ -565,7 +1243,6 @@ function Goals() {
 
           </div>
 
-
           {/* ACTIONS */}
 
           <div className="goal-form-actions">
@@ -576,8 +1253,8 @@ function Goals() {
               disabled={!title.trim()}
             >
               {editingGoalId !== null
-                ? "Save Changes"
-                : "+ Create Goal"}
+                ? text.saveChanges
+                : text.createGoal}
             </button>
 
             {editingGoalId !== null && (
@@ -586,7 +1263,7 @@ function Goals() {
                 className="secondary-button"
                 onClick={cancelEdit}
               >
-                Cancel
+                {text.cancel}
               </button>
             )}
 
@@ -596,10 +1273,9 @@ function Goals() {
 
       </section>
 
-
-      {/* =====================================================
-          GOALS HEADER
-          ===================================================== */}
+      {/* ===================================================
+          GOALS SECTION
+          =================================================== */}
 
       <section className="goals-section">
 
@@ -608,37 +1284,38 @@ function Goals() {
           <div>
 
             <p className="eyebrow">
-              YOUR DIRECTION
+              {text.yourDirection}
             </p>
 
             <h2>
-              Goals
+              {text.goals}
             </h2>
 
             <p>
-              The outcomes you're intentionally
-              working toward.
+              {text.goalsDescription}
             </p>
 
           </div>
 
           <div className="goals-count">
-            {goals.length}
+
+            {safeGoals.length}
+
             <span>
-              {goals.length === 1
-                ? " goal"
-                : " goals"}
+              {safeGoals.length === 1
+                ? ` ${text.goal}`
+                : ` ${text.goalsPlural}`}
             </span>
+
           </div>
 
         </div>
-
 
         {/* =================================================
             EMPTY STATE
             ================================================= */}
 
-        {goals.length === 0 ? (
+        {safeGoals.length === 0 ? (
 
           <div className="goal-empty-state dashboard-card">
 
@@ -647,13 +1324,11 @@ function Goals() {
             </div>
 
             <h3>
-              Your future starts here.
+              {text.emptyTitle}
             </h3>
 
             <p>
-              Create your first meaningful goal
-              and turn your vision into something
-              you can act on.
+              {text.emptyDescription}
             </p>
 
           </div>
@@ -662,23 +1337,51 @@ function Goals() {
 
           <div className="goals-grid">
 
-            {goals.map((goal) => {
+            {safeGoals.map((goal) => {
+
+              const goalId =
+                getGoalId(goal);
 
               const {
                 total,
                 completed,
                 progress,
               } =
-                getMilestoneStats(goal);
-
-              const deadlineState =
-                getDeadlineState(
-                  goal.deadline
+                getMilestoneStats(
+                  goal
                 );
 
               const isCompleted =
-                goal.status ===
-                "Completed";
+                isGoalCompleted(
+                  goal
+                );
+
+              const deadlineState =
+                getDeadlineState(
+                  goal?.deadline,
+                  isCompleted
+                );
+
+              const goalTitle =
+                safeString(
+                  goal?.title,
+                  text.untitledGoal
+                );
+
+              const goalDescription =
+                safeString(
+                  goal?.description
+                );
+
+              const goalCategory =
+                normalizeCategory(
+                  goal?.category
+                );
+
+              const milestones =
+                normalizeMilestones(
+                  goal?.milestones
+                );
 
               return (
 
@@ -688,19 +1391,26 @@ function Goals() {
                       ? "goal-card-completed"
                       : ""
                   }`}
-                  key={goal.id}
+                  key={
+                    goalId ??
+                    `goal-${goalTitle}`
+                  }
                 >
 
-                  {/* =========================================
+                  {/* =====================================
                       TOP
-                      ========================================= */}
+                      ===================================== */}
 
                   <div className="goal-card-top">
 
                     <div className="goal-card-category">
 
                       <span>
-                        {goal.category}
+                        {
+                          text.categories[
+                            goalCategory
+                          ]
+                        }
                       </span>
 
                     </div>
@@ -714,8 +1424,12 @@ function Goals() {
                             goal
                           )
                         }
-                        aria-label="Edit goal"
-                        title="Edit goal"
+                        aria-label={
+                          text.edit
+                        }
+                        title={
+                          text.edit
+                        }
                       >
                         ✎
                       </button>
@@ -725,11 +1439,15 @@ function Goals() {
                         className="delete-button"
                         onClick={() =>
                           handleDeleteGoal(
-                            goal.id
+                            goalId
                           )
                         }
-                        aria-label="Delete goal"
-                        title="Delete goal"
+                        aria-label={
+                          text.delete
+                        }
+                        title={
+                          text.delete
+                        }
                       >
                         ×
                       </button>
@@ -738,30 +1456,27 @@ function Goals() {
 
                   </div>
 
-
-                  {/* =========================================
+                  {/* =====================================
                       TITLE
-                      ========================================= */}
+                      ===================================== */}
 
                   <h3 className="goal-card-title">
-                    {goal.title}
+                    {goalTitle}
                   </h3>
 
-
-                  {/* =========================================
+                  {/* =====================================
                       DESCRIPTION
-                      ========================================= */}
+                      ===================================== */}
 
-                  {goal.description && (
+                  {goalDescription && (
                     <p className="goal-card-description">
-                      {goal.description}
+                      {goalDescription}
                     </p>
                   )}
 
-
-                  {/* =========================================
+                  {/* =====================================
                       META
-                      ========================================= */}
+                      ===================================== */}
 
                   <div className="goal-card-meta">
 
@@ -772,21 +1487,26 @@ function Goals() {
                           : "active"
                       }`}
                     >
+
                       <span>
                         {isCompleted
                           ? "✓"
                           : "●"}
                       </span>
 
-                      {goal.status ||
-                        "Active"}
+                      {isCompleted
+                        ? text.completedStatus
+                        : text.activeStatus}
+
                     </span>
 
-
-                    {goal.deadline && (
+                    {safeString(
+                      goal?.deadline
+                    ).trim() && (
                       <span
                         className={`goal-deadline ${deadlineState}`}
                       >
+
                         <span>
                           ◷
                         </span>
@@ -794,15 +1514,15 @@ function Goals() {
                         {formatDeadline(
                           goal.deadline
                         )}
+
                       </span>
                     )}
 
                   </div>
 
-
-                  {/* =========================================
+                  {/* =====================================
                       PROGRESS
-                      ========================================= */}
+                      ===================================== */}
 
                   <div className="goal-progress-section">
 
@@ -811,7 +1531,7 @@ function Goals() {
                       <div>
 
                         <span>
-                          CURRENT PROGRESS
+                          {text.currentProgress}
                         </span>
 
                         <strong>
@@ -823,8 +1543,7 @@ function Goals() {
                       <div
                         className="goal-progress-circle"
                         style={{
-                          "--progress":
-                            `${progress}%`,
+                          "--progress": `${progress}%`,
                         }}
                       >
                         <span>
@@ -834,19 +1553,16 @@ function Goals() {
 
                     </div>
 
-
                     <div className="goal-progress-track">
 
                       <div
                         className="goal-progress-fill"
                         style={{
-                          width:
-                            `${progress}%`,
+                          width: `${progress}%`,
                         }}
                       />
 
                     </div>
-
 
                     {/* MANUAL PROGRESS */}
 
@@ -859,29 +1575,22 @@ function Goals() {
                           min="0"
                           max="100"
                           step="1"
-                          value={
-                            Number(
-                              goal.progress ||
-                                0
+                          value={progress}
+                          onChange={(
+                            event
+                          ) =>
+                            handleProgressChange(
+                              goalId,
+                              event
+                                .target
+                                .value
                             )
                           }
-                          onChange={(event) =>
-                            updateGoal(
-                              goal.id,
-                              {
-                                progress:
-                                  Number(
-                                    event
-                                      .target
-                                      .value
-                                  ),
-                              }
-                            )
-                          }
+                          aria-label={`${text.currentProgress}: ${goalTitle}`}
                         />
 
                         <small>
-                          Adjust progress manually
+                          {text.adjustProgress}
                         </small>
 
                       </div>
@@ -889,19 +1598,21 @@ function Goals() {
                     ) : (
 
                       <small className="progress-source">
-                        {completed}/{total}
-                        {" "}
-                        milestones completed
+
+                        {completed}
+                        /
+                        {total}{" "}
+                        {text.milestonesCompleted}
+
                       </small>
 
                     )}
 
                   </div>
 
-
-                  {/* =========================================
+                  {/* =====================================
                       MILESTONES
-                      ========================================= */}
+                      ===================================== */}
 
                   <div className="goal-milestones">
 
@@ -910,23 +1621,23 @@ function Goals() {
                       <div>
 
                         <p className="eyebrow">
-                          BREAK IT DOWN
+                          {text.breakItDown}
                         </p>
 
                         <h4>
-                          Milestones
+                          {text.milestones}
                         </h4>
 
                       </div>
 
                       <span className="milestone-count">
-                        {completed}/{total}
+                        {completed}/
+                        {total}
                       </span>
 
                     </div>
 
-
-                    {/* LIST */}
+                    {/* EMPTY */}
 
                     {total === 0 ? (
 
@@ -937,8 +1648,9 @@ function Goals() {
                         </span>
 
                         <p>
-                          Add milestones to make
-                          this goal actionable.
+                          {
+                            text.addMilestonesEmpty
+                          }
                         </p>
 
                       </div>
@@ -947,78 +1659,99 @@ function Goals() {
 
                       <div className="milestone-list">
 
-                        {goal.milestones.map(
-                          (milestone) => (
+                        {milestones.map(
+                          (
+                            milestone,
+                            index
+                          ) => {
 
-                            <div
-                              className={`milestone-item ${
-                                milestone.completed
-                                  ? "completed"
-                                  : ""
-                              }`}
-                              key={
-                                milestone.id
-                              }
-                            >
+                            const milestoneId =
+                              milestone?.id ??
+                              `milestone-${index}`;
 
-                              <button
-                                type="button"
-                                className={`milestone-check ${
-                                  milestone.completed
-                                    ? "checked"
+                            const milestoneTitle =
+                              safeString(
+                                milestone?.title,
+                                text.untitledMilestone
+                              );
+
+                            const milestoneCompleted =
+                              milestone?.completed ===
+                              true;
+
+                            return (
+
+                              <div
+                                className={`milestone-item ${
+                                  milestoneCompleted
+                                    ? "completed"
                                     : ""
                                 }`}
-                                onClick={() =>
-                                  toggleMilestone(
-                                    goal.id,
-                                    milestone.id
-                                  )
-                                }
-                                aria-label={
-                                  milestone.completed
-                                    ? "Mark milestone incomplete"
-                                    : "Complete milestone"
+                                key={
+                                  milestoneId
                                 }
                               >
-                                {milestone.completed
-                                  ? "✓"
-                                  : ""}
-                              </button>
 
+                                <button
+                                  type="button"
+                                  className={`milestone-check ${
+                                    milestoneCompleted
+                                      ? "checked"
+                                      : ""
+                                  }`}
+                                  onClick={() =>
+                                    toggleMilestone(
+                                      goalId,
+                                      milestoneId
+                                    )
+                                  }
+                                  aria-label={
+                                    milestoneCompleted
+                                      ? text.markMilestoneIncomplete
+                                      : text.completeMilestone
+                                  }
+                                >
+                                  {milestoneCompleted
+                                    ? "✓"
+                                    : ""}
+                                </button>
 
-                              <span>
-                                {
-                                  milestone.title
-                                }
-                              </span>
+                                <span>
+                                  {
+                                    milestoneTitle
+                                  }
+                                </span>
 
+                                <button
+                                  type="button"
+                                  className="milestone-delete"
+                                  onClick={() =>
+                                    deleteMilestone(
+                                      goalId,
+                                      milestoneId
+                                    )
+                                  }
+                                  aria-label={
+                                    text.deleteMilestone
+                                  }
+                                  title={
+                                    text.deleteMilestone
+                                  }
+                                >
+                                  ×
+                                </button>
 
-                              <button
-                                type="button"
-                                className="milestone-delete"
-                                onClick={() =>
-                                  deleteMilestone(
-                                    goal.id,
-                                    milestone.id
-                                  )
-                                }
-                                aria-label="Delete milestone"
-                                title="Delete milestone"
-                              >
-                                ×
-                              </button>
+                              </div>
 
-                            </div>
-
-                          )
+                            );
+                          }
                         )}
 
                       </div>
 
                     )}
 
-
-                    {/* ADD */}
+                    {/* ADD MILESTONE */}
 
                     <div className="milestone-add">
 
@@ -1026,44 +1759,60 @@ function Goals() {
                         type="text"
                         value={
                           milestoneInputs[
-                            goal.id
+                            goalId
                           ] || ""
                         }
-                        onChange={(event) =>
+                        onChange={(
+                          event
+                        ) =>
                           handleMilestoneInputChange(
-                            goal.id,
-                            event.target.value
+                            goalId,
+                            event.target
+                              .value
                           )
                         }
-                        onKeyDown={(event) =>
+                        onKeyDown={(
+                          event
+                        ) =>
                           handleMilestoneKeyDown(
                             event,
-                            goal.id
+                            goalId
                           )
                         }
-                        placeholder="Add a milestone..."
-                        maxLength={180}
+                        placeholder={
+                          text.addMilestonePlaceholder
+                        }
+                        maxLength={
+                          MAX_MILESTONE_LENGTH
+                        }
+                        autoComplete="off"
                       />
 
                       <button
                         type="button"
                         onClick={() =>
                           handleAddMilestone(
-                            goal.id
+                            goalId
                           )
                         }
+                        disabled={
+                          !safeString(
+                            milestoneInputs[
+                              goalId
+                            ]
+                          ).trim()
+                        }
                       >
-                        + Add
+                        {text.add}
                       </button>
 
                     </div>
 
                   </div>
 
-
-                  {/* =========================================
-                      FOOTER ACTION
-                      ========================================= */}
+                  {/* =====================================
+                      FOOTER
+                      ===================================== */}
 
                   <div className="goal-card-footer">
 
@@ -1074,11 +1823,11 @@ function Goals() {
                         className="goal-reopen-button"
                         onClick={() =>
                           reopenGoal(
-                            goal.id
+                            goalId
                           )
                         }
                       >
-                        ↻ Reopen Goal
+                        {text.reopenGoal}
                       </button>
 
                     ) : (
@@ -1088,11 +1837,11 @@ function Goals() {
                         className="goal-complete-button"
                         onClick={() =>
                           completeGoal(
-                            goal.id
+                            goalId
                           )
                         }
                       >
-                        ✓ Mark Complete
+                        {text.markComplete}
                       </button>
 
                     )}
@@ -1100,10 +1849,12 @@ function Goals() {
                   </div>
 
                 </article>
+
               );
             })}
 
           </div>
+
         )}
 
       </section>
