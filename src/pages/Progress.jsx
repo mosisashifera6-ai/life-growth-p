@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import "./Progress.css";
 
+import { useLanguage } from "../context/LanguageContext";
+
 /* =========================================================
    STORAGE
    ========================================================= */
@@ -14,9 +16,449 @@ const GOALS_STORAGE_KEYS = [
   "goals",
 ];
 
+/* =========================================================
+   TRANSLATIONS
+   ========================================================= */
+
+const PROGRESS_TRANSLATIONS = {
+  en: {
+    personalGrowthAnalytics: "PERSONAL GROWTH ANALYTICS",
+
+    heroTitle: "Know where you are.",
+    heroTitleAccent: "Build where you're going.",
+    heroDescription:
+      "Your progress is not one number. It is the result of the goals you pursue, the habits you repeat, and the actions you take every day.",
+
+    lifeScore: "LIFE SCORE",
+
+    currentPosition: "CURRENT POSITION",
+
+    excellentMomentum: "Excellent Momentum",
+    excellentMomentumDescription:
+      "You are consistently moving toward the life you want.",
+
+    strongMomentum: "Strong Momentum",
+    strongMomentumDescription:
+      "Your actions are creating meaningful progress.",
+
+    growing: "Growing",
+    growingDescription:
+      "You are making progress. Keep building consistency.",
+
+    building: "Building",
+    buildingDescription:
+      "Small consistent actions are starting to compound.",
+
+    readyToBegin: "Ready to Begin",
+    readyToBeginDescription:
+      "Set a direction and start taking deliberate action.",
+
+    goalProgress: "GOAL PROGRESS",
+    averageAcrossGoals: "Average across goals",
+
+    goalsCompleted: "GOALS COMPLETED",
+    of: "of",
+
+    dailyActivity: "DAILY ACTIVITY",
+    tasksHabitsToday: "Tasks + habits today",
+
+    milestones: "MILESTONES",
+
+    yourPosition: "YOUR POSITION",
+    overallGrowth: "Overall Growth",
+
+    starting: "Starting",
+    buildingScale: "Building",
+    growingScale: "Growing",
+    strong: "Strong",
+    excellent: "Excellent",
+
+    goals: "Goals",
+    tasks: "Tasks",
+    habits: "Habits",
+
+    distribution: "DISTRIBUTION",
+    goalMomentum: "Goal Momentum",
+
+    longTermDirection: "LONG-TERM DIRECTION",
+    goalProgressTitle: "Goal Progress",
+    goalProgressDescription:
+      "See how each important outcome is moving forward.",
+
+    goal: "goal",
+    goalsPlural: "goals",
+
+    progressStoryStarts:
+      "Your progress story starts here.",
+    createFirstGoal:
+      "Create your first goal and your progress will appear here.",
+
+    general: "General",
+
+    today: "TODAY",
+    dailyActivityTitle: "Daily Activity",
+    dailyActivityDescription:
+      "Your small actions create your long-term results.",
+
+    tasksCompleted: "Tasks Completed",
+    habitsCompleted: "Habits Completed",
+    dailyScore: "Daily Score",
+
+    tasksCompletedMessage:
+      "tasks completed",
+    habitsCompletedMessage:
+      "habits completed",
+    noTasksRecorded:
+      "No tasks recorded yet.",
+    noHabitsRecorded:
+      "No habits recorded yet.",
+
+    combinedActivity:
+      "Your combined activity level for today.",
+
+    execution: "EXECUTION",
+    milestoneProgress: "Milestone Progress",
+    milestoneDescription:
+      "Your goals become achievable when broken into smaller actions.",
+
+    completed: "Completed",
+    overall: "Overall",
+
+    focus: "FOCUS",
+    needsAttention: "Needs Attention",
+
+    nothingNeedsAttention:
+      "Nothing needs attention right now.",
+
+    yourJourney: "YOUR JOURNEY",
+
+    consistencyWorks:
+      "You are proving that consistency works.",
+    nextAchievement:
+      "Your next achievement is waiting.",
+
+    completedGoalMessage:
+      "You have completed",
+    keepTurning:
+      "Keep turning intention into action.",
+    keepWorking:
+      "Keep working on your goals. Every completed milestone moves you closer.",
+
+    completeOverview: "COMPLETE OVERVIEW",
+    allGoals: "All Goals",
+
+    noGoalsYet: "No goals yet",
+    addGoal:
+      "Add a goal to start measuring your long-term progress.",
+
+    statusCompleted: "✓ Completed",
+    statusActive: "● Active",
+
+    target: "Target",
+
+    keepGoing: "KEEP GOING",
+    finalTitle:
+      "Progress is built one deliberate action at a time.",
+    finalDescription:
+      "You do not need to have everything figured out. You only need to keep moving in the right direction.",
+  },
+
+  om: {
+    personalGrowthAnalytics:
+      "XIINXALA GUDDINA JIREENYAA",
+
+    heroTitle: "Eessa akka jirtu beeki.",
+    heroTitleAccent: "Gara deemtu ijaari.",
+    heroDescription:
+      "Guddinni kee lakkoofsa tokko qofa miti. Inni galmawwan hordoftu, amala irra deddeebitu fi hojii guyyaa guyyaan hojjettu irraa dhufa.",
+
+    lifeScore: "QABXII JIREENYAA",
+
+    currentPosition: "HAALA AMMA JIRTU",
+
+    excellentMomentum: "Guddina Olaanaa",
+    excellentMomentumDescription:
+      "Yeroo hunda gara jireenya barbaadduutti tarkaanfachaa jirta.",
+
+    strongMomentum: "Guddina Jabaa",
+    strongMomentumDescription:
+      "Hojiiwwan kee guddina hiika qabu uumaa jiru.",
+
+    growing: "Guddachaa Jira",
+    growingDescription:
+      "Guddina gochaa jirta. Itti fufiinsaa kee cimsuu itti fufi.",
+
+    building: "Ijaaramaa Jira",
+    buildingDescription:
+      "Tarkaanfiiwwan xixiqqoo fi itti fufiinsaan bu'aa guddaa uumaa jiru.",
+
+    readyToBegin: "Jalqabuuf Qophiidha",
+    readyToBeginDescription:
+      "Kallattii kaa'iitii tarkaanfii kaayyoo qabu fudhachuu jalqabi.",
+
+    goalProgress: "GUDDINA GALMAA",
+    averageAcrossGoals:
+      "Giddugaleessa galmawwan hunda",
+
+    goalsCompleted: "GALMAWWAN XUMURAMAN",
+    of: "irraa",
+
+    dailyActivity: "HOJII GUYYAA",
+    tasksHabitsToday:
+      "Hojiiwwanii fi amala har'aa",
+
+    milestones: "DANQARAAWWAN",
+
+    yourPosition: "HAALA KEESSA JIRTU",
+    overallGrowth: "Guddina Waliigalaa",
+
+    starting: "Jalqabaa",
+    buildingScale: "Ijaaramaa",
+    growingScale: "Guddachaa",
+    strong: "Jabaa",
+    excellent: "Olaanaa",
+
+    goals: "Galmawwan",
+    tasks: "Hojiiwwan",
+    habits: "Amalawwan",
+
+    distribution: "QOODAMSA",
+    goalMomentum: "Sochii Galmawwanii",
+
+    longTermDirection:
+      "KALLATTII YEROO DHEERAA",
+    goalProgressTitle: "Guddina Galmawwanii",
+    goalProgressDescription:
+      "Bu'aawwan barbaachisoo tokkoon tokkoon isaanii akkamitti gara fuulduraatti deemaa akka jiran ilaali.",
+
+    goal: "galma",
+    goalsPlural: "galmawwan",
+
+    progressStoryStarts:
+      "Seenaa guddina kee as irraa jalqabi.",
+    createFirstGoal:
+      "Galma kee isa jalqabaa uumi; guddinni kee asitti mul'ata.",
+
+    general: "Waliigalaa",
+
+    today: "HAR'A",
+    dailyActivityTitle: "Hojii Guyyaa",
+    dailyActivityDescription:
+      "Tarkaanfiiwwan xixiqqoon kee bu'aa yeroo dheeraa uumu.",
+
+    tasksCompleted: "Hojiiwwan Xumuraman",
+    habitsCompleted: "Amalawwan Xumuraman",
+    dailyScore: "Qabxii Guyyaa",
+
+    tasksCompletedMessage:
+      "hojii xumurame",
+    habitsCompletedMessage:
+      "amala xumurame",
+    noTasksRecorded:
+      "Hojiiwwan ammaaf hin galmoofne.",
+    noHabitsRecorded:
+      "Amalawwan ammaaf hin galmoofne.",
+
+    combinedActivity:
+      "Sadarkaa hojii walitti makamaa har'aa.",
+
+    execution: "RAAWWII",
+    milestoneProgress: "Guddina Danqaraawwan",
+    milestoneDescription:
+      "Galmawwan kee yeroo gara hojiiwwan xixiqqootti qoodamanitti raawwatamuu danda'u.",
+
+    completed: "Xumurame",
+    overall: "Waliigalaa",
+
+    focus: "XIYYEEFFANNOO",
+    needsAttention: "Xiyyeeffannoo Barbaada",
+
+    nothingNeedsAttention:
+      "Ammaaf wanti xiyyeeffannoo barbaadu hin jiru.",
+
+    yourJourney: "IMALA KEE",
+
+    consistencyWorks:
+      "Itti fufiinsi bu'aa akka qabu mirkaneessaa jirta.",
+    nextAchievement:
+      "Milkaa'inni kee itti aanu si eeggata.",
+
+    completedGoalMessage:
+      "Ati galma",
+    keepTurning:
+      "Yaada kee gara hojiiitti jijjiiruu itti fufi.",
+    keepWorking:
+      "Galmawwan kee irratti hojjechuu itti fufi. Danqaraan xumurame hundi gara galma keetti si dhiyeessa.",
+
+    completeOverview: "ILAALCHA GUUTUU",
+    allGoals: "Galmawwan Hunda",
+
+    noGoalsYet: "Ammaaf galmi hin jiru",
+    addGoal:
+      "Guddina yeroo dheeraa safaruuf galma tokko dabali.",
+
+    statusCompleted: "✓ Xumurame",
+    statusActive: "● Hojii Irra Jira",
+
+    target: "Kaayyoo",
+
+    keepGoing: "ITTI FUFII",
+    finalTitle:
+      "Guddinni tarkaanfiiwwan murannoo qaban tokko tokkoon ijaarama.",
+    finalDescription:
+      "Waan hunda beekuun si hin barbaachisu. Kallattii sirrii keessatti tarkaanfachuu itti fufuu qofa si barbaachisa.",
+  },
+
+  am: {
+    personalGrowthAnalytics:
+      "የግል እድገት ትንተና",
+
+    heroTitle: "ያሉበትን ቦታ ይወቁ።",
+    heroTitleAccent: "ወደሚሄዱበትን መንገድ ይገንቡ።",
+    heroDescription:
+      "እድገትዎ አንድ ቁጥር ብቻ አይደለም። የሚከተሏቸው ግቦች፣ የሚደግሟቸው ልምዶች እና በየቀኑ የሚያደርጓቸው ተግባራት ውጤት ነው።",
+
+    lifeScore: "የሕይወት ውጤት",
+
+    currentPosition: "የአሁኑ ሁኔታ",
+
+    excellentMomentum: "እጅግ ጥሩ እድገት",
+    excellentMomentumDescription:
+      "ወደሚፈልጉት ሕይወት በቀጣይነት እየተጓዙ ነው።",
+
+    strongMomentum: "ጠንካራ እድገት",
+    strongMomentumDescription:
+      "ተግባሮችዎ ትርጉም ያለው እድገት እየፈጠሩ ነው።",
+
+    growing: "እያደገ ነው",
+    growingDescription:
+      "እድገት እያደረጉ ነው። ቀጣይነትዎን ማጠናከር ይቀጥሉ።",
+
+    building: "እየተገነባ ነው",
+    buildingDescription:
+      "ትንንሽ ተከታታይ ተግባራት ትልቅ ውጤት እየፈጠሩ ነው።",
+
+    readyToBegin: "ለመጀመር ዝግጁ",
+    readyToBeginDescription:
+      "አቅጣጫ ይወስኑና በዓላማ የተመራ ተግባር ይጀምሩ።",
+
+    goalProgress: "የግብ እድገት",
+    averageAcrossGoals:
+      "በሁሉም ግቦች አማካይ",
+
+    goalsCompleted: "የተጠናቀቁ ግቦች",
+    of: "ከ",
+
+    dailyActivity: "የዕለት ተግባር",
+    tasksHabitsToday:
+      "የዛሬ ተግባራት + ልምዶች",
+
+    milestones: "የእድገት ደረጃዎች",
+
+    yourPosition: "የእርስዎ ሁኔታ",
+    overallGrowth: "አጠቃላይ እድገት",
+
+    starting: "መጀመሪያ",
+    buildingScale: "እየተገነባ",
+    growingScale: "እያደገ",
+    strong: "ጠንካራ",
+    excellent: "እጅግ ጥሩ",
+
+    goals: "ግቦች",
+    tasks: "ተግባራት",
+    habits: "ልምዶች",
+
+    distribution: "ስርጭት",
+    goalMomentum: "የግቦች እድገት",
+
+    longTermDirection:
+      "የረጅም ጊዜ አቅጣጫ",
+    goalProgressTitle: "የግቦች እድገት",
+    goalProgressDescription:
+      "እያንዳንዱ አስፈላጊ ውጤት እንዴት ወደፊት እየተራመደ እንደሆነ ይመልከቱ።",
+
+    goal: "ግብ",
+    goalsPlural: "ግቦች",
+
+    progressStoryStarts:
+      "የእድገት ታሪክዎ ከዚህ ይጀምራል።",
+    createFirstGoal:
+      "የመጀመሪያ ግብዎን ይፍጠሩ፤ እድገትዎ እዚህ ይታያል።",
+
+    general: "አጠቃላይ",
+
+    today: "ዛሬ",
+    dailyActivityTitle: "የዕለት ተግባር",
+    dailyActivityDescription:
+      "ትንንሽ ተግባራትዎ የረጅም ጊዜ ውጤትዎን ይፈጥራሉ።",
+
+    tasksCompleted: "የተጠናቀቁ ተግባራት",
+    habitsCompleted: "የተጠናቀቁ ልምዶች",
+    dailyScore: "የዕለት ውጤት",
+
+    tasksCompletedMessage:
+      "ተግባራት ተጠናቀዋል",
+    habitsCompletedMessage:
+      "ልምዶች ተጠናቀዋል",
+    noTasksRecorded:
+      "እስካሁን ምንም ተግባር አልተመዘገበም።",
+    noHabitsRecorded:
+      "እስካሁን ምንም ልምድ አልተመዘገበም።",
+
+    combinedActivity:
+      "የዛሬ የተዋሃደ የተግባር ደረጃ።",
+
+    execution: "አፈጻጸም",
+    milestoneProgress:
+      "የደረጃዎች እድገት",
+    milestoneDescription:
+      "ግቦችዎን ወደ ትንንሽ ተግባራት ሲከፋፍሉ ለመሳካት ይበልጥ ቀላል ይሆናሉ።",
+
+    completed: "ተጠናቋል",
+    overall: "አጠቃላይ",
+
+    focus: "ትኩረት",
+    needsAttention: "ትኩረት የሚፈልጉ",
+
+    nothingNeedsAttention:
+      "አሁን ትኩረት የሚፈልግ ነገር የለም።",
+
+    yourJourney: "የእርስዎ ጉዞ",
+
+    consistencyWorks:
+      "ቀጣይነት ውጤት እንደሚያመጣ እያረጋገጡ ነው።",
+    nextAchievement:
+      "ቀጣዩ ስኬትዎ እየጠበቀዎት ነው።",
+
+    completedGoalMessage:
+      "ያጠናቀቁት",
+    keepTurning:
+      "ዓላማዎን ወደ ተግባር መቀየርዎን ይቀጥሉ።",
+    keepWorking:
+      "በግቦችዎ ላይ መስራትዎን ይቀጥሉ። የተጠናቀቀ እያንዳንዱ ደረጃ ወደ ግብዎ ያቀርብዎታል።",
+
+    completeOverview: "ሙሉ እይታ",
+    allGoals: "ሁሉም ግቦች",
+
+    noGoalsYet: "እስካሁን ግብ የለም",
+    addGoal:
+      "የረጅም ጊዜ እድገትዎን ለመለካት ግብ ይጨምሩ።",
+
+    statusCompleted: "✓ ተጠናቋል",
+    statusActive: "● ንቁ",
+
+    target: "ዒላማ",
+
+    keepGoing: "ይቀጥሉ",
+    finalTitle:
+      "እድገት በዓላማ የተመሩ ተግባራት አንድ በአንድ በመገንባት ይፈጠራል።",
+    finalDescription:
+      "ሁሉንም ነገር ማወቅ አያስፈልግዎትም። ወደ ትክክለኛው አቅጣጫ መሄድዎን መቀጠል ብቻ ያስፈልግዎታል።",
+  },
+};
 
 /* =========================================================
-   SAFE STORAGE
+   STORAGE HELPERS
    ========================================================= */
 
 function readStorage(keys, fallback = null) {
@@ -32,7 +474,10 @@ function readStorage(keys, fallback = null) {
 
       const parsed = JSON.parse(saved);
 
-      if (parsed !== null && parsed !== undefined) {
+      if (
+        parsed !== null &&
+        parsed !== undefined
+      ) {
         return parsed;
       }
     } catch (error) {
@@ -45,11 +490,6 @@ function readStorage(keys, fallback = null) {
 
   return fallback;
 }
-
-
-/* =========================================================
-   ARRAY NORMALIZER
-   ========================================================= */
 
 function toArray(value) {
   if (Array.isArray(value)) {
@@ -76,11 +516,6 @@ function toArray(value) {
   return [];
 }
 
-
-/* =========================================================
-   BOOLEAN NORMALIZER
-   ========================================================= */
-
 function isCompletedValue(value) {
   if (value === true) {
     return true;
@@ -94,28 +529,21 @@ function isCompletedValue(value) {
     const normalized =
       value.trim().toLowerCase();
 
-    return (
-      normalized === "true" ||
-      normalized === "completed" ||
-      normalized === "complete" ||
-      normalized === "done" ||
-      normalized === "finished" ||
-      normalized === "yes"
-    );
+    return [
+      "true",
+      "completed",
+      "complete",
+      "done",
+      "finished",
+      "yes",
+    ].includes(normalized);
   }
 
   return false;
 }
 
-
-/* =========================================================
-   TASK COMPLETION
-   ========================================================= */
-
 function isTaskCompleted(task) {
-  if (!task) {
-    return false;
-  }
+  if (!task) return false;
 
   return (
     isCompletedValue(task.completed) ||
@@ -130,15 +558,8 @@ function isTaskCompleted(task) {
   );
 }
 
-
-/* =========================================================
-   HABIT COMPLETION
-   ========================================================= */
-
 function isHabitCompleted(habit) {
-  if (!habit) {
-    return false;
-  }
+  if (!habit) return false;
 
   return (
     isCompletedValue(habit.completed) ||
@@ -154,15 +575,8 @@ function isHabitCompleted(habit) {
   );
 }
 
-
-/* =========================================================
-   GOAL PROGRESS
-   ========================================================= */
-
 function getGoalProgress(goal) {
-  if (!goal) {
-    return 0;
-  }
+  if (!goal) return 0;
 
   const values = [
     goal.progress,
@@ -184,32 +598,20 @@ function getGoalProgress(goal) {
   return 0;
 }
 
-
-/* =========================================================
-   GOAL TITLE
-   ========================================================= */
-
-function getGoalTitle(goal) {
+function getGoalTitle(goal, fallback) {
   return (
     goal?.title ||
     goal?.name ||
     goal?.goal ||
-    "Untitled Goal"
+    fallback
   );
 }
-
-
-/* =========================================================
-   TODAY DATE
-   ========================================================= */
 
 function isSameCalendarDate(
   value,
   today = new Date()
 ) {
-  if (!value) {
-    return false;
-  }
+  if (!value) return false;
 
   const date = new Date(value);
 
@@ -227,15 +629,8 @@ function isSameCalendarDate(
   );
 }
 
-
-/* =========================================================
-   FIND DATE INSIDE OBJECT
-   ========================================================= */
-
 function objectMatchesToday(object) {
-  if (!object) {
-    return false;
-  }
+  if (!object) return false;
 
   const possibleDates = [
     object.date,
@@ -252,96 +647,33 @@ function objectMatchesToday(object) {
   );
 }
 
-
 /* =========================================================
-   DAILY PLANNER EXTRACTION
+   DAILY PLANNER
    ========================================================= */
 
-/*
-  Daily Planner is now the source of truth.
-
-  Supported structures include:
-
-  [
-    {
-      day: 1,
-      plans: [...]
-    }
-  ]
-
-  OR
-
-  {
-    days: [
-      {
-        day: 1,
-        plans: [...]
-      }
-    ]
-  }
-
-  OR
-
-  {
-    1: {
-      plans: [...]
-    },
-    2: {
-      plans: [...]
-    }
-  }
-*/
-
 function getPlannerDays(plannerData) {
-  if (!plannerData) {
-    return [];
-  }
+  if (!plannerData) return [];
 
-  /* Array of days */
   if (Array.isArray(plannerData)) {
     return plannerData;
   }
 
-  /* { days: [...] } */
-  if (
-    Array.isArray(
-      plannerData.days
-    )
-  ) {
+  if (Array.isArray(plannerData.days)) {
     return plannerData.days;
   }
 
-  /* { data: [...] } */
-  if (
-    Array.isArray(
-      plannerData.data
-    )
-  ) {
+  if (Array.isArray(plannerData.data)) {
     return plannerData.data;
   }
 
-  /* { items: [...] } */
-  if (
-    Array.isArray(
-      plannerData.items
-    )
-  ) {
+  if (Array.isArray(plannerData.items)) {
     return plannerData.items;
   }
 
-  /*
-    Object keyed by day number:
-    {
-      "1": {...},
-      "2": {...}
-    }
-  */
   if (
     typeof plannerData === "object"
   ) {
-    return Object.entries(
-      plannerData
-    )
+    return Object.entries(plannerData)
       .filter(
         ([key]) =>
           ![
@@ -350,15 +682,13 @@ function getPlannerDays(plannerData) {
             "metadata",
           ].includes(key)
       )
-      .map(
-        ([key, value]) => ({
-          ...(value || {}),
-          dayNumber:
-            value?.dayNumber ??
-            value?.day ??
-            Number(key),
-        })
-      )
+      .map(([key, value]) => ({
+        ...(value || {}),
+        dayNumber:
+          value?.dayNumber ??
+          value?.day ??
+          Number(key),
+      }))
       .filter(
         (day) =>
           day &&
@@ -369,15 +699,8 @@ function getPlannerDays(plannerData) {
   return [];
 }
 
-
-/* =========================================================
-   EXTRACT PLANS
-   ========================================================= */
-
 function getPlansFromDay(day) {
-  if (!day) {
-    return [];
-  }
+  if (!day) return [];
 
   if (Array.isArray(day.plans)) {
     return day.plans;
@@ -394,40 +717,31 @@ function getPlansFromDay(day) {
   return [];
 }
 
-
-/* =========================================================
-   EXTRACT TASKS FROM PLANS
-   ========================================================= */
-
 function getTasksFromPlannerDays(days) {
   const tasks = [];
 
   days.forEach((day) => {
-    const plans =
-      getPlansFromDay(day);
+    const plans = getPlansFromDay(day);
 
     plans.forEach((plan) => {
-      const planTasks =
-        Array.isArray(plan?.tasks)
-          ? plan.tasks
-          : [];
+      const planTasks = Array.isArray(
+        plan?.tasks
+      )
+        ? plan.tasks
+        : [];
 
       planTasks.forEach((task) => {
         tasks.push({
           ...task,
-
           plannerDay:
             day?.dayNumber ??
             day?.day ??
             day?.number,
-
           plannerDate:
             day?.date ??
             day?.dayDate ??
             day?.calendarDate,
-
           planId: plan?.id,
-
           planTitle:
             plan?.title ||
             plan?.name ||
@@ -440,40 +754,31 @@ function getTasksFromPlannerDays(days) {
   return tasks;
 }
 
-
-/* =========================================================
-   EXTRACT HABITS FROM PLANS
-   ========================================================= */
-
 function getHabitsFromPlannerDays(days) {
   const habits = [];
 
   days.forEach((day) => {
-    const plans =
-      getPlansFromDay(day);
+    const plans = getPlansFromDay(day);
 
     plans.forEach((plan) => {
-      const planHabits =
-        Array.isArray(plan?.habits)
-          ? plan.habits
-          : [];
+      const planHabits = Array.isArray(
+        plan?.habits
+      )
+        ? plan.habits
+        : [];
 
       planHabits.forEach((habit) => {
         habits.push({
           ...habit,
-
           plannerDay:
             day?.dayNumber ??
             day?.day ??
             day?.number,
-
           plannerDate:
             day?.date ??
             day?.dayDate ??
             day?.calendarDate,
-
           planId: plan?.id,
-
           planTitle:
             plan?.title ||
             plan?.name ||
@@ -486,97 +791,91 @@ function getHabitsFromPlannerDays(days) {
   return habits;
 }
 
-
-/* =========================================================
-   CURRENT PLANNER DAY
-   ========================================================= */
-
 function findTodayPlannerDay(days) {
   if (!Array.isArray(days)) {
     return null;
   }
 
-  /*
-    First try explicit date fields.
-  */
-
-  const dateMatch =
-    days.find((day) =>
-      objectMatchesToday(day)
-    );
+  const dateMatch = days.find(
+    objectMatchesToday
+  );
 
   if (dateMatch) {
     return dateMatch;
   }
 
-  /*
-    If the day object itself has a date.
-    */
-
-  const planDateMatch =
-    days.find((day) => {
+  const planDateMatch = days.find(
+    (day) => {
       const plans =
         getPlansFromDay(day);
 
       return plans.some(
-        (plan) =>
-          objectMatchesToday(plan)
+        objectMatchesToday
       );
-    });
+    }
+  );
 
   if (planDateMatch) {
     return planDateMatch;
   }
 
   /*
-    If Daily Planner stores JavaScript
-    day information as todayDay.
+    NOTE:
+    The Daily Planner in this project uses
+    Ethiopian day numbers. Therefore this
+    fallback only applies when a normal
+    calendar day number is explicitly stored.
   */
 
   const todayDay =
     new Date().getDate();
 
-  const numericMatch =
+  return (
     days.find((day) => {
-      const number =
-        Number(
-          day?.dayNumber ??
+      const number = Number(
+        day?.dayNumber ??
           day?.day ??
           day?.number
-        );
+      );
 
       return (
         Number.isFinite(number) &&
         number === todayDay
       );
-    });
-
-  return numericMatch || null;
+    }) || null
+  );
 }
 
-
 /* =========================================================
-   PROGRESS PAGE
+   PROGRESS
    ========================================================= */
 
 function Progress() {
+  const { language } = useLanguage();
 
-  /* =======================================================
-     FORCE REFRESH WHEN DAILY PLANNER CHANGES
-     ======================================================= */
+  const currentLanguage =
+    PROGRESS_TRANSLATIONS[language]
+      ? language
+      : "en";
+
+  const tr =
+    PROGRESS_TRANSLATIONS[
+      currentLanguage
+    ];
 
   const [refreshKey, setRefreshKey] =
     useState(0);
 
+  /* =======================================================
+     REFRESH
+     ======================================================= */
 
   useEffect(() => {
-
     const refresh = () => {
       setRefreshKey(
         (value) => value + 1
       );
     };
-
 
     window.addEventListener(
       "storage",
@@ -588,24 +887,10 @@ function Progress() {
       refresh
     );
 
-
-    /*
-      Same-tab localStorage changes do not
-      automatically trigger "storage".
-
-      Therefore we periodically check the
-      Daily Planner.
-    */
-
     const interval =
-      setInterval(
-        refresh,
-        1000
-      );
-
+      setInterval(refresh, 1000);
 
     return () => {
-
       window.removeEventListener(
         "storage",
         refresh
@@ -618,21 +903,17 @@ function Progress() {
 
       clearInterval(interval);
     };
-
   }, []);
 
-
   /* =======================================================
-     LOAD GOALS
+     GOALS
      ======================================================= */
 
   const goals = useMemo(() => {
-
-    const saved =
-      readStorage(
-        GOALS_STORAGE_KEYS,
-        []
-      );
+    const saved = readStorage(
+      GOALS_STORAGE_KEYS,
+      []
+    );
 
     if (Array.isArray(saved)) {
       return saved;
@@ -646,91 +927,57 @@ function Progress() {
     }
 
     return [];
-
   }, [refreshKey]);
 
-
   /* =======================================================
-     LOAD DAILY PLANNER
+     DAILY PLANNER
      ======================================================= */
 
-  const plannerData = useMemo(() => {
+  const plannerData = useMemo(
+    () =>
+      readStorage(
+        DAILY_PLANNER_STORAGE_KEY,
+        null
+      ),
+    [refreshKey]
+  );
 
-    return readStorage(
-      DAILY_PLANNER_STORAGE_KEY,
-      null
-    );
+  const plannerDays = useMemo(
+    () =>
+      getPlannerDays(plannerData),
+    [plannerData]
+  );
 
-  }, [refreshKey]);
+  const todayPlannerDay = useMemo(
+    () =>
+      findTodayPlannerDay(
+        plannerDays
+      ),
+    [plannerDays]
+  );
 
+  const plannerTasks = useMemo(
+    () =>
+      getTasksFromPlannerDays(
+        plannerDays
+      ),
+    [plannerDays]
+  );
 
-  /* =======================================================
-     PLANNER DAYS
-     ======================================================= */
-
-  const plannerDays = useMemo(() => {
-
-    return getPlannerDays(
-      plannerData
-    );
-
-  }, [plannerData]);
-
-
-  /* =======================================================
-     TODAY'S PLANNER DAY
-     ======================================================= */
-
-  const todayPlannerDay = useMemo(() => {
-
-    return findTodayPlannerDay(
-      plannerDays
-    );
-
-  }, [plannerDays]);
-
-
-  /* =======================================================
-     ALL PLANNER TASKS
-     ======================================================= */
-
-  const plannerTasks = useMemo(() => {
-
-    return getTasksFromPlannerDays(
-      plannerDays
-    );
-
-  }, [plannerDays]);
-
-
-  /* =======================================================
-     ALL PLANNER HABITS
-     ======================================================= */
-
-  const plannerHabits = useMemo(() => {
-
-    return getHabitsFromPlannerDays(
-      plannerDays
-    );
-
-  }, [plannerDays]);
-
+  const plannerHabits = useMemo(
+    () =>
+      getHabitsFromPlannerDays(
+        plannerDays
+      ),
+    [plannerDays]
+  );
 
   /* =======================================================
      TODAY TASKS
      ======================================================= */
 
   const todayTasks = useMemo(() => {
-
-    /*
-      Best case:
-      today planner day exists.
-
-      Use only tasks belonging to that day.
-    */
-
     if (todayPlannerDay) {
-
       const plans =
         getPlansFromDay(
           todayPlannerDay
@@ -739,14 +986,12 @@ function Progress() {
       const tasks = [];
 
       plans.forEach((plan) => {
-
         const planTasks =
           Array.isArray(plan?.tasks)
             ? plan.tasks
             : [];
 
         planTasks.forEach((task) => {
-
           tasks.push({
             ...task,
             planId: plan?.id,
@@ -755,45 +1000,30 @@ function Progress() {
               plan?.name ||
               "",
           });
-
         });
-
       });
 
       return tasks;
     }
 
-
-    /*
-      Fallback:
-      explicit date on tasks.
-    */
-
-    const datedTasks =
-      plannerTasks.filter(
-        (task) =>
-          task?.date &&
-          isSameCalendarDate(
-            task.date
-          )
-      );
-
-    return datedTasks;
-
+    return plannerTasks.filter(
+      (task) =>
+        task?.date &&
+        isSameCalendarDate(
+          task.date
+        )
+    );
   }, [
     todayPlannerDay,
     plannerTasks,
   ]);
-
 
   /* =======================================================
      TODAY HABITS
      ======================================================= */
 
   const todayHabits = useMemo(() => {
-
     if (todayPlannerDay) {
-
       const plans =
         getPlansFromDay(
           todayPlannerDay
@@ -802,83 +1032,70 @@ function Progress() {
       const habits = [];
 
       plans.forEach((plan) => {
-
         const planHabits =
           Array.isArray(plan?.habits)
             ? plan.habits
             : [];
 
-        planHabits.forEach((habit) => {
-
-          habits.push({
-            ...habit,
-            planId: plan?.id,
-            planTitle:
-              plan?.title ||
-              plan?.name ||
-              "",
-          });
-
-        });
-
+        planHabits.forEach(
+          (habit) => {
+            habits.push({
+              ...habit,
+              planId: plan?.id,
+              planTitle:
+                plan?.title ||
+                plan?.name ||
+                "",
+            });
+          }
+        );
       });
 
       return habits;
     }
 
-
-    const datedHabits =
-      plannerHabits.filter(
-        (habit) =>
-          habit?.date &&
-          isSameCalendarDate(
-            habit.date
-          )
-      );
-
-    return datedHabits;
-
+    return plannerHabits.filter(
+      (habit) =>
+        habit?.date &&
+        isSameCalendarDate(
+          habit.date
+        )
+    );
   }, [
     todayPlannerDay,
     plannerHabits,
   ]);
-
 
   /* =======================================================
      DAILY STATISTICS
      ======================================================= */
 
   const dailyStats = useMemo(() => {
-
     const completedTasks =
       todayTasks.filter(
         isTaskCompleted
       ).length;
-
 
     const completedHabits =
       todayHabits.filter(
         isHabitCompleted
       ).length;
 
-
     const total =
       todayTasks.length +
       todayHabits.length;
-
 
     const completed =
       completedTasks +
       completedHabits;
 
-
     const completion =
       total > 0
         ? Math.round(
-            (completed / total) * 100
+            (completed / total) *
+              100
           )
         : 0;
-
 
     return {
       totalTasks:
@@ -897,22 +1114,17 @@ function Progress() {
 
       completion,
     };
-
   }, [
     todayTasks,
     todayHabits,
   ]);
-
 
   /* =======================================================
      GOAL ANALYTICS
      ======================================================= */
 
   const goalAnalytics = useMemo(() => {
-
-    const total =
-      goals.length;
-
+    const total = goals.length;
 
     const completed =
       goals.filter(
@@ -921,11 +1133,8 @@ function Progress() {
             "Completed" ||
           goal?.status ===
             "completed" ||
-          getGoalProgress(
-            goal
-          ) >= 100
+          getGoalProgress(goal) >= 100
       ).length;
-
 
     const active =
       goals.filter(
@@ -934,17 +1143,13 @@ function Progress() {
             "Completed" &&
           goal?.status !==
             "completed" &&
-          getGoalProgress(
-            goal
-          ) < 100
+          getGoalProgress(goal) < 100
       ).length;
-
 
     const progressValues =
       goals.map(
         getGoalProgress
       );
-
 
     const average =
       total > 0
@@ -957,21 +1162,18 @@ function Progress() {
           )
         : 0;
 
-
     const completionRate =
       total > 0
         ? Math.round(
-            (completed / total) * 100
+            (completed / total) *
+              100
           )
         : 0;
-
 
     let milestoneTotal = 0;
     let milestoneCompleted = 0;
 
-
     goals.forEach((goal) => {
-
       const milestones =
         Array.isArray(
           goal?.milestones
@@ -979,10 +1181,8 @@ function Progress() {
           ? goal.milestones
           : [];
 
-
       milestoneTotal +=
         milestones.length;
-
 
       milestoneCompleted +=
         milestones.filter(
@@ -998,9 +1198,7 @@ function Progress() {
             milestone?.status ===
               "completed"
         ).length;
-
     });
-
 
     const milestoneRate =
       milestoneTotal > 0
@@ -1010,7 +1208,6 @@ function Progress() {
               100
           )
         : 0;
-
 
     return {
       total,
@@ -1022,152 +1219,86 @@ function Progress() {
       milestoneCompleted,
       milestoneRate,
     };
-
   }, [goals]);
-
 
   /* =======================================================
      LIFE SCORE
      ======================================================= */
 
   const lifeScore = useMemo(() => {
-
     const goalProgress =
       goalAnalytics.average;
-
-
-    const goalCompletion =
-      goalAnalytics.completionRate;
-
-
-    const activity =
-      dailyStats.completion;
-
-
-    /*
-      Same scoring model as Dashboard:
-      Goals + Tasks + Habits
-
-      Goal = 40%
-      Tasks = 30%
-      Habits = 30%
-    */
 
     const taskProgress =
       dailyStats.totalTasks > 0
         ? Math.round(
-            (
-              dailyStats.completedTasks /
-              dailyStats.totalTasks
-            ) * 100
+            (dailyStats.completedTasks /
+              dailyStats.totalTasks) *
+              100
           )
         : 0;
-
 
     const habitProgress =
       dailyStats.totalHabits > 0
         ? Math.round(
-            (
-              dailyStats.completedHabits /
-              dailyStats.totalHabits
-            ) * 100
+            (dailyStats.completedHabits /
+              dailyStats.totalHabits) *
+              100
           )
         : 0;
 
-
-    let score = 0;
-
-
-    /*
-      If there is no daily activity,
-      do not allow empty tasks/habits
-      to artificially destroy the score.
-    */
-
-    const hasGoals =
-      goalAnalytics.total > 0;
-
-    const hasTasks =
-      dailyStats.totalTasks > 0;
-
-    const hasHabits =
-      dailyStats.totalHabits > 0;
-
-
     const components = [];
 
-
-    if (hasGoals) {
+    if (goalAnalytics.total > 0) {
       components.push({
         value: goalProgress,
         weight: 0.4,
       });
     }
 
-
-    if (hasTasks) {
+    if (dailyStats.totalTasks > 0) {
       components.push({
         value: taskProgress,
         weight: 0.3,
       });
     }
 
-
-    if (hasHabits) {
+    if (dailyStats.totalHabits > 0) {
       components.push({
         value: habitProgress,
         weight: 0.3,
       });
     }
 
-
-    if (components.length > 0) {
-
-      const totalWeight =
-        components.reduce(
-          (sum, item) =>
-            sum + item.weight,
-          0
-        );
-
-
-      score =
-        components.reduce(
-          (sum, item) =>
-            sum +
-            item.value *
-              (
-                item.weight /
-                totalWeight
-              ),
-          0
-        );
-
+    if (components.length === 0) {
+      return 0;
     }
 
+    const totalWeight =
+      components.reduce(
+        (sum, item) =>
+          sum + item.weight,
+        0
+      );
 
-    /*
-      Keep activity variable referenced so
-      the calculation remains clear.
-    */
-
-    void goalCompletion;
-    void activity;
-
+    const score =
+      components.reduce(
+        (sum, item) =>
+          sum +
+          item.value *
+            (item.weight /
+              totalWeight),
+        0
+      );
 
     return Math.min(
       100,
-      Math.max(
-        0,
-        Math.round(score)
-      )
+      Math.max(0, Math.round(score))
     );
-
   }, [
     goalAnalytics,
     dailyStats,
   ]);
-
 
   /* =======================================================
      JOURNEY STATUS
@@ -1175,79 +1306,51 @@ function Progress() {
 
   const journeyStatus =
     useMemo(() => {
-
       if (lifeScore >= 90) {
-
         return {
           label:
-            "Excellent Momentum",
-
+            tr.excellentMomentum,
           description:
-            "You are consistently moving toward the life you want.",
-
+            tr.excellentMomentumDescription,
           icon: "✦",
         };
-
       }
-
 
       if (lifeScore >= 75) {
-
         return {
           label:
-            "Strong Momentum",
-
+            tr.strongMomentum,
           description:
-            "Your actions are creating meaningful progress.",
-
+            tr.strongMomentumDescription,
           icon: "↗",
         };
-
       }
-
 
       if (lifeScore >= 50) {
-
         return {
-          label: "Growing",
-
+          label: tr.growing,
           description:
-            "You are making progress. Keep building consistency.",
-
+            tr.growingDescription,
           icon: "◈",
         };
-
       }
-
 
       if (lifeScore > 0) {
-
         return {
-          label: "Building",
-
+          label: tr.building,
           description:
-            "Small consistent actions are starting to compound.",
-
+            tr.buildingDescription,
           icon: "◆",
         };
-
       }
 
-
       return {
-        label:
-          "Ready to Begin",
-
+        label: tr.readyToBegin,
         description:
-          "Set a direction and start taking deliberate action.",
-
+          tr.readyToBeginDescription,
         icon: "○",
       };
-
-    }, [
-      lifeScore,
-    ]);
-
+    }, [lifeScore, tr]);
 
   /* =======================================================
      GOAL DISTRIBUTION
@@ -1255,40 +1358,25 @@ function Progress() {
 
   const goalDistribution =
     useMemo(() => {
-
       let starting = 0;
       let building = 0;
       let progressing = 0;
       let advanced = 0;
 
-
       goals.forEach((goal) => {
-
         const progress =
-          getGoalProgress(
-            goal
-          );
-
+          getGoalProgress(goal);
 
         if (progress >= 75) {
           advanced++;
-
-        } else if (
-          progress >= 40
-        ) {
+        } else if (progress >= 40) {
           progressing++;
-
-        } else if (
-          progress > 0
-        ) {
+        } else if (progress > 0) {
           building++;
-
         } else {
           starting++;
         }
-
       });
-
 
       return {
         starting,
@@ -1296,67 +1384,66 @@ function Progress() {
         progressing,
         advanced,
       };
-
     }, [goals]);
-
 
   /* =======================================================
      TOP GOALS
      ======================================================= */
 
-  const topGoals =
-    useMemo(() => {
-
-      return [...goals]
+  const topGoals = useMemo(
+    () =>
+      [...goals]
         .sort(
           (a, b) =>
             getGoalProgress(b) -
             getGoalProgress(a)
         )
-        .slice(0, 5);
-
-    }, [goals]);
-
+        .slice(0, 5),
+    [goals]
+  );
 
   /* =======================================================
      NEEDS ATTENTION
      ======================================================= */
 
   const needsAttention =
-    useMemo(() => {
-
-      return [...goals]
-        .filter(
-          (goal) =>
-            goal?.status !==
-              "Completed" &&
-            goal?.status !==
-              "completed" &&
-            getGoalProgress(
-              goal
-            ) < 100
-        )
-        .sort(
-          (a, b) =>
-            getGoalProgress(a) -
-            getGoalProgress(b)
-        )
-        .slice(0, 3);
-
-    }, [goals]);
-
+    useMemo(
+      () =>
+        [...goals]
+          .filter(
+            (goal) =>
+              goal?.status !==
+                "Completed" &&
+              goal?.status !==
+                "completed" &&
+              getGoalProgress(goal) <
+                100
+          )
+          .sort(
+            (a, b) =>
+              getGoalProgress(a) -
+              getGoalProgress(b)
+          )
+          .slice(0, 3),
+      [goals]
+    );
 
   /* =======================================================
      DATE
      ======================================================= */
 
-  const today =
-    new Date();
+  const today = new Date();
 
+  const dateLocale =
+    currentLanguage === "om"
+      ? "om-ET"
+      : currentLanguage === "am"
+      ? "am-ET"
+      : "en-US";
 
   const formattedDate =
     today.toLocaleDateString(
-      undefined,
+      dateLocale,
       {
         weekday: "long",
         month: "long",
@@ -1365,14 +1452,12 @@ function Progress() {
       }
     );
 
-
   /* =======================================================
-     CLAMP
+     HELPERS
      ======================================================= */
 
-  const clamp = (value) => {
-
-    return Math.min(
+  const clamp = (value) =>
+    Math.min(
       100,
       Math.max(
         0,
@@ -1380,8 +1465,23 @@ function Progress() {
       )
     );
 
-  };
+  const taskProgress =
+    dailyStats.totalTasks > 0
+      ? Math.round(
+          (dailyStats.completedTasks /
+            dailyStats.totalTasks) *
+            100
+        )
+      : 0;
 
+  const habitProgress =
+    dailyStats.totalHabits > 0
+      ? Math.round(
+          (dailyStats.completedHabits /
+            dailyStats.totalHabits) *
+            100
+        )
+      : 0;
 
   /* =======================================================
      RENDER
@@ -1390,52 +1490,34 @@ function Progress() {
   return (
     <div className="progress-page">
 
-      {/* =================================================
-          HERO
-          ================================================= */}
+      {/* HERO */}
 
       <header className="progress-hero">
 
         <div className="progress-hero-content">
 
           <div className="progress-eyebrow">
-
             <span className="progress-eyebrow-dot" />
-
-            PERSONAL GROWTH ANALYTICS
-
+            {tr.personalGrowthAnalytics}
           </div>
 
-
           <h1>
-
-            Know where you are.
-
+            {tr.heroTitle}
             <span>
-              {" "}Build where you're going.
+              {" "}
+              {tr.heroTitleAccent}
             </span>
-
           </h1>
 
-
           <p>
-
-            Your progress is not one number.
-            It is the result of the goals you
-            pursue, the habits you repeat, and
-            the actions you take every day.
-
+            {tr.heroDescription}
           </p>
-
 
           <div className="progress-date">
             {formattedDate}
           </div>
 
         </div>
-
-
-        {/* LIFE SCORE */}
 
         <div className="life-score-orb">
 
@@ -1444,7 +1526,7 @@ function Progress() {
             <div className="life-score-inner">
 
               <span>
-                LIFE SCORE
+                {tr.lifeScore}
               </span>
 
               <strong>
@@ -1463,10 +1545,7 @@ function Progress() {
 
       </header>
 
-
-      {/* =================================================
-          JOURNEY STATUS
-          ================================================= */}
+      {/* JOURNEY STATUS */}
 
       <section className="journey-status">
 
@@ -1477,7 +1556,7 @@ function Progress() {
         <div>
 
           <span>
-            CURRENT POSITION
+            {tr.currentPosition}
           </span>
 
           <h2>
@@ -1492,10 +1571,7 @@ function Progress() {
 
       </section>
 
-
-      {/* =================================================
-          CORE METRICS
-          ================================================= */}
+      {/* CORE METRICS */}
 
       <section className="progress-metrics">
 
@@ -1508,7 +1584,7 @@ function Progress() {
           <div>
 
             <span>
-              GOAL PROGRESS
+              {tr.goalProgress}
             </span>
 
             <strong>
@@ -1516,13 +1592,12 @@ function Progress() {
             </strong>
 
             <small>
-              Average across goals
+              {tr.averageAcrossGoals}
             </small>
 
           </div>
 
         </article>
-
 
         <article className="metric-card">
 
@@ -1533,7 +1608,7 @@ function Progress() {
           <div>
 
             <span>
-              GOALS COMPLETED
+              {tr.goalsCompleted}
             </span>
 
             <strong>
@@ -1541,14 +1616,14 @@ function Progress() {
             </strong>
 
             <small>
-              {goalAnalytics.completed} of{" "}
+              {goalAnalytics.completed}{" "}
+              {tr.of}{" "}
               {goalAnalytics.total}
             </small>
 
           </div>
 
         </article>
-
 
         <article className="metric-card">
 
@@ -1559,7 +1634,7 @@ function Progress() {
           <div>
 
             <span>
-              DAILY ACTIVITY
+              {tr.dailyActivity}
             </span>
 
             <strong>
@@ -1567,13 +1642,12 @@ function Progress() {
             </strong>
 
             <small>
-              Tasks + habits today
+              {tr.tasksHabitsToday}
             </small>
 
           </div>
 
         </article>
-
 
         <article className="metric-card">
 
@@ -1584,7 +1658,7 @@ function Progress() {
           <div>
 
             <span>
-              MILESTONES
+              {tr.milestones}
             </span>
 
             <strong>
@@ -1593,7 +1667,7 @@ function Progress() {
 
             <small>
               {goalAnalytics.milestoneCompleted}{" "}
-              of{" "}
+              {tr.of}{" "}
               {goalAnalytics.milestoneTotal}
             </small>
 
@@ -1603,14 +1677,9 @@ function Progress() {
 
       </section>
 
-
-      {/* =================================================
-          MAIN ANALYTICS
-          ================================================= */}
+      {/* MAIN ANALYTICS */}
 
       <section className="analytics-grid">
-
-        {/* OVERALL */}
 
         <article className="analytics-card overall-card">
 
@@ -1619,11 +1688,11 @@ function Progress() {
             <div>
 
               <span className="section-kicker">
-                YOUR POSITION
+                {tr.yourPosition}
               </span>
 
               <h2>
-                Overall Growth
+                {tr.overallGrowth}
               </h2>
 
             </div>
@@ -1633,7 +1702,6 @@ function Progress() {
             </span>
 
           </div>
-
 
           <div className="large-progress">
 
@@ -1647,64 +1715,51 @@ function Progress() {
 
           </div>
 
-
           <div className="progress-scale">
 
-            <span>Starting</span>
-            <span>Building</span>
-            <span>Growing</span>
-            <span>Strong</span>
-            <span>Excellent</span>
+            <span>{tr.starting}</span>
+            <span>{tr.buildingScale}</span>
+            <span>{tr.growingScale}</span>
+            <span>{tr.strong}</span>
+            <span>{tr.excellent}</span>
 
           </div>
-
 
           <div className="growth-breakdown">
 
             <div>
-              <span>Goals</span>
+              <span>
+                {tr.goals}
+              </span>
 
               <strong>
                 {goalAnalytics.average}%
               </strong>
             </div>
 
-
             <div>
-              <span>Tasks</span>
+              <span>
+                {tr.tasks}
+              </span>
 
               <strong>
-                {dailyStats.totalTasks > 0
-                  ? Math.round(
-                      (
-                        dailyStats.completedTasks /
-                        dailyStats.totalTasks
-                      ) * 100
-                    )
-                  : 0}%
+                {taskProgress}%
               </strong>
             </div>
 
-
             <div>
-              <span>Habits</span>
+              <span>
+                {tr.habits}
+              </span>
 
               <strong>
-                {dailyStats.totalHabits > 0
-                  ? Math.round(
-                      (
-                        dailyStats.completedHabits /
-                        dailyStats.totalHabits
-                      ) * 100
-                    )
-                  : 0}%
+                {habitProgress}%
               </strong>
             </div>
 
           </div>
 
         </article>
-
 
         {/* DISTRIBUTION */}
 
@@ -1715,17 +1770,16 @@ function Progress() {
             <div>
 
               <span className="section-kicker">
-                DISTRIBUTION
+                {tr.distribution}
               </span>
 
               <h2>
-                Goal Momentum
+                {tr.goalMomentum}
               </h2>
 
             </div>
 
           </div>
-
 
           <div className="distribution-chart">
 
@@ -1738,50 +1792,58 @@ function Progress() {
                 </strong>
 
                 <span>
-                  Goals
+                  {tr.goals}
                 </span>
 
               </div>
 
             </div>
 
-
             <div className="distribution-legend">
 
               <div>
                 <i className="legend-starting" />
-                <span>Starting</span>
-
+                <span>
+                  {tr.starting}
+                </span>
                 <strong>
                   {goalDistribution.starting}
                 </strong>
               </div>
 
-
               <div>
                 <i className="legend-building" />
-                <span>Building</span>
-
+                <span>
+                  {tr.buildingScale}
+                </span>
                 <strong>
                   {goalDistribution.building}
                 </strong>
               </div>
 
-
               <div>
                 <i className="legend-progressing" />
-                <span>Progressing</span>
-
+                <span>
+                  {currentLanguage === "om"
+                    ? "Adeemsaa"
+                    : currentLanguage === "am"
+                    ? "እየገፋ"
+                    : "Progressing"}
+                </span>
                 <strong>
                   {goalDistribution.progressing}
                 </strong>
               </div>
 
-
               <div>
                 <i className="legend-advanced" />
-                <span>Advanced</span>
-
+                <span>
+                  {currentLanguage === "om"
+                    ? "Sadarkaa Olaanaa"
+                    : currentLanguage === "am"
+                    ? "የላቀ"
+                    : "Advanced"}
+                </span>
                 <strong>
                   {goalDistribution.advanced}
                 </strong>
@@ -1795,10 +1857,7 @@ function Progress() {
 
       </section>
 
-
-      {/* =================================================
-          GOAL PROGRESS
-          ================================================= */}
+      {/* GOAL PROGRESS */}
 
       <section className="analytics-card goal-chart-card">
 
@@ -1807,16 +1866,15 @@ function Progress() {
           <div>
 
             <span className="section-kicker">
-              LONG-TERM DIRECTION
+              {tr.longTermDirection}
             </span>
 
             <h2>
-              Goal Progress
+              {tr.goalProgressTitle}
             </h2>
 
             <p>
-              See how each important outcome is
-              moving forward.
+              {tr.goalProgressDescription}
             </p>
 
           </div>
@@ -1826,13 +1884,12 @@ function Progress() {
             {goals.length}{" "}
 
             {goals.length === 1
-              ? "goal"
-              : "goals"}
+              ? tr.goal
+              : tr.goalsPlural}
 
           </span>
 
         </div>
-
 
         {topGoals.length === 0 ? (
 
@@ -1843,12 +1900,11 @@ function Progress() {
             </div>
 
             <h3>
-              Your progress story starts here.
+              {tr.progressStoryStarts}
             </h3>
 
             <p>
-              Create your first goal and your
-              progress will appear here.
+              {tr.createFirstGoal}
             </p>
 
           </div>
@@ -1867,15 +1923,14 @@ function Progress() {
                     )
                   );
 
-
                 return (
-
                   <div
                     className="goal-chart-row"
                     key={
                       goal?.id ||
                       `${getGoalTitle(
-                        goal
+                        goal,
+                        tr.general
                       )}-${index}`
                     }
                   >
@@ -1886,12 +1941,13 @@ function Progress() {
 
                         <span>
                           {goal?.category ||
-                            "General"}
+                            tr.general}
                         </span>
 
                         <h3>
                           {getGoalTitle(
-                            goal
+                            goal,
+                            tr.general
                           )}
                         </h3>
 
@@ -1902,7 +1958,6 @@ function Progress() {
                       </strong>
 
                     </div>
-
 
                     <div className="goal-chart-track">
 
@@ -1917,22 +1972,16 @@ function Progress() {
                     </div>
 
                   </div>
-
                 );
-
               }
             )}
 
           </div>
-
         )}
 
       </section>
 
-
-      {/* =================================================
-          DAILY ACTIVITY
-          ================================================= */}
+      {/* DAILY ACTIVITY */}
 
       <section className="activity-section">
 
@@ -1941,22 +1990,20 @@ function Progress() {
           <div>
 
             <span className="section-kicker">
-              TODAY
+              {tr.today}
             </span>
 
             <h2>
-              Daily Activity
+              {tr.dailyActivityTitle}
             </h2>
 
             <p>
-              Your small actions create your
-              long-term results.
+              {tr.dailyActivityDescription}
             </p>
 
           </div>
 
         </div>
-
 
         <div className="activity-grid">
 
@@ -1975,19 +2022,18 @@ function Progress() {
             </div>
 
             <h3>
-              Tasks Completed
+              {tr.tasksCompleted}
             </h3>
 
             <p>
 
               {dailyStats.totalTasks > 0
-                ? `${dailyStats.completedTasks} of ${dailyStats.totalTasks} tasks completed`
-                : "No tasks recorded yet."}
+                ? `${dailyStats.completedTasks} ${tr.of} ${dailyStats.totalTasks} ${tr.tasks.toLowerCase()} ${tr.tasksCompletedMessage}`
+                : tr.noTasksRecorded}
 
             </p>
 
           </article>
-
 
           <article className="activity-card">
 
@@ -2004,19 +2050,18 @@ function Progress() {
             </div>
 
             <h3>
-              Habits Completed
+              {tr.habitsCompleted}
             </h3>
 
             <p>
 
               {dailyStats.totalHabits > 0
-                ? `${dailyStats.completedHabits} of ${dailyStats.totalHabits} habits completed`
-                : "No habits recorded yet."}
+                ? `${dailyStats.completedHabits} ${tr.of} ${dailyStats.totalHabits} ${tr.habits.toLowerCase()} ${tr.habitsCompletedMessage}`
+                : tr.noHabitsRecorded}
 
             </p>
 
           </article>
-
 
           <article className="activity-card">
 
@@ -2033,12 +2078,11 @@ function Progress() {
             </div>
 
             <h3>
-              Daily Score
+              {tr.dailyScore}
             </h3>
 
             <p>
-              Your combined activity level
-              for today.
+              {tr.combinedActivity}
             </p>
 
           </article>
@@ -2047,10 +2091,7 @@ function Progress() {
 
       </section>
 
-
-      {/* =================================================
-          MILESTONES
-          ================================================= */}
+      {/* MILESTONES */}
 
       <section className="analytics-card milestone-card">
 
@@ -2059,16 +2100,15 @@ function Progress() {
           <div>
 
             <span className="section-kicker">
-              EXECUTION
+              {tr.execution}
             </span>
 
             <h2>
-              Milestone Progress
+              {tr.milestoneProgress}
             </h2>
 
             <p>
-              Your goals become achievable when
-              broken into smaller actions.
+              {tr.milestoneDescription}
             </p>
 
           </div>
@@ -2079,7 +2119,6 @@ function Progress() {
           </strong>
 
         </div>
-
 
         <div className="milestone-progress">
 
@@ -2092,11 +2131,10 @@ function Progress() {
 
         </div>
 
-
         <div className="milestone-footer">
 
           <span>
-            Completed
+            {tr.completed}
           </span>
 
           <strong>
@@ -2104,21 +2142,16 @@ function Progress() {
           </strong>
 
           <span>
-            Overall
+            {tr.overall}
           </span>
 
         </div>
 
       </section>
 
-
-      {/* =================================================
-          ATTENTION + ACHIEVEMENT
-          ================================================= */}
+      {/* ATTENTION + ACHIEVEMENT */}
 
       <section className="two-column-section">
-
-        {/* ATTENTION */}
 
         <article className="analytics-card">
 
@@ -2127,17 +2160,16 @@ function Progress() {
             <div>
 
               <span className="section-kicker">
-                FOCUS
+                {tr.focus}
               </span>
 
               <h2>
-                Needs Attention
+                {tr.needsAttention}
               </h2>
 
             </div>
 
           </div>
-
 
           {needsAttention.length === 0 ? (
 
@@ -2148,7 +2180,7 @@ function Progress() {
               </span>
 
               <p>
-                Nothing needs attention right now.
+                {tr.nothingNeedsAttention}
               </p>
 
             </div>
@@ -2167,15 +2199,14 @@ function Progress() {
                       )
                     );
 
-
                   return (
-
                     <div
                       className="attention-item"
                       key={
                         goal?.id ||
                         `${getGoalTitle(
-                          goal
+                          goal,
+                          tr.general
                         )}-${index}`
                       }
                     >
@@ -2184,13 +2215,14 @@ function Progress() {
 
                         <h3>
                           {getGoalTitle(
-                            goal
+                            goal,
+                            tr.general
                           )}
                         </h3>
 
                         <span>
                           {goal?.category ||
-                            "General"}
+                            tr.general}
                         </span>
 
                       </div>
@@ -2200,53 +2232,42 @@ function Progress() {
                       </strong>
 
                     </div>
-
                   );
-
                 }
               )}
 
             </div>
-
           )}
 
         </article>
 
-
-        {/* ACHIEVEMENT */}
-
         <article className="analytics-card achievement-card">
 
           <span className="section-kicker">
-            YOUR JOURNEY
+            {tr.yourJourney}
           </span>
-
 
           <div className="achievement-icon">
             ✦
           </div>
 
-
           <h2>
 
             {goalAnalytics.completed > 0
-              ? "You are proving that consistency works."
-              : "Your next achievement is waiting."}
+              ? tr.consistencyWorks
+              : tr.nextAchievement}
 
           </h2>
-
 
           <p>
 
             {goalAnalytics.completed > 0
-
-              ? `You have completed ${goalAnalytics.completed} ${
+              ? `${tr.completedGoalMessage} ${goalAnalytics.completed} ${
                   goalAnalytics.completed === 1
-                    ? "goal"
-                    : "goals"
-                }. Keep turning intention into action.`
-
-              : "Keep working on your goals. Every completed milestone moves you closer."}
+                    ? tr.goal
+                    : tr.goalsPlural
+                }. ${tr.keepTurning}`
+              : tr.keepWorking}
 
           </p>
 
@@ -2254,10 +2275,7 @@ function Progress() {
 
       </section>
 
-
-      {/* =================================================
-          ALL GOALS
-          ================================================= */}
+      {/* ALL GOALS */}
 
       <section className="analytics-card goal-details-card">
 
@@ -2266,11 +2284,11 @@ function Progress() {
           <div>
 
             <span className="section-kicker">
-              COMPLETE OVERVIEW
+              {tr.completeOverview}
             </span>
 
             <h2>
-              All Goals
+              {tr.allGoals}
             </h2>
 
           </div>
@@ -2281,18 +2299,16 @@ function Progress() {
 
         </div>
 
-
         {goals.length === 0 ? (
 
           <div className="progress-empty">
 
             <h3>
-              No goals yet
+              {tr.noGoalsYet}
             </h3>
 
             <p>
-              Add a goal to start measuring your
-              long-term progress.
+              {tr.addGoal}
             </p>
 
           </div>
@@ -2311,7 +2327,6 @@ function Progress() {
                     )
                   );
 
-
                 const isCompleted =
                   goal?.status ===
                     "Completed" ||
@@ -2319,15 +2334,14 @@ function Progress() {
                     "completed" ||
                   progress >= 100;
 
-
                 return (
-
                   <div
                     className="all-goal-item"
                     key={
                       goal?.id ||
                       `${getGoalTitle(
-                        goal
+                        goal,
+                        tr.general
                       )}-${index}`
                     }
                   >
@@ -2339,26 +2353,24 @@ function Progress() {
                         <span className="goal-category">
 
                           {goal?.category ||
-                            "General"}
+                            tr.general}
 
                         </span>
 
-
                         <h3>
                           {getGoalTitle(
-                            goal
+                            goal,
+                            tr.general
                           )}
                         </h3>
 
                       </div>
-
 
                       <strong>
                         {progress}%
                       </strong>
 
                     </div>
-
 
                     <div className="all-goal-progress">
 
@@ -2371,7 +2383,6 @@ function Progress() {
 
                     </div>
 
-
                     <div className="all-goal-meta">
 
                       <span
@@ -2383,29 +2394,22 @@ function Progress() {
                       >
 
                         {isCompleted
-                          ? "✓ Completed"
-                          : "● Active"}
+                          ? tr.statusCompleted
+                          : tr.statusActive}
 
                       </span>
 
-
                       {goal?.deadline && (
-
                         <span>
-
-                          Target:{" "}
+                          {tr.target}:{" "}
                           {goal.deadline}
-
                         </span>
-
                       )}
 
                     </div>
 
                   </div>
-
                 );
-
               }
             )}
 
@@ -2415,32 +2419,25 @@ function Progress() {
 
       </section>
 
-
-      {/* =================================================
-          FINAL MESSAGE
-          ================================================= */}
+      {/* FINAL */}
 
       <section className="progress-final-card">
 
         <div>
 
           <span className="section-kicker">
-            KEEP GOING
+            {tr.keepGoing}
           </span>
 
           <h2>
-            Progress is built one deliberate
-            action at a time.
+            {tr.finalTitle}
           </h2>
 
           <p>
-            You do not need to have everything
-            figured out. You only need to keep
-            moving in the right direction.
+            {tr.finalDescription}
           </p>
 
         </div>
-
 
         <div className="final-score">
 
@@ -2457,10 +2454,5 @@ function Progress() {
     </div>
   );
 }
-
-
-/* =========================================================
-   EXPORT
-   ========================================================= */
 
 export default Progress;

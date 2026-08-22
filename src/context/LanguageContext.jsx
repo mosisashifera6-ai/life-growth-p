@@ -665,6 +665,111 @@ const translations = {
     },
   },
 },
+reviews: {
+    header: {
+      eyebrow: "REVIEW",
+      title: "Reviews",
+      subtitle:
+        "Review your progress, understand your patterns, and decide what to improve next.",
+    },
+
+    period: {
+      week: "This Week",
+      month: "This Month",
+      year: "This Year",
+      weekShort: "Week",
+      monthShort: "Month",
+      yearShort: "Year",
+    },
+
+    intro: {
+      title: "Reflection creates direction.",
+      description:
+        "Look at what you actually did, not only what you planned. Use your data to make your next decisions more intentional.",
+    },
+
+    score: {
+      eyebrow: "OVERALL REVIEW",
+      title: "Your Growth Score",
+      description:
+        "A simple snapshot based on your goals and planned activity.",
+      progress: "Progress",
+    },
+
+    metrics: {
+      goals: "GOALS",
+      planner: "PLANNER",
+      income: "INCOME",
+      expenses: "EXPENSES",
+      completed: "completed",
+      active: "active",
+      of: "of",
+      plansCompleted: "plans completed",
+      recordedIncome: "Recorded income",
+      recordedSpending: "Recorded spending",
+    },
+
+    goals: {
+      eyebrow: "GOALS",
+      title: "Goal Review",
+      description:
+        "Check whether your actions are moving your important goals forward.",
+      emptyTitle: "No goals yet",
+      emptyDescription:
+        "Create goals before reviewing your long-term progress.",
+    },
+
+    finance: {
+      eyebrow: "FINANCE",
+      title: "Financial Review",
+      description:
+        "Review your recorded money flow and current balance.",
+      income: "INCOME",
+      expenses: "EXPENSES",
+      balance: "BALANCE",
+    },
+
+    planner: {
+      eyebrow: "EXECUTION",
+      title: "Planner Review",
+      description:
+        "Compare what you planned with what you completed.",
+      completedPlans: "Completed Plans",
+      totalPlans: "Total Plans",
+      completionRate: "Completion Rate",
+    },
+
+    reflection: {
+      eyebrow: "REFLECTION",
+      title: "Personal Reflection",
+      description:
+        "Write down what you learned from this period.",
+      placeholder:
+        "What went well? What did not go well? What should you change next?",
+      save: "Save Reflection",
+    },
+
+    nextAction: {
+      eyebrow: "NEXT STEP",
+      title: "Turn the review into action.",
+      description:
+        "Choose one important improvement and add it to your goals or planner.",
+      button: "Improve Something",
+    },
+
+    actions: {
+      openGoals: "Open Goals",
+      createGoal: "Create Goal",
+      openFinance: "Open Finance",
+      openPlanner: "Open Planner",
+    },
+
+    goalStatus: {
+      active: "Active",
+      untitled: "Untitled Goal",
+    },
+  },
+
     /* =====================================================
        DASHBOARD
        ===================================================== */
@@ -1291,6 +1396,255 @@ const translations = {
       achievements: "Milkaa'inoota",
       settings: "Qindaa'ina",
     },
+     reviews: {
+    header: {
+      eyebrow: "XIINXALA",
+      title: "Gamaaggama",
+      subtitle:
+        "Guddina kee gamaaggami, amala kee hubadhu, wanta itti aansee fooyyessuu qabdus murteessi.",
+    },
+
+    period: {
+      week: "Torban Kana",
+      month: "Ji'a Kana",
+      year: "Waggaa Kana",
+      weekShort: "Torban",
+      monthShort: "Ji'a",
+      yearShort: "Waggaa",
+    },
+
+    intro: {
+      title: "Of-xiinxaluun kallattii uuma.",
+      description:
+        "Wanta karoorfatte qofa osoo hin taane, dhugumaan wanta hojjette ilaali. Daataa kee fayyadamuun murtoo itti aanu caalaatti kaayyeffatamee godhi.",
+    },
+
+    score: {
+      eyebrow: "GAMAAGGAMA WALIIGALAA",
+      title: "Qabxii Guddina Kee",
+      description:
+        "Agarsiisa salphaa kan kaayyoo kee fi hojii ati karoorfatte irratti hundaa'e.",
+      progress: "Guddina",
+    },
+
+    metrics: {
+      goals: "KAAYYOOLEE",
+      planner: "KAROORSA",
+      income: "GALI",
+      expenses: "BAASII",
+      completed: "xumurame",
+      active: "hojii irra jira",
+      of: "keessaa",
+      plansCompleted: "karoora xumurame",
+      recordedIncome: "Galii galmaa'e",
+      recordedSpending: "Baasii galmaa'e",
+    },
+
+    goals: {
+      eyebrow: "KAAYYOOLEE",
+      title: "Gamaaggama Kaayyoo",
+      description:
+        "Tarkaanfiiwwan kee kaayyoowwan barbaachisoo gara fuulduraatti siqsiisaa akka jiran mirkaneeffadhu.",
+      emptyTitle: "Ammaaf kaayyoon hin jiru",
+      emptyDescription:
+        "Guddina kee yeroo dheeraa gamaaggamuuf dura kaayyoo uumi.",
+    },
+
+    finance: {
+      eyebrow: "MAALLIYAA",
+      title: "Gamaaggama Maallaqaa",
+      description:
+        "Sochii maallaqaa galmaa'e fi baaqii amma jiru gamaaggami.",
+      income: "GALII",
+      expenses: "BAASII",
+      balance: "BAAQII",
+    },
+
+    planner: {
+      eyebrow: "RAWWII",
+      title: "Gamaaggama Karooraa",
+      description:
+        "Wanta karoorfatte fi wanta xumurte wal bira qabi.",
+      completedPlans: "Karoora Xumurame",
+      totalPlans: "Karoora Waliigalaa",
+      completionRate: "Sadarkaa Xumuraa",
+    },
+
+    reflection: {
+      eyebrow: "OF-XIINXALA",
+      title: "Of-Xiinxala Dhuunfaa",
+      description:
+        "Wanta yeroo kana keessatti baratte barreessi.",
+      placeholder:
+        "Maal sirriitti deeme? Maal sirriitti hin deemne? Itti aansee maal jijjiiruu qabda?",
+      save: "Of-Xiinxala Olkaa'i",
+    },
+
+    nextAction: {
+      eyebrow: "TARKAANFII ITTI AANU",
+      title: "Gamaaggama kee gara tarkaanfiitti jijjiiri.",
+      description:
+        "Fooyya'iinsa tokko barbaachisaa ta'e filadhuutii kaayyoo ykn karoora kee keessatti dabali.",
+      button: "Wanta Tokko Fooyyessi",
+    },
+
+    actions: {
+      openGoals: "Kaayyoo Bani",
+      createGoal: "Kaayyoo Uumi",
+      openFinance: "Maallaqa Bani",
+      openPlanner: "Karoora Bani",
+    },
+
+    goalStatus: {
+      active: "Hojii Irra Jira",
+      untitled: "Kaayyoo Maqaa Hin Qabne",
+    },
+  },
+  achievements: {
+  header: {
+    eyebrow: "REVIEW · MILESTONES",
+    title: "Achievements",
+    description:
+      "Track your progress, unlock milestones, and see how far you've come.",
+    unlocked: "unlocked",
+  },
+
+  hero: {
+    level: "LEVEL",
+    journey: "YOUR JOURNEY",
+    title: "You're building momentum.",
+    description:
+      "Every goal completed is another step toward becoming the person you want to be.",
+    levelProgress: "Level {level} Progress",
+    unlockedAchievements: "achievements unlocked",
+  },
+
+  stats: {
+    unlocked: "Unlocked",
+    earned: "Achievements earned",
+    totalGoals: "Total Goals",
+    goalsCreated: "Goals created",
+    completed: "Completed",
+    goalsFinished: "Goals finished",
+    progress: "Progress",
+    overallProgress: "Overall goal progress",
+  },
+
+  nextMilestone: {
+    label: "NEXT MILESTONE",
+  },
+
+  collection: {
+    label: "COLLECTION",
+    title: "Your Achievements",
+    description:
+      "Milestones you've earned and challenges waiting for you.",
+    completion: "Completion",
+  },
+
+  card: {
+    unlocked: "Achievement unlocked",
+  },
+
+  categories: {
+    goals: "Goals",
+    completion: "Completion",
+    progress: "Progress",
+  },
+
+  rarity: {
+    common: "Common",
+    rare: "Rare",
+    epic: "Epic",
+    legendary: "Legendary",
+  },
+
+  firstGoal: {
+    title: "First Step",
+    description: "Create your first meaningful goal.",
+    requirement: "Create 1 goal",
+  },
+
+  goalBuilder: {
+    title: "Goal Builder",
+    description:
+      "Build a foundation of five meaningful goals.",
+    requirement: "Create 5 goals",
+  },
+
+  visionary: {
+    title: "Visionary",
+    description:
+      "Create ten goals and define a bigger vision.",
+    requirement: "Create 10 goals",
+  },
+
+  finisher: {
+    title: "Finisher",
+    description: "Complete your first goal.",
+    requirement: "Complete 1 goal",
+  },
+
+  goalMaster: {
+    title: "Goal Master",
+    description:
+      "Complete five goals and prove your consistency.",
+    requirement: "Complete 5 goals",
+  },
+
+  eliteFinisher: {
+    title: "Elite Finisher",
+    description:
+      "Complete ten goals through consistent execution.",
+    requirement: "Complete 10 goals",
+  },
+
+  momentum: {
+    title: "Momentum",
+    description:
+      "Reach 25% overall progress across your goals.",
+    requirement: "Reach 25% progress",
+  },
+
+  momentumBuilder: {
+    title: "Momentum Builder",
+    description:
+      "Push your overall progress beyond the halfway point.",
+    requirement: "Reach 50% progress",
+  },
+
+  highPerformer: {
+    title: "High Performer",
+    description:
+      "Reach 75% overall progress.",
+    requirement: "Reach 75% progress",
+  },
+
+  perfectProgress: {
+    title: "Perfect Progress",
+    description:
+      "Reach 100% overall goal progress.",
+    requirement: "Reach 100% progress",
+  },
+
+  goalMilestones: {
+    label: "GOAL PROGRESS",
+    title: "Goal Milestones",
+    description:
+      "Your individual goals and how close they are to completion.",
+    completed: "Completed",
+    inProgress: "In progress",
+    notStarted: "Not started",
+    untitled: "Untitled Goal",
+  },
+
+  empty: {
+    label: "YOUR JOURNEY STARTS HERE",
+    title: "Your first achievement is waiting.",
+    description:
+      "Create your first goal and begin building your achievement collection.",
+  },
+},
 
     /* =====================================================
        DAILY PLANNER — AFAAN OROMOO
@@ -1885,6 +2239,151 @@ om: {
     },
   },
 },
+achievements: {
+  header: {
+    eyebrow: "SAKKAA · MILLAHAA",
+    title: "Milkaa'inoota",
+    description:
+      "Guddina kee hordofi, milestoowwan bani, akkasumas hammam akka deemte ilaali.",
+    unlocked: "baname",
+  },
+
+  hero: {
+    level: "SADARKAA",
+    journey: "IMALA KEE",
+    title: "Guddina cimaa ijaaramaa jirta.",
+    description:
+      "Galma tokko xumuruun hundi nama ati ta'uu barbaadduuf tarkaanfii tokko si dhiheessa.",
+    levelProgress: "Guddina Sadarkaa {level}",
+    unlockedAchievements: "milkaa'inoota banamanii jiru",
+  },
+
+  stats: {
+    unlocked: "Kan Baname",
+    earned: "Milkaa'inoota argatte",
+    totalGoals: "Galma Waliigalaa",
+    goalsCreated: "Galmoonni uumaman",
+    completed: "Kan Xumurame",
+    goalsFinished: "Galmoonni xumuraman",
+    progress: "Guddina",
+    overallProgress: "Guddina galmaa waliigalaa",
+  },
+
+  nextMilestone: {
+    label: "MILESTOOWA ITTAANU",
+  },
+
+  collection: {
+    label: "KUUSAA",
+    title: "Milkaa'inoota Kee",
+    description:
+      "Milestoowwan ati argatte fi qormaata si eeggatan.",
+    completion: "Xumura",
+  },
+
+  card: {
+    unlocked: "Milkaa'inni banameera",
+  },
+
+  categories: {
+    goals: "Galmoowwan",
+    completion: "Xumura",
+    progress: "Guddina",
+  },
+
+  rarity: {
+    common: "Idilee",
+    rare: "Addaa",
+    epic: "Guddaa",
+    legendary: "Seenaa-qabeessa",
+  },
+
+  firstGoal: {
+    title: "Tarkaanfii Jalqabaa",
+    description: "Galma kee isa jalqabaa uumii.",
+    requirement: "Galma 1 uumi",
+  },
+
+  goalBuilder: {
+    title: "Ijaaraa Galmaa",
+    description:
+      "Galmoowwan hiika qaban shan ijaari.",
+    requirement: "Galma 5 uumi",
+  },
+
+  visionary: {
+    title: "Mul'ata Qabu",
+    description:
+      "Galmoowwan kudhan uumuun mul'ata guddaa kaa'i.",
+    requirement: "Galma 10 uumi",
+  },
+
+  finisher: {
+    title: "Xumuraa",
+    description: "Galma kee isa jalqabaa xumuri.",
+    requirement: "Galma 1 xumuri",
+  },
+
+  goalMaster: {
+    title: "Abbaa Galmaa",
+    description:
+      "Galmoowwan shan xumuruun itti fufiinsa kee mirkaneessi.",
+    requirement: "Galma 5 xumuri",
+  },
+
+  eliteFinisher: {
+    title: "Xumuraa Olaanaa",
+    description:
+      "Galmoowwan kudhan itti fufiinsaan xumuri.",
+    requirement: "Galma 10 xumuri",
+  },
+
+  momentum: {
+    title: "Humna Guddinaa",
+    description:
+      "Guddina galma waliigalaa 25% ga'i.",
+    requirement: "Guddina 25% ga'i",
+  },
+
+  momentumBuilder: {
+    title: "Ijaaraa Guddinaa",
+    description:
+      "Guddina kee gara walakkaa olitti geessi.",
+    requirement: "Guddina 50% ga'i",
+  },
+
+  highPerformer: {
+    title: "Raawwataa Olaanaa",
+    description:
+      "Guddina waliigalaa 75% ga'i.",
+    requirement: "Guddina 75% ga'i",
+  },
+
+  perfectProgress: {
+    title: "Guddina Guutuu",
+    description:
+      "Guddina galmaa waliigalaa 100% ga'i.",
+    requirement: "Guddina 100% ga'i",
+  },
+
+  goalMilestones: {
+    label: "GUDDINA GALMAA",
+    title: "Milestoowwan Galmaa",
+    description:
+      "Galmoowwan dhuunfaa kee fi hammam akka xumuramuuf dhiyaatan ilaali.",
+    completed: "Xumurame",
+    inProgress: "Hojii irra jira",
+    notStarted: "Hin jalqabamne",
+    untitled: "Galma Maqaa Hin Qabne",
+  },
+
+  empty: {
+    label: "IMALLI KEE ASITTI JALQABA",
+    title: "Milkaa'inni kee isa jalqabaa si eeggata.",
+    description:
+      "Galma kee isa jalqabaa uumii kuusaa milkaa'inootaa kee ijaaruu jalqabi.",
+  },
+},
 
     /* =====================================================
        VISION — AFAAN OROMOO
@@ -2471,6 +2970,255 @@ relationships: {
 
     savedLocally:
       "በዚህ መሣሪያ ላይ ብቻ ተቀምጠዋል።",
+  },
+},
+ reviews: {
+    header: {
+      eyebrow: "ግምገማ",
+      title: "ግምገማዎች",
+      subtitle:
+        "እድገትዎን ይገምግሙ፣ ልምዶችዎን ይረዱ እና ቀጥሎ ማሻሻል ያለብዎትን ይወስኑ።",
+    },
+
+    period: {
+      week: "በዚህ ሳምንት",
+      month: "በዚህ ወር",
+      year: "በዚህ ዓመት",
+      weekShort: "ሳምንት",
+      monthShort: "ወር",
+      yearShort: "ዓመት",
+    },
+
+    intro: {
+      title: "ራስን መገምገም አቅጣጫ ይፈጥራል።",
+      description:
+        "ያቀዱትን ብቻ ሳይሆን በትክክል ያደረጉትን ይመልከቱ። የእርስዎን መረጃ በመጠቀም ቀጣይ ውሳኔዎችዎን የበለጠ በዓላማ ያድርጉ።",
+    },
+
+    score: {
+      eyebrow: "አጠቃላይ ግምገማ",
+      title: "የእድገት ነጥብዎ",
+      description:
+        "በግቦችዎ እና በታቀዱ ተግባራትዎ ላይ የተመሰረተ ቀላል ማጠቃለያ።",
+      progress: "እድገት",
+    },
+
+    metrics: {
+      goals: "ግቦች",
+      planner: "እቅድ",
+      income: "ገቢ",
+      expenses: "ወጪዎች",
+      completed: "ተጠናቋል",
+      active: "ንቁ",
+      of: "ከ",
+      plansCompleted: "እቅዶች ተጠናቀዋል",
+      recordedIncome: "የተመዘገበ ገቢ",
+      recordedSpending: "የተመዘገበ ወጪ",
+    },
+
+    goals: {
+      eyebrow: "ግቦች",
+      title: "የግቦች ግምገማ",
+      description:
+        "ተግባራትዎ አስፈላጊ ግቦችዎን ወደፊት እያስገቡ መሆናቸውን ይመልከቱ።",
+      emptyTitle: "እስካሁን ግብ የለም",
+      emptyDescription:
+        "የረጅም ጊዜ እድገትዎን ለመገምገም መጀመሪያ ግብ ይፍጠሩ።",
+    },
+
+    finance: {
+      eyebrow: "ፋይናንስ",
+      title: "የፋይናንስ ግምገማ",
+      description:
+        "የተመዘገበውን የገንዘብ እንቅስቃሴ እና የአሁኑን ቀሪ ሂሳብ ይገምግሙ።",
+      income: "ገቢ",
+      expenses: "ወጪዎች",
+      balance: "ቀሪ ሂሳብ",
+    },
+
+    planner: {
+      eyebrow: "አፈጻጸም",
+      title: "የእቅድ ግምገማ",
+      description:
+        "ያቀዱትን እና ያጠናቀቁትን ያነጻጽሩ።",
+      completedPlans: "የተጠናቀቁ እቅዶች",
+      totalPlans: "ጠቅላላ እቅዶች",
+      completionRate: "የማጠናቀቂያ መጠን",
+    },
+
+    reflection: {
+      eyebrow: "ራስን መገምገም",
+      title: "የግል ነፀብራቅ",
+      description:
+        "በዚህ ጊዜ ውስጥ የተማሩትን ይጻፉ።",
+      placeholder:
+        "ምን ጥሩ ሆነ? ምን ጥሩ አልሆነም? በሚቀጥለው ጊዜ ምን መቀየር አለብዎት?",
+      save: "ነፀብራቅን አስቀምጥ",
+    },
+
+    nextAction: {
+      eyebrow: "ቀጣይ እርምጃ",
+      title: "ግምገማዎን ወደ ተግባር ይቀይሩ።",
+      description:
+        "አንድ አስፈላጊ ማሻሻያ ይምረጡ እና ወደ ግቦችዎ ወይም እቅድዎ ያክሉት።",
+      button: "አንድ ነገር አሻሽል",
+    },
+
+    actions: {
+      openGoals: "ግቦችን ክፈት",
+      createGoal: "ግብ ፍጠር",
+      openFinance: "ፋይናንስን ክፈት",
+      openPlanner: "እቅድን ክፈት",
+    },
+
+    goalStatus: {
+      active: "ንቁ",
+      untitled: "ርዕስ የሌለው ግብ",
+    },
+  },
+  achievements: {
+  header: {
+    eyebrow: "ግምገማ · ስኬቶች",
+    title: "ስኬቶች",
+    description:
+      "እድገትዎን ይከታተሉ፣ የስኬት ደረጃዎችን ይክፈቱ እና ምን ያህል እንደተጓዙ ይመልከቱ።",
+    unlocked: "ተከፍቷል",
+  },
+
+  hero: {
+    level: "ደረጃ",
+    journey: "ጉዞዎ",
+    title: "እድገትዎን እየገነቡ ነው።",
+    description:
+      "የተጠናቀቀ እያንዳንዱ ግብ ለመሆን ወደሚፈልጉት ሰው የሚወስድዎት አንድ ተጨማሪ እርምጃ ነው።",
+    levelProgress: "የደረጃ {level} እድገት",
+    unlockedAchievements: "ስኬቶች ተከፍተዋል",
+  },
+
+  stats: {
+    unlocked: "የተከፈቱ",
+    earned: "የተገኙ ስኬቶች",
+    totalGoals: "ጠቅላላ ግቦች",
+    goalsCreated: "የተፈጠሩ ግቦች",
+    completed: "የተጠናቀቁ",
+    goalsFinished: "የተጠናቀቁ ግቦች",
+    progress: "እድገት",
+    overallProgress: "አጠቃላይ የግብ እድገት",
+  },
+
+  nextMilestone: {
+    label: "ቀጣዩ የስኬት ደረጃ",
+  },
+
+  collection: {
+    label: "ስብስብ",
+    title: "ስኬቶችዎ",
+    description:
+      "ያገኟቸው የስኬት ደረጃዎች እና የሚጠብቋቸው ተግዳሮቶች።",
+    completion: "ማጠናቀቅ",
+  },
+
+  card: {
+    unlocked: "ስኬቱ ተከፍቷል",
+  },
+
+  categories: {
+    goals: "ግቦች",
+    completion: "ማጠናቀቅ",
+    progress: "እድገት",
+  },
+
+  rarity: {
+    common: "የተለመደ",
+    rare: "አልፎ አልፎ",
+    epic: "እጅግ የላቀ",
+    legendary: "አፈ ታሪክ",
+  },
+
+  firstGoal: {
+    title: "የመጀመሪያ እርምጃ",
+    description: "የመጀመሪያ ትርጉም ያለው ግብዎን ይፍጠሩ።",
+    requirement: "1 ግብ ይፍጠሩ",
+  },
+
+  goalBuilder: {
+    title: "የግብ ገንቢ",
+    description:
+      "አምስት ትርጉም ያላቸው ግቦችን በመፍጠር መሠረት ይገንቡ።",
+    requirement: "5 ግቦችን ይፍጠሩ",
+  },
+
+  visionary: {
+    title: "ራዕይ ያለው",
+    description:
+      "አሥር ግቦችን በመፍጠር ትልቅ ራዕይ ይግለጹ።",
+    requirement: "10 ግቦችን ይፍጠሩ",
+  },
+
+  finisher: {
+    title: "አጠናቃቂ",
+    description: "የመጀመሪያ ግብዎን ያጠናቅቁ።",
+    requirement: "1 ግብ ያጠናቅቁ",
+  },
+
+  goalMaster: {
+    title: "የግብ ባለሙያ",
+    description:
+      "አምስት ግቦችን በማጠናቀቅ ትጋትዎን ያረጋግጡ።",
+    requirement: "5 ግቦችን ያጠናቅቁ",
+  },
+
+  eliteFinisher: {
+    title: "ምርጥ አጠናቃቂ",
+    description:
+      "በተከታታይ አፈጻጸም አሥር ግቦችን ያጠናቅቁ።",
+    requirement: "10 ግቦችን ያጠናቅቁ",
+  },
+
+  momentum: {
+    title: "ፍጥነት",
+    description:
+      "በግቦችዎ ላይ 25% አጠቃላይ እድገት ይድረሱ።",
+    requirement: "25% እድገት ይድረሱ",
+  },
+
+  momentumBuilder: {
+    title: "የእድገት ገንቢ",
+    description:
+      "አጠቃላይ እድገትዎን ከግማሽ በላይ ያሳድጉ።",
+    requirement: "50% እድገት ይድረሱ",
+  },
+
+  highPerformer: {
+    title: "ከፍተኛ አፈጻጸም",
+    description:
+      "75% አጠቃላይ እድገት ይድረሱ።",
+    requirement: "75% እድገት ይድረሱ",
+  },
+
+  perfectProgress: {
+    title: "ፍጹም እድገት",
+    description:
+      "100% አጠቃላይ የግብ እድገት ይድረሱ።",
+    requirement: "100% እድገት ይድረሱ",
+  },
+
+  goalMilestones: {
+    label: "የግብ እድገት",
+    title: "የግብ ስኬት ደረጃዎች",
+    description:
+      "የግል ግቦችዎን እና እያንዳንዱ ለመጠናቀቅ ምን ያህል እንደቀረው ይመልከቱ።",
+    completed: "ተጠናቋል",
+    inProgress: "በሂደት ላይ",
+    notStarted: "አልተጀመረም",
+    untitled: "ስም የሌለው ግብ",
+  },
+
+  empty: {
+    label: "ጉዞዎ እዚህ ይጀምራል",
+    title: "የመጀመሪያ ስኬትዎ እየጠበቀዎት ነው።",
+    description:
+      "የመጀመሪያ ግብዎን ይፍጠሩ እና የስኬት ስብስብዎን መገንባት ይጀምሩ።",
   },
 },
 

@@ -5,6 +5,7 @@ import "./Achievements.css";
 
 function Achievements() {
   const { t } = useLanguage();
+
   const {
     goals = [],
     totalGoals = 0,
@@ -33,129 +34,144 @@ function Achievements() {
         requirement: t("achievements.firstGoal.requirement"),
         current: totalGoals,
         target: 1,
-        category: "Goals",
-        rarity: "Common",
+        category: t("achievements.categories.goals"),
+        rarity: t("achievements.rarity.common"),
+        rarityKey: "common",
         unlocked: totalGoals >= 1,
       },
 
       {
         id: "five-goals",
         icon: "🏗️",
-        title: "Goal Builder",
-        description: "Build a foundation of five meaningful goals.",
-        requirement: "Create 5 goals",
+        title: t("achievements.goalBuilder.title"),
+        description: t("achievements.goalBuilder.description"),
+        requirement: t("achievements.goalBuilder.requirement"),
         current: totalGoals,
         target: 5,
-        category: "Goals",
-        rarity: "Rare",
+        category: t("achievements.categories.goals"),
+        rarity: t("achievements.rarity.rare"),
+        rarityKey: "rare",
         unlocked: totalGoals >= 5,
       },
 
       {
         id: "ten-goals",
         icon: "🚀",
-        title: "Visionary",
-        description: "Create ten goals and define a bigger vision.",
-        requirement: "Create 10 goals",
+        title: t("achievements.visionary.title"),
+        description: t("achievements.visionary.description"),
+        requirement: t("achievements.visionary.requirement"),
         current: totalGoals,
         target: 10,
-        category: "Goals",
-        rarity: "Epic",
+        category: t("achievements.categories.goals"),
+        rarity: t("achievements.rarity.epic"),
+        rarityKey: "epic",
         unlocked: totalGoals >= 10,
       },
 
       {
         id: "completed-goal",
         icon: "✅",
-        title: "Finisher",
-        description: "Complete your first goal.",
-        requirement: "Complete 1 goal",
+        title: t("achievements.finisher.title"),
+        description: t("achievements.finisher.description"),
+        requirement: t("achievements.finisher.requirement"),
         current: completedGoals,
         target: 1,
-        category: "Completion",
-        rarity: "Common",
+        category: t("achievements.categories.completion"),
+        rarity: t("achievements.rarity.common"),
+        rarityKey: "common",
         unlocked: completedGoals >= 1,
       },
 
       {
         id: "five-completed",
         icon: "🔥",
-        title: "Goal Master",
-        description: "Complete five goals and prove your consistency.",
-        requirement: "Complete 5 goals",
+        title: t("achievements.goalMaster.title"),
+        description: t("achievements.goalMaster.description"),
+        requirement: t("achievements.goalMaster.requirement"),
         current: completedGoals,
         target: 5,
-        category: "Completion",
-        rarity: "Rare",
+        category: t("achievements.categories.completion"),
+        rarity: t("achievements.rarity.rare"),
+        rarityKey: "rare",
         unlocked: completedGoals >= 5,
       },
 
       {
         id: "ten-completed",
         icon: "👑",
-        title: "Elite Finisher",
-        description: "Complete ten goals through consistent execution.",
-        requirement: "Complete 10 goals",
+        title: t("achievements.eliteFinisher.title"),
+        description: t("achievements.eliteFinisher.description"),
+        requirement: t("achievements.eliteFinisher.requirement"),
         current: completedGoals,
         target: 10,
-        category: "Completion",
-        rarity: "Legendary",
+        category: t("achievements.categories.completion"),
+        rarity: t("achievements.rarity.legendary"),
+        rarityKey: "legendary",
         unlocked: completedGoals >= 10,
       },
 
       {
         id: "quarter-progress",
         icon: "🌱",
-        title: "Momentum",
-        description: "Reach 25% overall progress across your goals.",
-        requirement: "Reach 25% progress",
+        title: t("achievements.momentum.title"),
+        description: t("achievements.momentum.description"),
+        requirement: t("achievements.momentum.requirement"),
         current: safeProgress,
         target: 25,
-        category: "Progress",
-        rarity: "Common",
+        category: t("achievements.categories.progress"),
+        rarity: t("achievements.rarity.common"),
+        rarityKey: "common",
         unlocked: safeProgress >= 25,
       },
 
       {
         id: "half-progress",
         icon: "⚡",
-        title: "Momentum Builder",
-        description: "Push your overall progress beyond the halfway point.",
-        requirement: "Reach 50% progress",
+        title: t("achievements.momentumBuilder.title"),
+        description: t("achievements.momentumBuilder.description"),
+        requirement: t("achievements.momentumBuilder.requirement"),
         current: safeProgress,
         target: 50,
-        category: "Progress",
-        rarity: "Rare",
+        category: t("achievements.categories.progress"),
+        rarity: t("achievements.rarity.rare"),
+        rarityKey: "rare",
         unlocked: safeProgress >= 50,
       },
 
       {
         id: "seventy-five-progress",
         icon: "💎",
-        title: "High Performer",
-        description: "Reach 75% overall progress.",
-        requirement: "Reach 75% progress",
+        title: t("achievements.highPerformer.title"),
+        description: t("achievements.highPerformer.description"),
+        requirement: t("achievements.highPerformer.requirement"),
         current: safeProgress,
         target: 75,
-        category: "Progress",
-        rarity: "Epic",
+        category: t("achievements.categories.progress"),
+        rarity: t("achievements.rarity.epic"),
+        rarityKey: "epic",
         unlocked: safeProgress >= 75,
       },
 
       {
         id: "perfect-progress",
         icon: "🏆",
-        title: "Perfect Progress",
-        description: "Reach 100% overall goal progress.",
-        requirement: "Reach 100% progress",
+        title: t("achievements.perfectProgress.title"),
+        description: t("achievements.perfectProgress.description"),
+        requirement: t("achievements.perfectProgress.requirement"),
         current: safeProgress,
         target: 100,
-        category: "Progress",
-        rarity: "Legendary",
+        category: t("achievements.categories.progress"),
+        rarity: t("achievements.rarity.legendary"),
+        rarityKey: "legendary",
         unlocked: safeProgress >= 100,
       },
     ];
-  }, [totalGoals, completedGoals, overallProgress]);
+  }, [
+    t,
+    totalGoals,
+    completedGoals,
+    overallProgress,
+  ]);
 
   /*
    * =========================================================
@@ -167,14 +183,12 @@ function Achievements() {
     (achievement) => achievement.unlocked
   );
 
-  const lockedAchievements = achievements.filter(
-    (achievement) => !achievement.unlocked
-  );
-
   const achievementRate =
     achievements.length > 0
       ? Math.round(
-          (unlockedAchievements.length / achievements.length) * 100
+          (unlockedAchievements.length /
+            achievements.length) *
+            100
         )
       : 0;
 
@@ -186,7 +200,9 @@ function Achievements() {
 
   const nextAchievement = useMemo(() => {
     return (
-      achievements.find((achievement) => !achievement.unlocked) ||
+      achievements.find(
+        (achievement) => !achievement.unlocked
+      ) ||
       achievements[achievements.length - 1]
     );
   }, [achievements]);
@@ -210,15 +226,23 @@ function Achievements() {
 
   const level = Math.max(
     1,
-    Math.floor(unlockedAchievements.length / 2) + 1
+    Math.floor(
+      unlockedAchievements.length / 2
+    ) + 1
   );
 
-  const currentLevelStart = Math.max(0, (level - 1) * 2);
+  const currentLevelStart = Math.max(
+    0,
+    (level - 1) * 2
+  );
 
   const levelProgress = Math.min(
     100,
     Math.round(
-      ((unlockedAchievements.length - currentLevelStart) / 2) * 100
+      ((unlockedAchievements.length -
+        currentLevelStart) /
+        2) *
+        100
     )
   );
 
@@ -231,7 +255,8 @@ function Achievements() {
   const sortedGoals = useMemo(() => {
     return [...goals].sort(
       (a, b) =>
-        Number(b.progress || 0) - Number(a.progress || 0)
+        Number(b.progress || 0) -
+        Number(a.progress || 0)
     );
   }, [goals]);
 
@@ -241,8 +266,10 @@ function Achievements() {
    * =========================================================
    */
 
-  const getRarityClass = (rarity) => {
-    return rarity.toLowerCase().replace(/\s+/g, "-");
+  const getRarityClass = (rarityKey) => {
+    return String(rarityKey)
+      .toLowerCase()
+      .replace(/\s+/g, "-");
   };
 
   /*
@@ -262,33 +289,37 @@ function Achievements() {
 
         <div>
           <span className="achievements-eyebrow">
-            REVIEW · MILESTONES
+            {t("achievements.header.eyebrow")}
           </span>
 
           <h1>
-            Achievements
+            {t("achievements.header.title")}
           </h1>
 
           <p>
-            Track your progress, unlock milestones, and see
-            how far you've come.
+            {t("achievements.header.description")}
           </p>
         </div>
 
         <div className="achievement-header-badge">
+
           <span className="header-badge-icon">
             🏆
           </span>
 
           <div>
+
             <strong>
               {unlockedAchievements.length}
             </strong>
 
             <span>
-              / {achievements.length} unlocked
+              / {achievements.length}{" "}
+              {t("achievements.header.unlocked")}
             </span>
+
           </div>
+
         </div>
 
       </header>
@@ -309,8 +340,15 @@ function Achievements() {
             <div className="level-orb">
 
               <div className="level-orb-inner">
-                <span>LEVEL</span>
-                <strong>{level}</strong>
+
+                <span>
+                  {t("achievements.hero.level")}
+                </span>
+
+                <strong>
+                  {level}
+                </strong>
+
               </div>
 
             </div>
@@ -318,16 +356,15 @@ function Achievements() {
             <div className="hero-text">
 
               <span className="hero-label">
-                YOUR JOURNEY
+                {t("achievements.hero.journey")}
               </span>
 
               <h2>
-                You're building momentum.
+                {t("achievements.hero.title")}
               </h2>
 
               <p>
-                Every goal completed is another step toward
-                becoming the person you want to be.
+                {t("achievements.hero.description")}
               </p>
 
             </div>
@@ -340,7 +377,9 @@ function Achievements() {
             <div className="hero-progress-header">
 
               <span>
-                Level {level} Progress
+                {t("achievements.hero.levelProgress", {
+                  level,
+                })}
               </span>
 
               <strong>
@@ -350,17 +389,19 @@ function Achievements() {
             </div>
 
             <div className="progress-track">
+
               <div
                 className="progress-fill"
                 style={{
                   width: `${levelProgress}%`,
                 }}
               />
+
             </div>
 
             <p>
-              {unlockedAchievements.length} achievements
-              unlocked
+              {unlockedAchievements.length}{" "}
+              {t("achievements.hero.unlockedAchievements")}
             </p>
 
           </div>
@@ -385,7 +426,7 @@ function Achievements() {
           <div className="stat-content">
 
             <span>
-              Unlocked
+              {t("achievements.stats.unlocked")}
             </span>
 
             <strong>
@@ -393,7 +434,7 @@ function Achievements() {
             </strong>
 
             <small>
-              Achievements earned
+              {t("achievements.stats.earned")}
             </small>
 
           </div>
@@ -410,7 +451,7 @@ function Achievements() {
           <div className="stat-content">
 
             <span>
-              Total Goals
+              {t("achievements.stats.totalGoals")}
             </span>
 
             <strong>
@@ -418,7 +459,7 @@ function Achievements() {
             </strong>
 
             <small>
-              Goals created
+              {t("achievements.stats.goalsCreated")}
             </small>
 
           </div>
@@ -435,7 +476,7 @@ function Achievements() {
           <div className="stat-content">
 
             <span>
-              Completed
+              {t("achievements.stats.completed")}
             </span>
 
             <strong>
@@ -443,7 +484,7 @@ function Achievements() {
             </strong>
 
             <small>
-              Goals finished
+              {t("achievements.stats.goalsFinished")}
             </small>
 
           </div>
@@ -460,7 +501,7 @@ function Achievements() {
           <div className="stat-content">
 
             <span>
-              Progress
+              {t("achievements.stats.progress")}
             </span>
 
             <strong>
@@ -468,7 +509,7 @@ function Achievements() {
             </strong>
 
             <small>
-              Overall goal progress
+              {t("achievements.stats.overallProgress")}
             </small>
 
           </div>
@@ -482,72 +523,79 @@ function Achievements() {
           NEXT MILESTONE
           ===================================================== */}
 
-      {nextAchievement && !nextAchievement.unlocked && (
+      {nextAchievement &&
+        !nextAchievement.unlocked && (
 
-        <section className="next-achievement-card">
+          <section className="next-achievement-card">
 
-          <div className="next-achievement-icon">
-            {nextAchievement.icon}
-          </div>
+            <div className="next-achievement-icon">
+              {nextAchievement.icon}
+            </div>
 
-          <div className="next-achievement-info">
+            <div className="next-achievement-info">
 
-            <div className="next-achievement-top">
+              <div className="next-achievement-top">
 
-              <div>
-                <span className="section-eyebrow">
-                  NEXT MILESTONE
+                <div>
+
+                  <span className="section-eyebrow">
+                    {t(
+                      "achievements.nextMilestone.label"
+                    )}
+                  </span>
+
+                  <h3>
+                    {nextAchievement.title}
+                  </h3>
+
+                </div>
+
+                <span
+                  className={`rarity-badge ${getRarityClass(
+                    nextAchievement.rarityKey
+                  )}`}
+                >
+                  {nextAchievement.rarity}
                 </span>
 
-                <h3>
-                  {nextAchievement.title}
-                </h3>
               </div>
 
-              <span
-                className={`rarity-badge ${getRarityClass(
-                  nextAchievement.rarity
-                )}`}
-              >
-                {nextAchievement.rarity}
-              </span>
+              <p>
+                {nextAchievement.description}
+              </p>
+
+              <div className="next-progress">
+
+                <div className="next-progress-label">
+
+                  <span>
+                    {nextAchievement.current} /{" "}
+                    {nextAchievement.target}
+                  </span>
+
+                  <strong>
+                    {nextProgress}%
+                  </strong>
+
+                </div>
+
+                <div className="progress-track small">
+
+                  <div
+                    className="progress-fill"
+                    style={{
+                      width: `${nextProgress}%`,
+                    }}
+                  />
+
+                </div>
+
+              </div>
 
             </div>
 
-            <p>
-              {nextAchievement.description}
-            </p>
-
-            <div className="next-progress">
-
-              <div className="next-progress-label">
-
-                <span>
-                  {nextAchievement.current} /{" "}
-                  {nextAchievement.target}
-                </span>
-
-                <strong>
-                  {nextProgress}%
-                </strong>
-
-              </div>
-
-              <div className="progress-track small">
-                <div
-                  className="progress-fill"
-                  style={{
-                    width: `${nextProgress}%`,
-                  }}
-                />
-              </div>
-
-            </div>
-
-          </div>
-
-        </section>
-      )}
+          </section>
+        )}
 
 
       {/* =====================================================
@@ -559,18 +607,25 @@ function Achievements() {
         <div className="section-title-row">
 
           <div>
+
             <span className="section-eyebrow">
-              COLLECTION
+              {t(
+                "achievements.collection.label"
+              )}
             </span>
 
             <h2>
-              Your Achievements
+              {t(
+                "achievements.collection.title"
+              )}
             </h2>
 
             <p>
-              Milestones you've earned and challenges
-              waiting for you.
+              {t(
+                "achievements.collection.description"
+              )}
             </p>
+
           </div>
 
           <div className="collection-progress">
@@ -578,7 +633,9 @@ function Achievements() {
             <div className="collection-progress-text">
 
               <span>
-                Completion
+                {t(
+                  "achievements.collection.completion"
+                )}
               </span>
 
               <strong>
@@ -588,12 +645,14 @@ function Achievements() {
             </div>
 
             <div className="progress-track">
+
               <div
                 className="progress-fill"
                 style={{
                   width: `${achievementRate}%`,
                 }}
               />
+
             </div>
 
           </div>
@@ -603,126 +662,136 @@ function Achievements() {
 
         <div className="achievement-grid">
 
-          {achievements.map((achievement) => {
+          {achievements.map(
+            (achievement) => {
 
-            const progress = Math.min(
-              100,
-              Math.round(
-                (Number(achievement.current) /
-                  Number(achievement.target)) *
-                  100
-              )
-            );
+              const progress =
+                Math.min(
+                  100,
+                  Math.round(
+                    (Number(
+                      achievement.current
+                    ) /
+                      Number(
+                        achievement.target
+                      )) *
+                      100
+                  )
+                );
 
-            return (
-              <article
-                className={`achievement-card ${
-                  achievement.unlocked
-                    ? "unlocked"
-                    : "locked"
-                }`}
-                key={achievement.id}
-              >
+              return (
 
-                <div className="achievement-card-top">
+                <article
+                  className={`achievement-card ${
+                    achievement.unlocked
+                      ? "unlocked"
+                      : "locked"
+                  }`}
+                  key={achievement.id}
+                >
 
-                  <div
-                    className={`achievement-icon ${
-                      getRarityClass(
-                        achievement.rarity
-                      )
-                    }`}
-                  >
-                    {achievement.unlocked
-                      ? achievement.icon
-                      : "🔒"}
+                  <div className="achievement-card-top">
+
+                    <div
+                      className={`achievement-icon ${
+                        getRarityClass(
+                          achievement.rarityKey
+                        )
+                      }`}
+                    >
+                      {achievement.unlocked
+                        ? achievement.icon
+                        : "🔒"}
+                    </div>
+
+                    <span
+                      className={`rarity-badge ${getRarityClass(
+                        achievement.rarityKey
+                      )}`}
+                    >
+                      {achievement.rarity}
+                    </span>
+
                   </div>
 
-                  <span
-                    className={`rarity-badge ${getRarityClass(
-                      achievement.rarity
-                    )}`}
-                  >
-                    {achievement.rarity}
-                  </span>
 
-                </div>
+                  <div className="achievement-card-body">
 
+                    <span className="achievement-category">
+                      {achievement.category}
+                    </span>
 
-                <div className="achievement-card-body">
+                    <h3>
+                      {achievement.title}
+                    </h3>
 
-                  <span className="achievement-category">
-                    {achievement.category}
-                  </span>
+                    <p>
+                      {achievement.description}
+                    </p>
 
-                  <h3>
-                    {achievement.title}
-                  </h3>
-
-                  <p>
-                    {achievement.description}
-                  </p>
-
-                </div>
+                  </div>
 
 
-                <div className="achievement-card-footer">
+                  <div className="achievement-card-footer">
 
-                  {achievement.unlocked ? (
+                    {achievement.unlocked ? (
 
-                    <div className="achievement-earned">
+                      <div className="achievement-earned">
 
-                      <span className="earned-check">
-                        ✓
-                      </span>
-
-                      <span>
-                        Achievement unlocked
-                      </span>
-
-                    </div>
-
-                  ) : (
-
-                    <div className="achievement-requirement">
-
-                      <div className="requirement-row">
-
-                        <span>
-                          {achievement.requirement}
+                        <span className="earned-check">
+                          ✓
                         </span>
 
-                        <strong>
-                          {Math.min(
-                            achievement.current,
-                            achievement.target
+                        <span>
+                          {t(
+                            "achievements.card.unlocked"
                           )}
-                          /
-                          {achievement.target}
-                        </strong>
+                        </span>
 
                       </div>
 
-                      <div className="progress-track tiny">
+                    ) : (
 
-                        <div
-                          className="progress-fill"
-                          style={{
-                            width: `${progress}%`,
-                          }}
-                        />
+                      <div className="achievement-requirement">
+
+                        <div className="requirement-row">
+
+                          <span>
+                            {achievement.requirement}
+                          </span>
+
+                          <strong>
+                            {Math.min(
+                              achievement.current,
+                              achievement.target
+                            )}
+                            /
+                            {achievement.target}
+                          </strong>
+
+                        </div>
+
+                        <div className="progress-track tiny">
+
+                          <div
+                            className="progress-fill"
+                            style={{
+                              width: `${progress}%`,
+                            }}
+                          />
+
+                        </div>
 
                       </div>
 
-                    </div>
+                    )}
 
-                  )}
+                  </div>
 
-                </div>
-
-              </article>
-            );
-          })}
+                </article>
+              );
+            }
+          )}
 
         </div>
 
@@ -742,16 +811,21 @@ function Achievements() {
             <div>
 
               <span className="section-eyebrow">
-                GOAL PROGRESS
+                {t(
+                  "achievements.goalMilestones.label"
+                )}
               </span>
 
               <h2>
-                Goal Milestones
+                {t(
+                  "achievements.goalMilestones.title"
+                )}
               </h2>
 
               <p>
-                Your individual goals and how close they
-                are to completion.
+                {t(
+                  "achievements.goalMilestones.description"
+                )}
               </p>
 
             </div>
@@ -761,89 +835,119 @@ function Achievements() {
 
           <div className="goal-milestones-card">
 
-            {sortedGoals.map((goal, index) => {
+            {sortedGoals.map(
+              (goal, index) => {
 
-              const progress = Math.min(
-                100,
-                Math.max(
-                  0,
-                  Number(goal.progress) || 0
-                )
-              );
+                const progress =
+                  Math.min(
+                    100,
+                    Math.max(
+                      0,
+                      Number(
+                        goal.progress
+                      ) || 0
+                    )
+                  );
 
-              const isComplete = progress >= 100;
+                const isComplete =
+                  progress >= 100;
 
-              return (
-                <div
-                  className="goal-milestone"
-                  key={goal.id || index}
-                >
+                return (
 
-                  <div className="goal-milestone-icon">
+                  <div
+                    className="goal-milestone"
+                    key={
+                      goal.id || index
+                    }
+                  >
 
-                    {isComplete
-                      ? "🏆"
-                      : progress > 0
-                      ? "🚀"
-                      : "○"}
+                    <div className="goal-milestone-icon">
 
-                  </div>
-
-
-                  <div className="goal-milestone-content">
-
-                    <div className="goal-milestone-header">
-
-                      <strong>
-                        {goal.title}
-                      </strong>
-
-                      <span>
-                        {progress}%
-                      </span>
+                      {isComplete
+                        ? "🏆"
+                        : progress > 0
+                        ? "🚀"
+                        : "○"}
 
                     </div>
 
 
-                    <div className="progress-track">
+                    <div className="goal-milestone-content">
 
-                      <div
-                        className={`progress-fill ${
-                          isComplete
-                            ? "complete"
-                            : ""
-                        }`}
-                        style={{
-                          width: `${progress}%`,
-                        }}
-                      />
+                      <div className="goal-milestone-header">
 
-                    </div>
+                        <strong>
+                          {goal.title ||
+                            goal.name ||
+                            t(
+                              "achievements.goalMilestones.untitled"
+                            )}
+                        </strong>
 
-
-                    <div className="goal-milestone-meta">
-
-                      <span>
-                        {isComplete
-                          ? "Completed"
-                          : progress > 0
-                          ? "In progress"
-                          : "Not started"}
-                      </span>
-
-                      {isComplete && (
-                        <span className="completed-label">
-                          ✓ Completed
+                        <span>
+                          {Math.round(
+                            progress
+                          )}%
                         </span>
-                      )}
+
+                      </div>
+
+
+                      <div className="progress-track">
+
+                        <div
+                          className={`progress-fill ${
+                            isComplete
+                              ? "complete"
+                              : ""
+                          }`}
+                          style={{
+                            width: `${progress}%`,
+                          }}
+                        />
+
+                      </div>
+
+
+                      <div className="goal-milestone-meta">
+
+                        <span>
+
+                          {isComplete
+                            ? t(
+                                "achievements.goalMilestones.completed"
+                              )
+                            : progress > 0
+                            ? t(
+                                "achievements.goalMilestones.inProgress"
+                              )
+                            : t(
+                                "achievements.goalMilestones.notStarted"
+                              )}
+
+                        </span>
+
+                        {isComplete && (
+
+                          <span className="completed-label">
+
+                            ✓{" "}
+                            {t(
+                              "achievements.goalMilestones.completed"
+                            )}
+
+                          </span>
+
+                        )}
+
+                      </div>
 
                     </div>
 
                   </div>
-
-                </div>
-              );
-            })}
+                );
+              }
+            )}
 
           </div>
 
@@ -864,19 +968,25 @@ function Achievements() {
           </div>
 
           <span className="section-eyebrow">
-            YOUR JOURNEY STARTS HERE
+            {t(
+              "achievements.empty.label"
+            )}
           </span>
 
           <h2>
-            Your first achievement is waiting.
+            {t(
+              "achievements.empty.title"
+            )}
           </h2>
 
           <p>
-            Create your first goal and begin building
-            your achievement collection.
+            {t(
+              "achievements.empty.description"
+            )}
           </p>
 
         </section>
+
       )}
 
     </div>

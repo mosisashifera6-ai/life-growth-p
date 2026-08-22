@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useGoals } from "../hooks/useGoals";
+import { useLanguage } from "../context/LanguageContext";
 import "./Reviews.css";
 
 /* =========================================================
@@ -9,6 +10,7 @@ import "./Reviews.css";
 
 const DAILY_PLANNER_KEY = "lifeGrowth_dailyPlanner";
 const FINANCE_KEY = "lifeGrowth_finance_transactions";
+const REFLECTION_KEY = "lifeGrowth_reviews_reflection";
 
 /* =========================================================
    HELPERS
@@ -52,16 +54,19 @@ function formatMoney(value) {
 
 function Reviews() {
   /* =======================================================
+     LANGUAGE
+  ======================================================= */
+
+  const { t } = useLanguage();
+
+  /* =======================================================
      STATE
   ======================================================= */
 
   const [reviewPeriod, setReviewPeriod] = useState("week");
 
   const [reflection, setReflection] = useState(() => {
-    return readStorage(
-      "lifeGrowth_reviews_reflection",
-      ""
-    );
+    return readStorage(REFLECTION_KEY, "");
   });
 
   /* =======================================================
@@ -79,10 +84,7 @@ function Reviews() {
   ======================================================= */
 
   const plannerData = useMemo(() => {
-    return readStorage(
-      DAILY_PLANNER_KEY,
-      {}
-    );
+    return readStorage(DAILY_PLANNER_KEY, {});
   }, []);
 
   /* =======================================================
@@ -90,10 +92,7 @@ function Reviews() {
   ======================================================= */
 
   const transactions = useMemo(() => {
-    const data = readStorage(
-      FINANCE_KEY,
-      []
-    );
+    const data = readStorage(FINANCE_KEY, []);
 
     return Array.isArray(data) ? data : [];
   }, []);
@@ -108,12 +107,14 @@ function Reviews() {
     const completed = goals.filter(
       (goal) =>
         goal?.status === "Completed" ||
+        goal?.status === "completed" ||
         safeNumber(goal?.progress) >= 100
     ).length;
 
     const active = goals.filter(
       (goal) =>
         goal?.status !== "Completed" &&
+        goal?.status !== "completed" &&
         safeNumber(goal?.progress) < 100
     ).length;
 
@@ -125,9 +126,7 @@ function Reviews() {
                 sum +
                 Math.min(
                   Math.max(
-                    safeNumber(
-                      goal?.progress
-                    ),
+                    safeNumber(goal?.progress),
                     0
                   ),
                   100
@@ -153,51 +152,57 @@ function Reviews() {
     let totalPlans = 0;
     let completedPlans = 0;
 
-    if (
-      Array.isArray(plannerData)
-    ) {
-      plannerData.forEach((day) => {
-        const plans = Array.isArray(
-          day?.plans
-        )
-          ? day.plans
-          : [];
+    const processDay = (day) => {
+      const plans = Array.isArray(day?.plans)
+        ? day.plans
+        : [];
 
-        totalPlans += plans.length;
+      totalPlans += plans.length;
 
-        completedPlans += plans.filter(
-          (plan) =>
-            plan?.completed === true
-        ).length;
-      });
+      completedPlans += plans.filter(
+        (plan) =>
+          plan?.completed === true ||
+          plan?.status === "Completed" ||
+          plan?.status === "completed"
+      ).length;
+    };
+
+    if (Array.isArray(plannerData)) {
+      plannerData.forEach(processDay);
     } else if (
       plannerData &&
       typeof plannerData === "object"
     ) {
-      Object.values(
-        plannerData
-      ).forEach((day) => {
-        const plans = Array.isArray(
-          day?.plans
-        )
-          ? day.plans
-          : [];
+      /*
+        Supports:
 
-        totalPlans += plans.length;
+        {
+          days: [...]
+        }
 
-        completedPlans += plans.filter(
-          (plan) =>
-            plan?.completed === true
-        ).length;
-      });
+        and:
+
+        {
+          "1": {...},
+          "2": {...}
+        }
+      */
+
+      if (Array.isArray(plannerData.days)) {
+        plannerData.days.forEach(processDay);
+      } else if (Array.isArray(plannerData.data)) {
+        plannerData.data.forEach(processDay);
+      } else {
+        Object.values(plannerData).forEach(
+          processDay
+        );
+      }
     }
 
     const completion =
       totalPlans > 0
         ? Math.round(
-            (completedPlans /
-              totalPlans) *
-              100
+            (completedPlans / totalPlans) * 100
           )
         : 0;
 
@@ -216,34 +221,31 @@ function Reviews() {
     let income = 0;
     let expenses = 0;
 
-    transactions.forEach(
-      (transaction) => {
-        const amount = Math.abs(
-          safeNumber(
-            transaction?.amount
-          )
-        );
+    transactions.forEach((transaction) => {
+      const amount = Math.abs(
+        safeNumber(transaction?.amount)
+      );
 
-        const type =
-          String(
-            transaction?.type || ""
-          ).toLowerCase();
+      const type = String(
+        transaction?.type || ""
+      ).toLowerCase();
 
-        if (type === "income") {
-          income += amount;
-        }
-
-        if (type === "expense") {
-          expenses += amount;
-        }
+      if (type === "income") {
+        income += amount;
       }
-    );
+
+      if (
+        type === "expense" ||
+        type === "expenses"
+      ) {
+        expenses += amount;
+      }
+    });
 
     return {
       income,
       expenses,
-      balance:
-        income - expenses,
+      balance: income - expenses,
     };
   }, [transactions]);
 
@@ -252,21 +254,29 @@ function Reviews() {
   ======================================================= */
 
   const overallScore = useMemo(() => {
-    const goalScore =
-      goalStats.progress;
+    const goalScore = goalStats.progress;
 
-    const plannerScore =
-      plannerStats.completion;
+    const plannerScore = plannerStats.completion;
+
+    /*
+      Financial score:
+      - Positive balance gives positive score.
+      - Negative balance becomes 0.
+      - Maximum = 100.
+    */
 
     const financeScore =
       financeStats.income > 0
-        ? Math.min(
-            Math.round(
-              (financeStats.balance /
-                financeStats.income) *
-                100
-            ),
-            100
+        ? Math.max(
+            0,
+            Math.min(
+              Math.round(
+                (financeStats.balance /
+                  financeStats.income) *
+                  100
+              ),
+              100
+            )
           )
         : 0;
 
@@ -275,8 +285,8 @@ function Reviews() {
       Math.min(
         Math.round(
           goalScore * 0.5 +
-          plannerScore * 0.3 +
-          financeScore * 0.2
+            plannerScore * 0.3 +
+            financeScore * 0.2
         ),
         100
       )
@@ -294,14 +304,12 @@ function Reviews() {
   const saveReflection = () => {
     try {
       localStorage.setItem(
-        "lifeGrowth_reviews_reflection",
+        REFLECTION_KEY,
         reflection
       );
 
       window.dispatchEvent(
-        new Event(
-          "reviewsDataUpdated"
-        )
+        new Event("reviewsDataUpdated")
       );
     } catch (error) {
       console.error(
@@ -317,10 +325,24 @@ function Reviews() {
 
   const periodLabel =
     reviewPeriod === "week"
-      ? "This Week"
+      ? t("reviews.period.week")
       : reviewPeriod === "month"
-      ? "This Month"
-      : "This Year";
+      ? t("reviews.period.month")
+      : t("reviews.period.year");
+
+  /* =======================================================
+     DATE
+  ======================================================= */
+
+  const today = new Date();
+
+  const formattedDate =
+    today.toLocaleDateString(undefined, {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
 
   /* =======================================================
      RENDER
@@ -336,20 +358,22 @@ function Reviews() {
       <div className="page-header">
 
         <div>
+
           <p className="eyebrow">
-            REVIEW
+            {t("reviews.header.eyebrow")}
           </p>
 
           <h1>
-            Reviews
+            {t("reviews.header.title")}
           </h1>
 
           <p className="dashboard-subtitle">
-            Review your progress, understand
-            your patterns, and decide what to
-            improve next.
+            {t("reviews.header.subtitle")}
           </p>
+
         </div>
+
+        {/* PERIOD SELECTOR */}
 
         <div className="review-period-selector">
 
@@ -364,7 +388,7 @@ function Reviews() {
               setReviewPeriod("week")
             }
           >
-            Week
+            {t("reviews.period.weekShort")}
           </button>
 
           <button
@@ -378,7 +402,7 @@ function Reviews() {
               setReviewPeriod("month")
             }
           >
-            Month
+            {t("reviews.period.monthShort")}
           </button>
 
           <button
@@ -392,7 +416,7 @@ function Reviews() {
               setReviewPeriod("year")
             }
           >
-            Year
+            {t("reviews.period.yearShort")}
           </button>
 
         </div>
@@ -412,20 +436,19 @@ function Reviews() {
           </div>
 
           <div>
+
             <p className="eyebrow">
               {periodLabel}
             </p>
 
             <h2>
-              Reflection creates direction.
+              {t("reviews.intro.title")}
             </h2>
 
             <p>
-              Look at what you actually did,
-              not only what you planned. Use
-              your data to make your next
-              decisions more intentional.
+              {t("reviews.intro.description")}
             </p>
+
           </div>
 
         </div>
@@ -443,16 +466,15 @@ function Reviews() {
           <div>
 
             <p className="eyebrow">
-              OVERALL REVIEW
+              {t("reviews.score.eyebrow")}
             </p>
 
             <h2>
-              Your Growth Score
+              {t("reviews.score.title")}
             </h2>
 
             <p>
-              A simple snapshot based on your
-              goals and planned activity.
+              {t("reviews.score.description")}
             </p>
 
           </div>
@@ -464,7 +486,7 @@ function Reviews() {
             </strong>
 
             <span>
-              Progress
+              {t("reviews.score.progress")}
             </span>
 
           </div>
@@ -500,7 +522,7 @@ function Reviews() {
           <div>
 
             <span>
-              GOALS
+              {t("reviews.metrics.goals")}
             </span>
 
             <strong>
@@ -508,15 +530,17 @@ function Reviews() {
             </strong>
 
             <small>
-              {goalStats.completed} completed ·{" "}
-              {goalStats.active} active
+              {goalStats.completed}{" "}
+              {t("reviews.metrics.completed")} ·{" "}
+              {goalStats.active}{" "}
+              {t("reviews.metrics.active")}
             </small>
 
           </div>
 
         </div>
 
-        {/* PLANS */}
+        {/* PLANNER */}
 
         <div className="dashboard-card review-stat-card">
 
@@ -527,7 +551,7 @@ function Reviews() {
           <div>
 
             <span>
-              PLANNER
+              {t("reviews.metrics.planner")}
             </span>
 
             <strong>
@@ -535,9 +559,10 @@ function Reviews() {
             </strong>
 
             <small>
-              {plannerStats.completedPlans} of{" "}
-              {plannerStats.totalPlans} plans
-              completed
+              {plannerStats.completedPlans}{" "}
+              {t("reviews.metrics.of")}{" "}
+              {plannerStats.totalPlans}{" "}
+              {t("reviews.metrics.plansCompleted")}
             </small>
 
           </div>
@@ -555,7 +580,7 @@ function Reviews() {
           <div>
 
             <span>
-              INCOME
+              {t("reviews.metrics.income")}
             </span>
 
             <strong>
@@ -565,7 +590,7 @@ function Reviews() {
             </strong>
 
             <small>
-              Recorded income
+              {t("reviews.metrics.recordedIncome")}
             </small>
 
           </div>
@@ -583,7 +608,7 @@ function Reviews() {
           <div>
 
             <span>
-              EXPENSES
+              {t("reviews.metrics.expenses")}
             </span>
 
             <strong>
@@ -593,7 +618,7 @@ function Reviews() {
             </strong>
 
             <small>
-              Recorded spending
+              {t("reviews.metrics.recordedSpending")}
             </small>
 
           </div>
@@ -613,17 +638,15 @@ function Reviews() {
           <div>
 
             <p className="eyebrow">
-              GOALS
+              {t("reviews.goals.eyebrow")}
             </p>
 
             <h2>
-              Goal Review
+              {t("reviews.goals.title")}
             </h2>
 
             <p>
-              Check whether your actions are
-              moving your important goals
-              forward.
+              {t("reviews.goals.description")}
             </p>
 
           </div>
@@ -632,7 +655,7 @@ function Reviews() {
             to="/goals"
             className="finance-view-link"
           >
-            Open Goals →
+            {t("reviews.actions.openGoals")} →
           </Link>
 
         </div>
@@ -646,19 +669,18 @@ function Reviews() {
             </div>
 
             <h3>
-              No goals yet
+              {t("reviews.goals.emptyTitle")}
             </h3>
 
             <p>
-              Create goals before reviewing
-              your long-term progress.
+              {t("reviews.goals.emptyDescription")}
             </p>
 
             <Link
               to="/goals"
               className="primary-button"
             >
-              Create Goal
+              {t("reviews.actions.createGoal")}
             </Link>
 
           </div>
@@ -682,6 +704,10 @@ function Reviews() {
                     100
                   );
 
+                const goalStatus =
+                  goal?.status ||
+                  t("reviews.goalStatus.active");
+
                 return (
 
                   <div
@@ -697,12 +723,11 @@ function Reviews() {
                       <h3>
                         {goal?.title ||
                           goal?.name ||
-                          "Untitled Goal"}
+                          t("reviews.goalStatus.untitled")}
                       </h3>
 
                       <span>
-                        {goal?.status ||
-                          "Active"}
+                        {goalStatus}
                       </span>
 
                     </div>
@@ -748,16 +773,15 @@ function Reviews() {
           <div>
 
             <p className="eyebrow">
-              FINANCE
+              {t("reviews.finance.eyebrow")}
             </p>
 
             <h2>
-              Financial Review
+              {t("reviews.finance.title")}
             </h2>
 
             <p>
-              Review your recorded money flow
-              and current balance.
+              {t("reviews.finance.description")}
             </p>
 
           </div>
@@ -766,7 +790,7 @@ function Reviews() {
             to="/finance"
             className="finance-view-link"
           >
-            Open Finance →
+            {t("reviews.actions.openFinance")} →
           </Link>
 
         </div>
@@ -776,7 +800,7 @@ function Reviews() {
           <div className="review-finance-item">
 
             <span>
-              INCOME
+              {t("reviews.finance.income")}
             </span>
 
             <strong className="money-income">
@@ -790,7 +814,7 @@ function Reviews() {
           <div className="review-finance-item">
 
             <span>
-              EXPENSES
+              {t("reviews.finance.expenses")}
             </span>
 
             <strong className="money-expense">
@@ -804,7 +828,7 @@ function Reviews() {
           <div className="review-finance-item">
 
             <span>
-              BALANCE
+              {t("reviews.finance.balance")}
             </span>
 
             <strong>
@@ -830,16 +854,15 @@ function Reviews() {
           <div>
 
             <p className="eyebrow">
-              EXECUTION
+              {t("reviews.planner.eyebrow")}
             </p>
 
             <h2>
-              Planner Review
+              {t("reviews.planner.title")}
             </h2>
 
             <p>
-              Compare what you planned with
-              what you completed.
+              {t("reviews.planner.description")}
             </p>
 
           </div>
@@ -848,7 +871,7 @@ function Reviews() {
             to="/daily-planner"
             className="finance-view-link"
           >
-            Open Planner →
+            {t("reviews.actions.openPlanner")} →
           </Link>
 
         </div>
@@ -862,7 +885,7 @@ function Reviews() {
             </strong>
 
             <span>
-              Completed Plans
+              {t("reviews.planner.completedPlans")}
             </span>
 
           </div>
@@ -874,7 +897,7 @@ function Reviews() {
             </strong>
 
             <span>
-              Total Plans
+              {t("reviews.planner.totalPlans")}
             </span>
 
           </div>
@@ -886,7 +909,7 @@ function Reviews() {
             </strong>
 
             <span>
-              Completion Rate
+              {t("reviews.planner.completionRate")}
             </span>
 
           </div>
@@ -917,16 +940,15 @@ function Reviews() {
           <div>
 
             <p className="eyebrow">
-              REFLECTION
+              {t("reviews.reflection.eyebrow")}
             </p>
 
             <h2>
-              Personal Reflection
+              {t("reviews.reflection.title")}
             </h2>
 
             <p>
-              Write down what you learned from
-              this period.
+              {t("reviews.reflection.description")}
             </p>
 
           </div>
@@ -942,7 +964,9 @@ function Reviews() {
               event.target.value
             )
           }
-          placeholder="What went well? What did not go well? What should you change next?"
+          placeholder={t(
+            "reviews.reflection.placeholder"
+          )}
         />
 
         <div className="review-reflection-actions">
@@ -952,7 +976,7 @@ function Reviews() {
             className="primary-button"
             onClick={saveReflection}
           >
-            Save Reflection
+            {t("reviews.reflection.save")}
           </button>
 
         </div>
@@ -972,16 +996,15 @@ function Reviews() {
         <div>
 
           <p className="eyebrow">
-            NEXT STEP
+            {t("reviews.nextAction.eyebrow")}
           </p>
 
           <h2>
-            Turn the review into action.
+            {t("reviews.nextAction.title")}
           </h2>
 
           <p>
-            Choose one important improvement
-            and add it to your goals or planner.
+            {t("reviews.nextAction.description")}
           </p>
 
         </div>
@@ -990,7 +1013,7 @@ function Reviews() {
           to="/goals"
           className="primary-button"
         >
-          Improve Something →
+          {t("reviews.nextAction.button")} →
         </Link>
 
       </section>
@@ -998,5 +1021,9 @@ function Reviews() {
     </div>
   );
 }
+
+/* =========================================================
+   EXPORT
+========================================================= */
 
 export default Reviews;

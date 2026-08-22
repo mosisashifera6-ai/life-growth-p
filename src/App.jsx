@@ -29,9 +29,6 @@ import Relationships from "./pages/Relationships";
 // =========================================================
 
 import Finance from "./pages/Finance";
-import FinanceTransactions from "./pages/FinanceTransactions";
-import FinanceBudget from "./pages/FinanceBudget";
-import FinanceSavingsGoals from "./pages/FinanceSavingsGoals";
 
 // =========================================================
 // OTHER PAGES
@@ -66,49 +63,73 @@ function App() {
 
         <Route element={<MainLayout />}>
 
-          {/* DASHBOARD */}
+          {/* =================================================
+              DASHBOARD
+          ================================================= */}
+
           <Route
             path="/dashboard"
             element={<Dashboard />}
           />
 
-          {/* VISION */}
+          {/* =================================================
+              VISION
+          ================================================= */}
+
           <Route
             path="/vision"
             element={<Vision />}
           />
 
-          {/* GOALS */}
+          {/* =================================================
+              GOALS
+          ================================================= */}
+
           <Route
             path="/goals"
             element={<Goals />}
           />
 
-          {/* DAILY PLANNER */}
+          {/* =================================================
+              DAILY PLANNER
+          ================================================= */}
+
           <Route
             path="/daily-planner"
             element={<DailyPlanner />}
           />
 
-          {/* PROJECTS */}
+          {/* =================================================
+              PROJECTS
+          ================================================= */}
+
           <Route
             path="/projects"
             element={<Projects />}
           />
 
-          {/* LEARNING */}
+          {/* =================================================
+              LEARNING
+          ================================================= */}
+
           <Route
             path="/learning"
             element={<Learning />}
           />
 
-          {/* JOURNAL */}
+          {/* =================================================
+              JOURNAL
+          ================================================= */}
+
           <Route
             path="/journal"
             element={<Journal />}
           />
 
-          {/* RELATIONSHIPS */}
+          {/* =================================================
+              RELATIONSHIPS
+          ================================================= */}
+
           <Route
             path="/relationships"
             element={<Relationships />}
@@ -121,21 +142,6 @@ function App() {
           <Route
             path="/finance"
             element={<Finance />}
-          />
-
-          <Route
-            path="/finance/transactions"
-            element={<FinanceTransactions />}
-          />
-
-          <Route
-            path="/finance/budget"
-            element={<FinanceBudget />}
-          />
-
-          <Route
-            path="/finance/savings-goals"
-            element={<FinanceSavingsGoals />}
           />
 
           {/* =================================================
