@@ -1,1388 +1,994 @@
 /* =========================================================
-   DAILY PLANNER
-   Modern responsive Life Growth UI
-========================================================= */
+   DAILY PLANNER — shares the design language of the landing
+   page (same palette, same type system) so the marketing site
+   and the product don't feel like two different apps. Every
+   selector is scoped under .daily-planner-page to avoid
+   colliding with anything else in the app.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap");
 
 .daily-planner-page {
-  width: 100%;
-  max-width: 1600px;
+  --ink: #090b14;
+  --ink-raised: #0e1220;
+  --surface: #12172a;
+  --surface-2: #161c33;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --violet: #6c5ce7;
+  --violet-soft: #8b7cff;
+  --growth: #34d399;
+  --amber: #f5b942;
+  --red: #f76f6f;
+
+  --text: #f2f3f8;
+  --text-muted: #9196b3;
+  --text-faint: #5d6180;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 32px;
+}
+
+.daily-planner-page,
+.daily-planner-page *,
+.daily-planner-page *::before,
+.daily-planner-page *::after {
   box-sizing: border-box;
-  color: var(--text-primary, #f8fafc);
+}
+
+.daily-planner-page h1,
+.daily-planner-page h2,
+.daily-planner-page h3,
+.daily-planner-page h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--text);
+}
+
+.daily-planner-page p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.daily-planner-page button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.daily-planner-page input,
+.daily-planner-page select,
+.daily-planner-page textarea {
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.daily-planner-page input:focus,
+.daily-planner-page select:focus,
+.daily-planner-page textarea:focus {
+  outline: none;
+  border-color: var(--violet-soft);
+}
+
+.daily-planner-page textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.daily-planner-page .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--growth);
+  margin: 0 0 0.4rem;
 }
 
 /* =========================================================
-   HEADER
-========================================================= */
+   SHARED BUTTONS
+   ========================================================= */
 
-.page-header {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
+.daily-planner-page .primary-button {
+  display: inline-flex;
   align-items: center;
-  margin-bottom: 28px;
+  gap: 0.4rem;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 10px 24px -10px rgba(108, 92, 231, 0.55);
 }
 
-.page-header-content {
-  min-width: 0;
+.daily-planner-page .primary-button:hover {
+  transform: translateY(-1px);
 }
 
-.eyebrow {
-  margin: 0 0 8px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #818cf8;
+.daily-planner-page .danger-button {
+  color: var(--red);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(247, 111, 111, 0.3);
+  transition: background 0.15s ease;
 }
 
-.page-header h1 {
-  margin: 0;
-  font-size: clamp(30px, 4vw, 48px);
-  line-height: 1.05;
-  font-weight: 850;
-  letter-spacing: -0.04em;
+.daily-planner-page .danger-button:hover {
+  background: rgba(247, 111, 111, 0.1);
 }
 
-.dashboard-subtitle {
-  max-width: 720px;
-  margin: 12px 0 0;
-  color: #94a3b8;
-  font-size: 15px;
-  line-height: 1.7;
+.daily-planner-page .done-button {
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  transition: border-color 0.15s ease;
 }
 
-.quick-day-actions {
+.daily-planner-page .done-button:hover {
+  border-color: var(--violet-soft);
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.daily-planner-page .page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.daily-planner-page .page-header-content h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 0.5rem;
+}
+
+.daily-planner-page .dashboard-subtitle {
+  max-width: 34rem;
+  font-size: 0.95rem;
+}
+
+.daily-planner-page .quick-day-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
-.today-jump-button,
-.secondary-day-button,
-.add-plan-button,
-.primary-button,
-.done-button,
-.danger-button,
-.add-button {
-  border: 0;
-  font: inherit;
-  cursor: pointer;
-  transition:
-    transform 0.18s ease,
-    background 0.18s ease,
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
+.daily-planner-page .today-jump-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px -10px rgba(108, 92, 231, 0.55);
+  transition: transform 0.15s ease;
 }
 
-.today-jump-button {
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    #6366f1,
-    #8b5cf6
-  );
-  color: white;
-  font-weight: 750;
-  box-shadow:
-    0 12px 30px rgba(99, 102, 241, 0.25);
+.daily-planner-page .today-jump-button:hover {
+  transform: translateY(-1px);
 }
 
-.today-jump-button:hover {
-  transform: translateY(-2px);
+.daily-planner-page .today-button-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--growth);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
 }
 
-.today-button-dot {
-  display: inline-block;
+.daily-planner-page .secondary-day-button {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.daily-planner-page .secondary-day-button:hover {
+  border-color: var(--violet-soft);
+  color: var(--text);
+}
+
+.daily-planner-page .tomorrow-planning-notice {
+  width: 100%;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  background: linear-gradient(135deg, rgba(108, 92, 231, 0.12), rgba(52, 211, 153, 0.06));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.daily-planner-page .notice-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.daily-planner-page .tomorrow-planning-notice strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.daily-planner-page .tomorrow-planning-notice p {
+  font-size: 0.85rem;
+}
+
+/* =========================================================
+   DASHBOARD CARD / YEAR TRACKER
+   ========================================================= */
+
+.daily-planner-page .dashboard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.daily-planner-page .dashboard-card.large-card {
+  box-shadow: var(--shadow-lg);
+}
+
+.daily-planner-page .section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.daily-planner-page .section-header h2 {
+  font-size: 1.4rem;
+}
+
+.daily-planner-page .year-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  border: 1px solid var(--border-strong);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.daily-planner-page .today-info-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.75rem;
+}
+
+.daily-planner-page .today-live-dot {
   width: 8px;
   height: 8px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: #a5f3fc;
-  box-shadow: 0 0 0 4px rgba(165, 243, 252, 0.12);
-}
-
-.secondary-day-button {
-  min-height: 44px;
-  padding: 0 15px;
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.7);
-  color: #cbd5e1;
-}
-
-.secondary-day-button:hover {
-  background: rgba(30, 41, 59, 0.9);
-  border-color: rgba(129, 140, 248, 0.35);
-}
-
-.tomorrow-planning-notice {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 15px 18px;
-  border: 1px solid rgba(245, 158, 11, 0.2);
-  border-radius: 16px;
-  background: rgba(245, 158, 11, 0.06);
-}
-
-.notice-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  border-radius: 12px;
-  background: rgba(245, 158, 11, 0.12);
-}
-
-.tomorrow-planning-notice strong {
-  display: block;
-  margin-bottom: 3px;
-  color: #fbbf24;
-}
-
-.tomorrow-planning-notice p {
-  margin: 0;
-  color: #94a3b8;
-  font-size: 13px;
-}
-
-/* =========================================================
-   MAIN CARD
-========================================================= */
-
-.dashboard-card {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  border-radius: 24px;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(15, 23, 42, 0.96),
-      rgba(10, 15, 30, 0.98)
-    );
-  box-shadow:
-    0 25px 80px rgba(0, 0, 0, 0.24);
-}
-
-.large-card {
-  overflow: hidden;
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 28px 30px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-}
-
-.section-header h2 {
-  margin: 0;
-  font-size: 24px;
-  letter-spacing: -0.025em;
-}
-
-.year-count {
-  padding: 8px 12px;
-  border: 1px solid rgba(129, 140, 248, 0.2);
   border-radius: 999px;
-  background: rgba(99, 102, 241, 0.08);
-  color: #a5b4fc;
-  font-size: 12px;
-  font-weight: 750;
+  background: var(--growth);
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+  flex-shrink: 0;
 }
 
-/* =========================================================
-   TODAY BAR
-========================================================= */
-
-.today-info-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 30px;
-  padding: 14px 16px;
-  border: 1px solid rgba(129, 140, 248, 0.16);
-  border-radius: 15px;
-  background: rgba(99, 102, 241, 0.055);
-}
-
-.today-live-dot {
-  width: 9px;
-  height: 9px;
-  flex: 0 0 9px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow:
-    0 0 0 5px rgba(34, 197, 94, 0.1);
-}
-
-.today-info-bar strong {
+.daily-planner-page .today-info-bar strong {
   display: block;
-  font-size: 13px;
+  font-size: 0.85rem;
+  margin-bottom: 0.15rem;
 }
 
-.today-info-bar span:last-child {
-  display: block;
-  margin-top: 3px;
-  color: #94a3b8;
-  font-size: 12px;
+.daily-planner-page .today-info-bar span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
-/* =========================================================
-   YEAR TRACKER
-========================================================= */
-
-.year-tracker {
-  padding: 0 30px 30px;
-}
-
-.month-section {
-  margin-top: 24px;
-}
-
-.month-title {
+.daily-planner-page .year-tracker {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.daily-planner-page .month-section {
+  display: block;
+}
+
+.daily-planner-page .month-title {
+  display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 0.85rem;
 }
 
-.month-title h3 {
-  margin: 0;
-  font-size: 15px;
+.daily-planner-page .month-title h3 {
+  font-size: 1rem;
 }
 
-.month-title span {
-  display: block;
-  margin-top: 3px;
-  color: #64748b;
-  font-size: 11px;
+.daily-planner-page .month-title span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
 }
 
-.days-grid {
+.daily-planner-page .days-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(62px, 1fr)
-  );
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 0.5rem;
 }
 
-.day-box {
+.daily-planner-page .day-box {
   position: relative;
-  min-width: 0;
-  min-height: 74px;
-  padding: 10px 7px 8px;
-  overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.6);
-  color: #cbd5e1;
-  cursor: pointer;
-  transition:
-    transform 0.16s ease,
-    border-color 0.16s ease,
-    background 0.16s ease;
-}
-
-.day-box:hover {
-  transform: translateY(-2px);
-  border-color: rgba(129, 140, 248, 0.35);
-  background: rgba(30, 41, 59, 0.85);
-}
-
-.day-box strong {
-  display: block;
-  margin-top: 4px;
-  font-size: 17px;
-}
-
-.day-box small {
-  display: block;
-  margin-top: 2px;
-  overflow: hidden;
-  color: #64748b;
-  font-size: 9px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.day-box.has-data {
-  border-color: rgba(129, 140, 248, 0.28);
-}
-
-.day-box.today-day {
-  border-color: rgba(34, 197, 94, 0.5);
-  background: rgba(34, 197, 94, 0.07);
-}
-
-.day-box.tomorrow-day {
-  border-color: rgba(245, 158, 11, 0.35);
-}
-
-.day-box.selected {
-  border-color: #818cf8;
-  box-shadow:
-    0 0 0 2px rgba(129, 140, 248, 0.15);
-}
-
-.day-box.day-completed {
-  border-color: rgba(34, 197, 94, 0.35);
-}
-
-.today-badge,
-.tomorrow-badge {
-  display: inline-flex;
-  padding: 3px 5px;
-  border-radius: 5px;
-  font-size: 7px;
-  font-weight: 850;
-  letter-spacing: 0.05em;
-}
-
-.today-badge {
-  background: rgba(34, 197, 94, 0.13);
-  color: #4ade80;
-}
-
-.tomorrow-badge {
-  background: rgba(245, 158, 11, 0.13);
-  color: #fbbf24;
-}
-
-.day-indicators {
-  position: absolute;
-  top: 9px;
-  right: 8px;
-}
-
-.task-dot {
-  display: grid;
-  place-items: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: rgba(99, 102, 241, 0.16);
-  color: #a5b4fc;
-  font-size: 9px;
-  font-weight: 800;
-}
-
-.day-progress {
-  position: absolute;
-  right: 7px;
-  bottom: 6px;
-  color: #64748b;
-  font-size: 9px;
-  font-weight: 700;
-}
-
-/* =========================================================
-   MODAL OVERLAY
-========================================================= */
-
-.day-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  overflow: auto;
-  background: rgba(2, 6, 23, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  gap: 0.15rem;
+  aspect-ratio: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.4rem 0.25rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.daily-planner-page .day-box:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.daily-planner-page .day-box strong {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.daily-planner-page .day-box small {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+.daily-planner-page .day-box.has-data {
+  border-color: rgba(108, 92, 231, 0.4);
+  background: rgba(108, 92, 231, 0.08);
+}
+
+.daily-planner-page .day-box.today-day {
+  border-color: var(--growth);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.daily-planner-page .day-box.tomorrow-day {
+  border-color: var(--violet-soft);
+}
+
+.daily-planner-page .day-box.selected {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 2px;
+}
+
+.daily-planner-page .day-box.day-completed {
+  border-color: var(--growth);
+  background: rgba(52, 211, 153, 0.14);
+}
+
+.daily-planner-page .today-badge,
+.daily-planner-page .tomorrow-badge {
+  position: absolute;
+  top: -7px;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  color: #06120c;
+}
+
+.daily-planner-page .today-badge {
+  background: var(--growth);
+}
+
+.daily-planner-page .tomorrow-badge {
+  background: var(--violet-soft);
+  color: #fff;
+}
+
+.daily-planner-page .day-indicators {
+  position: absolute;
+  bottom: 4px;
+  right: 5px;
+}
+
+.daily-planner-page .task-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--violet);
+  color: #fff;
+  font-size: 0.55rem;
+  font-family: var(--font-mono);
+}
+
+.daily-planner-page .day-progress {
+  position: absolute;
+  bottom: 4px;
+  left: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  color: var(--text-faint);
 }
 
 /* =========================================================
    MODAL
-========================================================= */
+   ========================================================= */
 
-.day-modal {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: min(
-    1500px,
-    calc(100vw - 40px)
-  );
-  height: min(
-    900px,
-    calc(100vh - 40px)
-  );
-  min-height: 600px;
-  overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 24px;
-  background:
-    linear-gradient(
-      145deg,
-      #0f172a,
-      #080d1a
-    );
-  box-shadow:
-    0 40px 120px rgba(0, 0, 0, 0.55);
-}
-
-/* =========================================================
-   MODAL HEADER
-========================================================= */
-
-.day-modal-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  flex: 0 0 auto;
-  padding: 24px 28px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-  background: rgba(15, 23, 42, 0.88);
-}
-
-.modal-header-main {
-  min-width: 0;
-}
-
-.modal-day-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.modal-day-label .eyebrow {
-  margin: 0;
-}
-
-.day-modal-header h2 {
-  margin: 8px 0 4px;
-  font-size: clamp(24px, 3vw, 34px);
-  letter-spacing: -0.035em;
-}
-
-.day-modal-header > div > p:last-child {
-  margin: 0;
-  color: #64748b;
-  font-size: 13px;
-}
-
-.modal-close-button {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 12px;
-  background: rgba(30, 41, 59, 0.65);
-  color: #94a3b8;
-  font-size: 27px;
-  cursor: pointer;
-  transition: 0.18s ease;
-}
-
-.modal-close-button:hover {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.3);
-  color: #fca5a5;
-}
-
-/* =========================================================
-   MODAL NAVIGATION
-========================================================= */
-
-.modal-day-navigation {
+.daily-planner-page .day-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 7, 13, 0.75);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  flex: 0 0 auto;
-  padding: 10px 20px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-  background: rgba(2, 6, 23, 0.35);
+  padding: 1.5rem;
 }
 
-.modal-day-navigation button {
-  min-height: 36px;
-  padding: 0 13px;
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  border-radius: 9px;
-  background: rgba(30, 41, 59, 0.5);
-  color: #94a3b8;
-  cursor: pointer;
-  transition: 0.18s ease;
-}
-
-.modal-day-navigation button:hover {
-  border-color: rgba(129, 140, 248, 0.35);
-  background: rgba(99, 102, 241, 0.1);
-  color: #e2e8f0;
-}
-
-/* =========================================================
-   MAIN WORKSPACE
-========================================================= */
-
-.planner-workspace {
-  display: grid;
-  grid-template-columns:
-    minmax(300px, 0.38fr)
-    minmax(0, 0.62fr);
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-}
-
-/* =========================================================
-   LEFT SIDEBAR
-========================================================= */
-
-.plans-sidebar {
+.daily-planner-page .day-modal {
+  width: 100%;
+  max-width: 980px;
+  max-height: 90vh;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  min-height: 0;
+  background: var(--ink-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
-  border-right: 1px solid rgba(148, 163, 184, 0.1);
-  background: rgba(2, 6, 23, 0.22);
 }
 
-.plans-overview-header {
+.daily-planner-page .day-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.daily-planner-page .modal-day-label {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 20px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
 }
 
-.plans-overview-header h3 {
+.daily-planner-page .modal-day-label .eyebrow {
   margin: 0;
-  font-size: 20px;
 }
 
-.plans-overview-header .eyebrow {
-  margin-bottom: 5px;
+.daily-planner-page .modal-today-badge,
+.daily-planner-page .modal-tomorrow-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
 }
 
-.add-plan-button {
-  min-height: 38px;
-  padding: 0 12px;
-  border-radius: 9px;
-  background: rgba(99, 102, 241, 0.12);
-  color: #a5b4fc;
-  font-size: 12px;
-  font-weight: 750;
-  white-space: nowrap;
+.daily-planner-page .modal-today-badge {
+  background: var(--growth);
+  color: #06120c;
 }
 
-.add-plan-button:hover {
-  background: rgba(99, 102, 241, 0.22);
+.daily-planner-page .modal-tomorrow-badge {
+  background: var(--violet-soft);
+  color: #fff;
 }
 
-/* =========================================================
-   PLANS LIST
-========================================================= */
+.daily-planner-page .modal-header-main h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.3rem;
+}
 
-.plans-list {
+.daily-planner-page .modal-header-main p {
+  font-size: 0.85rem;
+}
+
+.daily-planner-page .modal-close-button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.daily-planner-page .modal-close-button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.daily-planner-page .modal-day-navigation {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.daily-planner-page .modal-day-navigation button {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.daily-planner-page .modal-day-navigation button:hover {
+  border-color: var(--violet-soft);
+  color: var(--text);
+}
+
+.daily-planner-page .planner-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* --- sidebar --- */
+
+.daily-planner-page .plans-sidebar {
+  border-right: 1px solid var(--border);
+  padding: 1.25rem;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 16px;
+  gap: 1rem;
 }
 
-.plans-list::-webkit-scrollbar,
-.plan-editor::-webkit-scrollbar,
-.modal-item-list::-webkit-scrollbar {
-  width: 7px;
+.daily-planner-page .plans-overview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-.plans-list::-webkit-scrollbar-thumb,
-.plan-editor::-webkit-scrollbar-thumb,
-.modal-item-list::-webkit-scrollbar-thumb {
+.daily-planner-page .plans-overview-header h3 {
+  font-size: 1.05rem;
+}
+
+.daily-planner-page .add-plan-button {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--violet-soft);
+  border: 1px solid rgba(139, 124, 255, 0.4);
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.daily-planner-page .add-plan-button:hover {
+  background: rgba(139, 124, 255, 0.1);
+}
+
+.daily-planner-page .plans-empty-state,
+.daily-planner-page .no-plan-details {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.daily-planner-page .plans-empty-icon,
+.daily-planner-page .no-plan-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
   border-radius: 999px;
-  background: rgba(100, 116, 139, 0.3);
+  background: var(--surface-2);
+  color: var(--violet-soft);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
 }
 
-.plan-card {
+.daily-planner-page .plans-empty-state h3,
+.daily-planner-page .no-plan-details h3 {
+  font-size: 0.95rem;
+}
+
+.daily-planner-page .plans-empty-state p,
+.daily-planner-page .no-plan-details p {
+  font-size: 0.82rem;
+  max-width: 20rem;
+}
+
+.daily-planner-page .plans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.daily-planner-page .plan-card {
   display: flex;
   align-items: stretch;
-  min-width: 0;
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: 13px;
-  background: rgba(15, 23, 42, 0.72);
-  transition: 0.18s ease;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease;
 }
 
-.plan-card:hover {
-  border-color: rgba(129, 140, 248, 0.25);
+.daily-planner-page .plan-card.active {
+  border-color: var(--violet-soft);
+  background: rgba(108, 92, 231, 0.08);
 }
 
-.plan-card.active {
-  border-color: rgba(129, 140, 248, 0.55);
-  background: rgba(99, 102, 241, 0.08);
-  box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.16);
-}
-
-.plan-card-main {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  min-width: 0;
+.daily-planner-page .plan-card-main {
   flex: 1;
-  padding: 13px;
-  border: 0;
-  background: transparent;
-  color: inherit;
+  min-width: 0;
+  display: flex;
+  gap: 0.65rem;
   text-align: left;
-  cursor: pointer;
+  padding: 0.75rem;
 }
 
-.plan-number {
+.daily-planner-page .plan-number {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
   display: grid;
   place-items: center;
-  width: 27px;
-  height: 27px;
-  flex: 0 0 27px;
-  border-radius: 8px;
-  background: rgba(129, 140, 248, 0.12);
-  color: #a5b4fc;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.plan-card-content {
-  min-width: 0;
-  flex: 1;
-}
-
-.plan-card-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.plan-card-title-row h4 {
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  color: #e2e8f0;
-  font-size: 13px;
-  font-weight: 750;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.plan-progress-badge {
-  flex: 0 0 auto;
-  padding: 3px 6px;
   border-radius: 999px;
-  background: rgba(34, 197, 94, 0.1);
-  color: #4ade80;
-  font-size: 8px;
-  font-weight: 800;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-faint);
 }
 
-.plan-card-time {
-  display: block;
-  margin-top: 7px;
-  overflow: hidden;
-  color: #94a3b8;
-  font-size: 10px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.plan-card-meta {
-  display: block;
-  margin-top: 6px;
-  color: #64748b;
-  font-size: 9px;
-}
-
-.plan-delete-button {
-  width: 38px;
-  flex: 0 0 38px;
-  border: 0;
-  border-left: 1px solid rgba(148, 163, 184, 0.07);
-  background: transparent;
-  color: #64748b;
-  font-size: 19px;
-  cursor: pointer;
-}
-
-.plan-delete-button:hover {
-  background: rgba(239, 68, 68, 0.08);
-  color: #f87171;
-}
-
-/* =========================================================
-   EMPTY STATE
-========================================================= */
-
-.plans-empty-state,
-.no-plan-details {
+.daily-planner-page .plan-card-content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 260px;
-  padding: 30px;
-  text-align: center;
+  gap: 0.25rem;
 }
 
-.plans-empty-icon,
-.no-plan-icon {
+.daily-planner-page .plan-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.daily-planner-page .plan-card-title-row h4 {
+  font-size: 0.88rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.daily-planner-page .plan-progress-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-faint);
+  border: 1px solid var(--border-strong);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+}
+
+.daily-planner-page .plan-card-time,
+.daily-planner-page .plan-card-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.daily-planner-page .plan-delete-button {
+  flex-shrink: 0;
+  width: 34px;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 16px;
-  border: 1px dashed rgba(129, 140, 248, 0.35);
-  border-radius: 16px;
-  background: rgba(99, 102, 241, 0.06);
-  color: #818cf8;
-  font-size: 28px;
+  color: var(--text-faint);
+  border-left: 1px solid var(--border);
+  transition: color 0.15s ease;
 }
 
-.plans-empty-state h3,
-.no-plan-details h3 {
-  margin: 0;
-  font-size: 16px;
+.daily-planner-page .plan-delete-button:hover {
+  color: var(--red);
 }
 
-.plans-empty-state p,
-.no-plan-details p {
-  max-width: 280px;
-  margin: 8px 0 18px;
-  color: #64748b;
-  font-size: 12px;
-  line-height: 1.6;
-}
+/* --- editor --- */
 
-/* =========================================================
-   RIGHT EDITOR
-========================================================= */
-
-.plan-editor {
-  min-width: 0;
-  min-height: 0;
+.daily-planner-page .plan-editor {
+  padding: 1.5rem 1.75rem;
   overflow-y: auto;
-  padding: 24px;
-  background: rgba(15, 23, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
 }
 
-.plan-editor > .planner-section {
-  margin-bottom: 18px;
+.daily-planner-page .planner-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.planner-section {
-  padding: 20px;
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: 17px;
-  background: rgba(15, 23, 42, 0.62);
-}
-
-.planner-section-heading {
+.daily-planner-page .planner-section-heading {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 0.75rem;
 }
 
-.section-icon {
+.daily-planner-page .section-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  border-radius: 11px;
-  background: rgba(129, 140, 248, 0.11);
-  color: #a5b4fc;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 1rem;
 }
 
-.task-icon {
-  background: rgba(34, 197, 94, 0.1);
-  color: #4ade80;
+.daily-planner-page .section-icon.task-icon {
+  color: var(--growth);
 }
 
-.habit-icon {
-  background: rgba(245, 158, 11, 0.1);
-  color: #fbbf24;
+.daily-planner-page .section-icon.habit-icon {
+  color: var(--violet-soft);
 }
 
-.planner-section-heading h3 {
-  margin: 0;
-  font-size: 16px;
+.daily-planner-page .planner-section-heading h3 {
+  font-size: 1rem;
 }
 
-.planner-section-heading p {
-  margin: 4px 0 0;
-  color: #64748b;
-  font-size: 11px;
-  line-height: 1.5;
+.daily-planner-page .planner-section-heading p {
+  font-size: 0.8rem;
 }
 
-.heading-with-count {
+.daily-planner-page .heading-with-count {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
-.heading-with-count span {
-  display: grid;
-  place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
+.daily-planner-page .heading-with-count span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  border: 1px solid var(--border-strong);
+  padding: 0.05rem 0.4rem;
   border-radius: 999px;
-  background: rgba(129, 140, 248, 0.12);
-  color: #a5b4fc;
-  font-size: 10px;
-  font-weight: 800;
 }
 
-/* =========================================================
-   FORM
-========================================================= */
-
-.planner-form-grid {
+.daily-planner-page .planner-form-grid {
   display: grid;
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
-.form-group {
-  min-width: 0;
+.daily-planner-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-.form-group.full-width {
+.daily-planner-page .form-group.full-width {
   grid-column: 1 / -1;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 7px;
-  color: #cbd5e1;
-  font-size: 11px;
-  font-weight: 750;
+.daily-planner-page .form-group label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea,
-.item-add-row input {
-  width: 100%;
-  box-sizing: border-box;
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 10px;
-  outline: none;
-  background: rgba(2, 6, 23, 0.48);
-  color: #e2e8f0;
-  font: inherit;
-  font-size: 13px;
-  transition:
-    border-color 0.18s ease,
-    box-shadow 0.18s ease,
-    background 0.18s ease;
+.daily-planner-page .time-preview {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--growth);
 }
 
-.form-group input,
-.form-group select {
-  min-height: 44px;
-  padding: 0 12px;
-}
-
-.form-group textarea {
-  min-height: 100px;
-  padding: 12px;
-  resize: vertical;
-  line-height: 1.6;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus,
-.item-add-row input:focus {
-  border-color: rgba(129, 140, 248, 0.7);
-  background: rgba(2, 6, 23, 0.7);
-  box-shadow:
-    0 0 0 3px rgba(129, 140, 248, 0.09);
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder,
-.item-add-row input::placeholder {
-  color: #475569;
-}
-
-.time-preview {
-  display: block;
-  margin-top: 6px;
-  color: #818cf8;
-  font-size: 10px;
-}
-
-.plan-time-summary {
+.daily-planner-page .plan-time-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  margin-top: 15px;
-  padding: 12px 14px;
-  border: 1px solid rgba(129, 140, 248, 0.13);
-  border-radius: 10px;
-  background: rgba(99, 102, 241, 0.05);
-  color: #94a3b8;
-  font-size: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
 }
 
-.plan-time-summary strong {
-  color: #c7d2fe;
-  font-size: 12px;
+.daily-planner-page .plan-time-summary strong {
+  font-family: var(--font-mono);
+  color: var(--text);
 }
 
-/* =========================================================
-   TASK / HABIT INPUT
-========================================================= */
-
-.item-add-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 9px;
-  margin-bottom: 12px;
+.daily-planner-page .item-add-row {
+  display: flex;
+  gap: 0.6rem;
 }
 
-.item-add-row input {
-  min-height: 42px;
-  padding: 0 12px;
+.daily-planner-page .add-button {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 1rem;
+  transition: border-color 0.15s ease;
 }
 
-.add-button {
-  min-width: 76px;
-  min-height: 42px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background: rgba(99, 102, 241, 0.15);
-  color: #a5b4fc;
-  font-size: 11px;
-  font-weight: 800;
+.daily-planner-page .add-button:hover {
+  border-color: var(--violet-soft);
 }
 
-.add-button:hover {
-  background: rgba(99, 102, 241, 0.25);
-}
-
-/* =========================================================
-   ITEM LIST
-========================================================= */
-
-.modal-item-list {
+.daily-planner-page .modal-item-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  max-height: 220px;
-  overflow-y: auto;
+  gap: 0.4rem;
 }
 
-.modal-item {
+.daily-planner-page .modal-empty {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  padding: 0.9rem;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.daily-planner-page .modal-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 10px 11px;
-  border: 1px solid rgba(148, 163, 184, 0.09);
-  border-radius: 10px;
-  background: rgba(2, 6, 23, 0.3);
+  gap: 0.65rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
 }
 
-.modal-item > span {
-  min-width: 0;
-  flex: 1;
-  overflow: hidden;
-  color: #cbd5e1;
-  font-size: 12px;
-  line-height: 1.4;
-  text-overflow: ellipsis;
-}
-
-.modal-item.completed > span {
-  color: #64748b;
+.daily-planner-page .modal-item.completed span {
+  color: var(--text-faint);
   text-decoration: line-through;
 }
 
-.modal-check {
+.daily-planner-page .modal-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  padding: 0;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 7px;
-  background: transparent;
-  color: white;
-  cursor: pointer;
+  font-size: 0.7rem;
+  color: #fff;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.modal-check.checked {
-  border-color: #4ade80;
-  background: #22c55e;
+.daily-planner-page .modal-check.checked {
+  background: var(--growth);
+  border-color: var(--growth);
 }
 
-.modal-delete {
-  width: 25px;
-  height: 25px;
-  flex: 0 0 25px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: #64748b;
-  cursor: pointer;
+.daily-planner-page .modal-item span {
+  flex: 1;
+  font-size: 0.85rem;
 }
 
-.modal-delete:hover {
-  background: rgba(239, 68, 68, 0.1);
-  color: #f87171;
+.daily-planner-page .modal-delete {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  font-size: 1.05rem;
+  transition: color 0.15s ease;
 }
 
-.modal-empty {
-  padding: 18px;
-  border: 1px dashed rgba(148, 163, 184, 0.12);
-  border-radius: 10px;
-  color: #475569;
-  font-size: 11px;
-  text-align: center;
+.daily-planner-page .modal-delete:hover {
+  color: var(--red);
 }
 
-/* =========================================================
-   BUTTONS
-========================================================= */
-
-.primary-button {
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 10px;
-  background: linear-gradient(
-    135deg,
-    #6366f1,
-    #8b5cf6
-  );
-  color: white;
-  font-size: 12px;
-  font-weight: 800;
-  box-shadow:
-    0 8px 25px rgba(99, 102, 241, 0.18);
-}
-
-.primary-button:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 12px 30px rgba(99, 102, 241, 0.25);
-}
-
-.danger-button {
-  min-height: 40px;
-  padding: 0 13px;
-  border: 1px solid rgba(239, 68, 68, 0.18);
-  border-radius: 9px;
-  background: rgba(239, 68, 68, 0.07);
-  color: #f87171;
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.danger-button:hover {
-  background: rgba(239, 68, 68, 0.13);
-}
-
-.done-button {
-  min-height: 40px;
-  padding: 0 13px;
-  border: 1px solid rgba(34, 197, 94, 0.18);
-  border-radius: 9px;
-  background: rgba(34, 197, 94, 0.07);
-  color: #4ade80;
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.done-button:hover {
-  background: rgba(34, 197, 94, 0.13);
-}
-
-/* =========================================================
-   MODAL FOOTER
-========================================================= */
-
-.day-modal-footer {
+.daily-planner-page .day-modal-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  flex: 0 0 auto;
-  padding: 14px 22px;
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
-  background: rgba(2, 6, 23, 0.75);
+  gap: 1rem;
+  padding: 1.1rem 1.75rem;
+  border-top: 1px solid var(--border);
 }
 
-.footer-right {
+.daily-planner-page .footer-right {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 0.6rem;
 }
 
 /* =========================================================
    RESPONSIVE
-========================================================= */
+   ========================================================= */
 
-@media (max-width: 1100px) {
-  .daily-planner-page {
-    padding: 24px;
+@media (max-width: 860px) {
+  .daily-planner-page .planner-workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
 
-  .planner-workspace {
-    grid-template-columns:
-      minmax(250px, 0.35fr)
-      minmax(0, 0.65fr);
+  .daily-planner-page .plans-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    max-height: 260px;
   }
 
-  .plan-editor {
-    padding: 18px;
-  }
-
-  .planner-section {
-    padding: 17px;
-  }
-}
-
-@media (max-width: 850px) {
-  .daily-planner-page {
-    padding: 18px;
-  }
-
-  .page-header {
+  .daily-planner-page .planner-form-grid {
     grid-template-columns: 1fr;
   }
-
-  .quick-day-actions {
-    justify-content: flex-start;
-  }
-
-  .day-modal-overlay {
-    padding: 10px;
-  }
-
-  .day-modal {
-    width: calc(100vw - 20px);
-    height: calc(100vh - 20px);
-    min-height: 0;
-    border-radius: 18px;
-  }
-
-  .planner-workspace {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
-  }
-
-  .plans-sidebar {
-    max-height: 280px;
-    border-right: 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-  }
-
-  .plans-list {
-    max-height: 190px;
-  }
-
-  .plan-editor {
-    overflow: visible;
-  }
 }
 
-@media (max-width: 650px) {
-  .daily-planner-page {
-    padding: 12px;
+@media (max-width: 560px) {
+  .daily-planner-page .day-modal-overlay {
+    padding: 0;
   }
 
-  .page-header h1 {
-    font-size: 32px;
+  .daily-planner-page .day-modal {
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0;
   }
 
-  .quick-day-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .daily-planner-page .days-grid {
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
   }
-
-  .today-jump-button {
-    grid-column: 1 / -1;
-  }
-
-  .secondary-day-button {
-    width: 100%;
-  }
-
-  .section-header {
-    align-items: flex-start;
-    padding: 20px;
-  }
-
-  .today-info-bar {
-    margin: 15px 20px;
-  }
-
-  .year-tracker {
-    padding: 0 20px 20px;
-  }
-
-  .days-grid {
-    grid-template-columns:
-      repeat(5, minmax(0, 1fr));
-  }
-
-  .day-box {
-    min-height: 65px;
-  }
-
-  .day-modal-header {
-    padding: 18px;
-  }
-
-  .modal-day-navigation {
-    overflow-x: auto;
-    justify-content: flex-start;
-  }
-
-  .modal-day-navigation button {
-    white-space: nowrap;
-  }
-
-  .planner-form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .form-group.full-width {
-    grid-column: auto;
-  }
-
-  .item-add-row {
-    grid-template-columns: 1fr;
-  }
-
-  .add-button {
-    width: 100%;
-  }
-
-  .plan-time-summary {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .day-modal-footer {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .footer-right {
-    display: grid;
-    grid-template-columns:
-      1fr 1fr;
-  }
-
-  .footer-right button {
-    width: 100%;
-  }
-
-  .danger-button {
-    width: 100%;
-  }
-}
-
-@media (max-width: 420px) {
-  .days-grid {
-    grid-template-columns:
-      repeat(4, minmax(0, 1fr));
-  }
-
-  .day-box {
-    min-height: 62px;
-    padding: 8px 5px;
-  }
-
-  .day-box strong {
-    font-size: 15px;
-  }
-
-  .day-box small {
-    font-size: 8px;
-  }
-
-  .today-badge,
-  .tomorrow-badge {
-    display: none;
-  }
-
-  .day-modal-header h2 {
-    font-size: 23px;
-  }
-
-  .plans-overview-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .add-plan-button {
-    width: 100%;
-  }
-}
-
-/* =========================================================
-   LIGHT MODE SUPPORT
-========================================================= */
-
-[data-theme="light"] .day-modal {
-  background: #ffffff;
-  color: #0f172a;
-}
-
-[data-theme="light"] .day-modal-header,
-[data-theme="light"] .plans-sidebar,
-[data-theme="light"] .plan-editor {
-  background: #ffffff;
-}
-
-[data-theme="light"] .planner-section,
-[data-theme="light"] .plan-card,
-[data-theme="light"] .day-box {
-  background: #f8fafc;
-}
-
-[data-theme="light"] .form-group input,
-[data-theme="light"] .form-group select,
-[data-theme="light"] .form-group textarea,
-[data-theme="light"] .item-add-row input {
-  background: #ffffff;
-  color: #0f172a;
-}
-
-[data-theme="light"] .modal-item {
-  background: #f8fafc;
 }

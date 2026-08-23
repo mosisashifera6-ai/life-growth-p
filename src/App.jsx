@@ -14,7 +14,7 @@ import MainLayout from "./layouts/MainLayout";
 // =========================================================
 // MAIN PAGES
 // =========================================================
-
+import ApiTest from "./ApiTest";
 import Dashboard from "./pages/Dashboard";
 import Vision from "./pages/Vision";
 import Goals from "./pages/Goals";
@@ -56,7 +56,7 @@ function App() {
           path="/"
           element={<Landing />}
         />
-
+<Route path="/api-test" element={<ApiTest />} />
         {/* =================================================
             MAIN APPLICATION
         ================================================= */}

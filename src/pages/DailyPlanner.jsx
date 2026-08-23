@@ -30,20 +30,27 @@ const ETHIOPIAN_MONTH_KEYS = [
 ];
 
 const MONTH_LENGTHS = [
-  30, 30, 30, 30, 30, 30, 30,
-  30, 30, 30, 30, 30, 5,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  5,
 ];
 
 const TOTAL_DAYS = 365;
 
 /*
- * Meskerem 1, 2018 = September 11, 2025
- */
-const ETHIOPIAN_NEW_YEAR_2018 = new Date(
-  2025,
-  8,
-  11
-);
+  Meskerem 1, 2018 = September 11, 2025
+*/
+const ETHIOPIAN_NEW_YEAR_2018 = new Date(2025, 8, 11);
 
 /* =========================================================
    TRANSLATIONS
@@ -83,8 +90,7 @@ const DAILY_PLANNER_TRANSLATIONS = {
     days365: "365 Days",
 
     tomorrowMode: "Tomorrow planning mode",
-    tomorrowMessage:
-      "It is evening. Plan your tomorrow now.",
+    tomorrowMessage: "It is evening. Plan your tomorrow now.",
 
     plans: "Plans",
     plan: "Plan",
@@ -93,8 +99,7 @@ const DAILY_PLANNER_TRANSLATIONS = {
     createPlan: "+ Create Plan",
 
     noPlan: "No plan for this day",
-    createFirstPlan:
-      "Create your first daily plan.",
+    createFirstPlan: "Create your first daily plan.",
 
     planDetails: "Plan Details",
     planDetailsDescription:
@@ -132,7 +137,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     specificActions:
       "Specific actions you need to complete.",
-
     habitsDescription:
       "Small actions you want to practice consistently.",
 
@@ -161,12 +165,8 @@ const DAILY_PLANNER_TRANSLATIONS = {
     taskPlaceholder: "Add a task...",
     habitPlaceholder: "Add a habit...",
 
-    titlePlaceholder:
-      "e.g. Deep Work Session",
-
-    locationPlaceholder:
-      "e.g. Library, Home, Office",
-
+    titlePlaceholder: "e.g. Deep Work Session",
+    locationPlaceholder: "e.g. Library, Home, Office",
     notesPlaceholder:
       "Write everything you want to accomplish...",
 
@@ -270,7 +270,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     specificActions:
       "Hojiiwwan addaa xumuruun si irraa eegamu.",
-
     habitsDescription:
       "Gochaawwan xixiqqoo yeroo hunda shaakaluuf barbaaddu.",
 
@@ -301,10 +300,8 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     titlePlaceholder:
       "fkn. Yeroo Hojii Xiyyeeffannoo",
-
     locationPlaceholder:
       "fkn. Mana Kitaabaa, Mana, Waajjira",
-
     notesPlaceholder:
       "Waan galmaan ga'uu barbaaddu hunda barreessi...",
 
@@ -345,7 +342,6 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     title: "የዕለት እቅድ",
     eyebrow: "LIFE GROWTH የዕለት እቅድ",
-
     subtitle:
       "ቀናትዎን ያቅዱ፣ ተግባሮችዎን ያደራጁ፣ ልማዶችን ይገንቡ እና እድገትዎን ይከታተሉ።",
 
@@ -370,12 +366,10 @@ const DAILY_PLANNER_TRANSLATIONS = {
     createPlan: "+ እቅድ ፍጠር",
 
     noPlan: "ለዚህ ቀን እቅድ የለም",
-
     createFirstPlan:
       "የመጀመሪያውን የዕለት እቅድ ይፍጠሩ።",
 
     planDetails: "የእቅድ ዝርዝሮች",
-
     planDetailsDescription:
       "ይህ እቅድ ምን ላይ እንደሚያተኩር ይወስኑ።",
 
@@ -393,15 +387,18 @@ const DAILY_PLANNER_TRANSLATIONS = {
     addTask: "+ ጨምር",
     addHabit: "+ ጨምር",
 
-    noTasks: "እስካሁን ምንም ተግባር አልተጨመረም።",
-    noHabits: "እስካሁን ምንም ልማድ አልተጨመረም።",
+    noTasks:
+      "እስካሁን ምንም ተግባር አልተጨመረም።",
+    noHabits:
+      "እስካሁን ምንም ልማድ አልተጨመረም።",
 
     save: "አስቀምጥ",
     savePlan: "✓ እቅድ አስቀምጥ",
 
     deletePlan: "እቅድ ሰርዝ",
 
-    markComplete: "✓ እንደተጠናቀቀ ምልክት አድርግ",
+    markComplete:
+      "✓ እንደተጠናቀቀ ምልክት አድርግ",
     markActive: "↶ እንደ ንቁ መልስ",
 
     active: "ንቁ",
@@ -411,17 +408,15 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     specificActions:
       "መጨረስ ያለብዎት የተወሰኑ ተግባራት።",
-
     habitsDescription:
       "በተከታታይ ለመለማመድ የሚፈልጓቸው ትንንሽ ተግባራት።",
 
-    noDetails: "እቅድ ይምረጡ ወይም ይፍጠሩ",
-
+    noDetails:
+      "እቅድ ይምረጡ ወይም ይፍጠሩ",
     noDetailsDescription:
       "እቅድ ለመፍጠር ከላይ 'እቅድ ጨምር' የሚለውን ይጫኑ።",
 
     dailyPlans: "የዕለት እቅዶች",
-
     scheduledTime: "የታቀደ ሰዓት",
 
     startsAt: "ይጀምራል",
@@ -444,10 +439,8 @@ const DAILY_PLANNER_TRANSLATIONS = {
 
     titlePlaceholder:
       "ለምሳሌ፦ የጥልቅ ስራ ጊዜ",
-
     locationPlaceholder:
       "ለምሳሌ፦ ቤተ-መጻሕፍት፣ ቤት፣ ቢሮ",
-
     notesPlaceholder:
       "ማሳካት የሚፈልጉትን ሁሉ ይጻፉ...",
 
@@ -471,8 +464,12 @@ const DAILY_PLANNER_TRANSLATIONS = {
 };
 
 /* =========================================================
-   LANGUAGE
+   UTILITIES
 ========================================================= */
+
+function cx(...classes) {
+  return classes.filter(Boolean).join(" ");
+}
 
 function detectLanguage(t) {
   try {
@@ -508,11 +505,8 @@ function getPlannerTranslations(t) {
 }
 
 function getMonthName(t, monthIndex) {
-  const dictionary =
-    getPlannerTranslations(t);
-
-  const key =
-    ETHIOPIAN_MONTH_KEYS[monthIndex];
+  const dictionary = getPlannerTranslations(t);
+  const key = ETHIOPIAN_MONTH_KEYS[monthIndex];
 
   return (
     dictionary.months[key] ||
@@ -539,12 +533,12 @@ function getDayOfYear(date = new Date()) {
   );
 
   const difference = Math.floor(
-    (current.getTime() -
-      newYear.getTime()) /
+    (current.getTime() - newYear.getTime()) /
       86400000
   );
 
   if (difference < 0) return 1;
+
   if (difference >= TOTAL_DAYS) {
     return TOTAL_DAYS;
   }
@@ -572,8 +566,7 @@ function getEthiopianDate(dayNumber) {
     index < MONTH_LENGTHS.length;
     index++
   ) {
-    const length =
-      MONTH_LENGTHS[index];
+    const length = MONTH_LENGTHS[index];
 
     if (remaining <= length) {
       return {
@@ -592,19 +585,15 @@ function getEthiopianDate(dayNumber) {
 }
 
 function getTomorrowDay(day) {
-  return day >= TOTAL_DAYS
-    ? 1
-    : day + 1;
+  return day >= TOTAL_DAYS ? 1 : day + 1;
 }
 
 function getYesterdayDay(day) {
-  return day <= 1
-    ? TOTAL_DAYS
-    : day - 1;
+  return day <= 1 ? TOTAL_DAYS : day - 1;
 }
 
 /* =========================================================
-   HELPERS
+   ID / TIME
 ========================================================= */
 
 function createId() {
@@ -652,20 +641,20 @@ function formatTime(time) {
 }
 
 function getTimeRange(plan, dictionary) {
-  const start = formatTime(
-    plan?.startTime
-  );
-
-  const end = formatTime(
-    plan?.endTime
-  );
+  const start = formatTime(plan?.startTime);
+  const end = formatTime(plan?.endTime);
 
   if (start && end) {
     return `${start} → ${end}`;
   }
 
-  if (start) return `${start} →`;
-  if (end) return `→ ${end}`;
+  if (start) {
+    return `${start} →`;
+  }
+
+  if (end) {
+    return `→ ${end}`;
+  }
 
   return dictionary.noTimeScheduled;
 }
@@ -675,11 +664,15 @@ function getTimeRange(plan, dictionary) {
 ========================================================= */
 
 function createTask(text = "") {
+  const value = String(text).trim();
+
+  if (!value) return null;
+
   const timestamp = now();
 
   return {
     id: createId(),
-    text: text.trim(),
+    text: value,
     completed: false,
     createdAt: timestamp,
     updatedAt: timestamp,
@@ -688,11 +681,15 @@ function createTask(text = "") {
 }
 
 function createHabit(text = "") {
+  const value = String(text).trim();
+
+  if (!value) return null;
+
   const timestamp = now();
 
   return {
     id: createId(),
-    text: text.trim(),
+    text: value,
     completed: false,
     createdAt: timestamp,
     updatedAt: timestamp,
@@ -701,10 +698,7 @@ function createHabit(text = "") {
 }
 
 function normalizeItem(item, type) {
-  if (
-    !item ||
-    typeof item !== "object"
-  ) {
+  if (!item || typeof item !== "object") {
     return null;
   }
 
@@ -736,7 +730,7 @@ function normalizeItem(item, type) {
 }
 
 /* =========================================================
-   PLANS
+   PLAN
 ========================================================= */
 
 function createEmptyPlan() {
@@ -744,7 +738,12 @@ function createEmptyPlan() {
 
   return {
     id: createId(),
-    title: "Untitled Plan",
+
+    /*
+      Empty string is important.
+      UI displays translated "Untitled Plan".
+    */
+    title: "",
 
     startTime: "",
     endTime: "",
@@ -770,39 +769,27 @@ function createEmptyDay() {
 }
 
 function normalizePlan(plan) {
-  if (
-    !plan ||
-    typeof plan !== "object"
-  ) {
+  if (!plan || typeof plan !== "object") {
     return createEmptyPlan();
   }
 
-  const defaultPlan =
-    createEmptyPlan();
+  const defaultPlan = createEmptyPlan();
 
-  const tasks =
-    Array.isArray(plan.tasks)
-      ? plan.tasks
-          .map((item) =>
-            normalizeItem(
-              item,
-              "task"
-            )
-          )
-          .filter(Boolean)
-      : [];
+  const tasks = Array.isArray(plan.tasks)
+    ? plan.tasks
+        .map((item) =>
+          normalizeItem(item, "task")
+        )
+        .filter(Boolean)
+    : [];
 
-  const habits =
-    Array.isArray(plan.habits)
-      ? plan.habits
-          .map((item) =>
-            normalizeItem(
-              item,
-              "habit"
-            )
-          )
-          .filter(Boolean)
-      : [];
+  const habits = Array.isArray(plan.habits)
+    ? plan.habits
+        .map((item) =>
+          normalizeItem(item, "habit")
+        )
+        .filter(Boolean)
+    : [];
 
   return {
     ...defaultPlan,
@@ -813,14 +800,19 @@ function normalizePlan(plan) {
     title:
       typeof plan.title === "string"
         ? plan.title
-        : "Untitled Plan",
+        : "",
 
     startTime:
-      plan.startTime ||
-      plan.time ||
-      "",
+      typeof plan.startTime === "string"
+        ? plan.startTime
+        : typeof plan.time === "string"
+          ? plan.time
+          : "",
 
-    endTime: plan.endTime || "",
+    endTime:
+      typeof plan.endTime === "string"
+        ? plan.endTime
+        : "",
 
     location:
       typeof plan.location === "string"
@@ -853,10 +845,7 @@ function normalizePlan(plan) {
 }
 
 function normalizeDay(day) {
-  if (
-    !day ||
-    typeof day !== "object"
-  ) {
+  if (!day || typeof day !== "object") {
     return createEmptyDay();
   }
 
@@ -882,8 +871,7 @@ function normalizeData(data) {
 
   Object.entries(data).forEach(
     ([dayNumber, day]) => {
-      const number =
-        Number(dayNumber);
+      const number = Number(dayNumber);
 
       if (
         !Number.isInteger(number) ||
@@ -893,8 +881,7 @@ function normalizeData(data) {
         return;
       }
 
-      normalized[number] =
-        normalizeDay(day);
+      normalized[number] = normalizeDay(day);
     }
   );
 
@@ -902,17 +889,17 @@ function normalizeData(data) {
 }
 
 /* =========================================================
-   STORAGE
+   LOCAL STORAGE
 ========================================================= */
 
 function loadPlannerData() {
   try {
     const saved =
-      localStorage.getItem(
-        STORAGE_KEY
-      );
+      localStorage.getItem(STORAGE_KEY);
 
-    if (!saved) return {};
+    if (!saved) {
+      return {};
+    }
 
     return normalizeData(
       JSON.parse(saved)
@@ -937,14 +924,20 @@ function savePlannerData(data) {
       JSON.stringify(normalized)
     );
 
+    /*
+      This event is only for OTHER components
+      such as Dashboard.
+
+      DailyPlanner itself does not listen to this
+      event. This prevents the old infinite loop.
+    */
     window.dispatchEvent(
       new CustomEvent(
         PLANNER_UPDATED_EVENT,
         {
           detail: {
             data: normalized,
-            storageKey:
-              STORAGE_KEY,
+            storageKey: STORAGE_KEY,
           },
         }
       )
@@ -980,8 +973,7 @@ export default function DailyPlanner() {
     [t]
   );
 
-  const todayNumber =
-    getDayOfYear();
+  const todayNumber = getDayOfYear();
 
   const tomorrowNumber =
     getTomorrowDay(todayNumber);
@@ -991,6 +983,10 @@ export default function DailyPlanner() {
 
   const isNightTime =
     currentHour >= 18;
+
+  /* =======================================================
+     STATE
+  ======================================================= */
 
   const [plannerData, setPlannerData] =
     useState(() => loadPlannerData());
@@ -1008,7 +1004,7 @@ export default function DailyPlanner() {
     useState("");
 
   /* =======================================================
-     SAVE
+     SAVE TO LOCAL STORAGE
   ======================================================= */
 
   useEffect(() => {
@@ -1016,69 +1012,44 @@ export default function DailyPlanner() {
   }, [plannerData]);
 
   /* =======================================================
-     SYNC
+     CROSS-TAB SYNC ONLY
   ======================================================= */
 
   useEffect(() => {
-    function handlePlannerUpdate(event) {
-      const incoming =
-        event?.detail?.data;
-
-      if (
-        incoming &&
-        typeof incoming === "object"
-      ) {
-        setPlannerData(
-          normalizeData(incoming)
-        );
-      }
-    }
-
     function handleStorage(event) {
-      if (
-        event.key === STORAGE_KEY
-      ) {
-        setPlannerData(
-          loadPlannerData()
-        );
+      if (event.key !== STORAGE_KEY) {
+        return;
       }
-    }
 
-    function handleFocus() {
-      setPlannerData(
-        loadPlannerData()
-      );
-    }
+      const incoming =
+        loadPlannerData();
 
-    window.addEventListener(
-      PLANNER_UPDATED_EVENT,
-      handlePlannerUpdate
-    );
+      setPlannerData((current) => {
+        const currentString =
+          JSON.stringify(current);
+
+        const incomingString =
+          JSON.stringify(incoming);
+
+        if (
+          currentString === incomingString
+        ) {
+          return current;
+        }
+
+        return incoming;
+      });
+    }
 
     window.addEventListener(
       "storage",
       handleStorage
     );
 
-    window.addEventListener(
-      "focus",
-      handleFocus
-    );
-
     return () => {
-      window.removeEventListener(
-        PLANNER_UPDATED_EVENT,
-        handlePlannerUpdate
-      );
-
       window.removeEventListener(
         "storage",
         handleStorage
-      );
-
-      window.removeEventListener(
-        "focus",
-        handleFocus
       );
     };
   }, []);
@@ -1119,26 +1090,22 @@ export default function DailyPlanner() {
   }, [plans, selectedPlanId]);
 
   /* =======================================================
-     DAY
+     DAY NAVIGATION
   ======================================================= */
 
   function openDay(dayNumber) {
     const safeDay = Math.min(
-      Math.max(
-        Number(dayNumber),
-        1
-      ),
+      Math.max(Number(dayNumber), 1),
       TOTAL_DAYS
     );
 
+    const dayPlans =
+      plannerData[safeDay]?.plans || [];
+
     setSelectedDay(safeDay);
 
-    const dayPlans =
-      plannerData[safeDay]?.plans ||
-      [];
-
     setSelectedPlanId(
-      dayPlans.length
+      dayPlans.length > 0
         ? dayPlans[0].id
         : null
     );
@@ -1175,7 +1142,9 @@ export default function DailyPlanner() {
   ======================================================= */
 
   function addPlan() {
-    if (selectedDay === null) return;
+    if (selectedDay === null) {
+      return;
+    }
 
     const newPlan =
       createEmptyPlan();
@@ -1199,12 +1168,16 @@ export default function DailyPlanner() {
       };
     });
 
-    setSelectedPlanId(
-      newPlan.id
-    );
+    setSelectedPlanId(newPlan.id);
+
+    setTaskInput("");
+    setHabitInput("");
   }
 
-  function updatePlan(field, value) {
+  function updatePlan(
+    field,
+    value
+  ) {
     if (
       selectedDay === null ||
       !selectedPlanId
@@ -1217,23 +1190,32 @@ export default function DailyPlanner() {
         previous[selectedDay] ||
         createEmptyDay();
 
+      const updatedPlans =
+        (day.plans || []).map(
+          (plan) => {
+            if (
+              plan.id !==
+              selectedPlanId
+            ) {
+              return plan;
+            }
+
+            return {
+              ...plan,
+
+              [field]: value,
+
+              updatedAt: now(),
+            };
+          }
+        );
+
       return {
         ...previous,
 
         [selectedDay]: {
           ...day,
-
-          plans: (
-            day.plans || []
-          ).map((plan) =>
-            plan.id === selectedPlanId
-              ? {
-                  ...plan,
-                  [field]: value,
-                  updatedAt: now(),
-                }
-              : plan
-          ),
+          plans: updatedPlans,
         },
       };
     });
@@ -1249,8 +1231,11 @@ export default function DailyPlanner() {
 
     setPlannerData((previous) => {
       const day =
-        previous[selectedDay] ||
-        createEmptyDay();
+        previous[selectedDay];
+
+      if (!day) {
+        return previous;
+      }
 
       return {
         ...previous,
@@ -1258,16 +1243,17 @@ export default function DailyPlanner() {
         [selectedDay]: {
           ...day,
 
-          plans: (
-            day.plans || []
-          ).map((plan) =>
-            plan.id === selectedPlanId
-              ? {
-                  ...plan,
-                  updatedAt: now(),
-                }
-              : plan
-          ),
+          plans:
+            (day.plans || []).map(
+              (plan) =>
+                plan.id ===
+                selectedPlanId
+                  ? {
+                      ...plan,
+                      updatedAt: now(),
+                    }
+                  : plan
+            ),
         },
       };
     });
@@ -1295,12 +1281,11 @@ export default function DailyPlanner() {
         [selectedDay]: {
           ...day,
 
-          plans: (
-            day.plans || []
-          ).filter(
-            (plan) =>
-              plan.id !== planId
-          ),
+          plans:
+            (day.plans || []).filter(
+              (plan) =>
+                plan.id !== planId
+            ),
         },
       };
     });
@@ -1309,10 +1294,13 @@ export default function DailyPlanner() {
       selectedPlanId === planId
     ) {
       setSelectedPlanId(
-        remainingPlans.length
+        remainingPlans.length > 0
           ? remainingPlans[0].id
           : null
       );
+
+      setTaskInput("");
+      setHabitInput("");
     }
   }
 
@@ -1324,49 +1312,90 @@ export default function DailyPlanner() {
     const value =
       taskInput.trim();
 
-    if (!value || !selectedPlan) {
+    if (
+      !value ||
+      !selectedPlan
+    ) {
+      return;
+    }
+
+    const task =
+      createTask(value);
+
+    if (!task) {
       return;
     }
 
     updatePlan("tasks", [
       ...(selectedPlan.tasks || []),
-      createTask(value),
+      task,
     ]);
 
     setTaskInput("");
   }
 
+  /* =======================================================
+     HABITS
+  ======================================================= */
+
   function addHabit() {
     const value =
       habitInput.trim();
 
-    if (!value || !selectedPlan) {
+    if (
+      !value ||
+      !selectedPlan
+    ) {
+      return;
+    }
+
+    const habit =
+      createHabit(value);
+
+    if (!habit) {
       return;
     }
 
     updatePlan("habits", [
       ...(selectedPlan.habits || []),
-      createHabit(value),
+      habit,
     ]);
 
     setHabitInput("");
   }
 
-  function toggleItem(type, itemId) {
-    if (!selectedPlan) return;
+  /* =======================================================
+     TOGGLE TASK / HABIT
+  ======================================================= */
+
+  function toggleItem(
+    type,
+    itemId
+  ) {
+    if (!selectedPlan) {
+      return;
+    }
 
     const updatedItems =
-      (
-        selectedPlan[type] || []
-      ).map((item) =>
-        item.id === itemId
-          ? {
-              ...item,
-              completed:
-                !item.completed,
-              updatedAt: now(),
-            }
-          : item
+      (selectedPlan[type] || []).map(
+        (item) => {
+          if (
+            item.id !== itemId
+          ) {
+            return item;
+          }
+
+          return {
+            ...item,
+
+            completed:
+              !isItemCompleted(
+                item
+              ),
+
+            updatedAt: now(),
+          };
+        }
       );
 
     updatePlan(
@@ -1375,22 +1404,39 @@ export default function DailyPlanner() {
     );
   }
 
-  function deleteItem(type, itemId) {
-    if (!selectedPlan) return;
+  /* =======================================================
+     DELETE TASK / HABIT
+  ======================================================= */
+
+  function deleteItem(
+    type,
+    itemId
+  ) {
+    if (!selectedPlan) {
+      return;
+    }
+
+    const updatedItems =
+      (selectedPlan[type] || [])
+        .filter(
+          (item) =>
+            item.id !== itemId
+        );
 
     updatePlan(
       type,
-      (
-        selectedPlan[type] || []
-      ).filter(
-        (item) =>
-          item.id !== itemId
-      )
+      updatedItems
     );
   }
 
+  /* =======================================================
+     COMPLETE PLAN
+  ======================================================= */
+
   function togglePlanCompleted() {
-    if (!selectedPlan) return;
+    if (!selectedPlan) {
+      return;
+    }
 
     updatePlan(
       "completed",
@@ -1399,32 +1445,20 @@ export default function DailyPlanner() {
   }
 
   /* =======================================================
-     YEAR DAYS
-  ======================================================= */
-
-  const yearDays = useMemo(
-    () =>
-      Array.from(
-        { length: TOTAL_DAYS },
-        (_, index) => index + 1
-      ),
-    []
-  );
-
-  /* =======================================================
      RENDER
   ======================================================= */
 
   return (
     <div className="daily-planner-page">
 
-      {/* ===================================================
-          PAGE HEADER
-      =================================================== */}
+      {/* =================================================
+          HEADER
+      ================================================= */}
 
       <header className="page-header">
 
         <div className="page-header-content">
+
           <p className="eyebrow">
             {text.eyebrow}
           </p>
@@ -1436,6 +1470,7 @@ export default function DailyPlanner() {
           <p className="dashboard-subtitle">
             {text.subtitle}
           </p>
+
         </div>
 
         <div className="quick-day-actions">
@@ -1494,15 +1529,16 @@ export default function DailyPlanner() {
 
       </header>
 
-      {/* ===================================================
+      {/* =================================================
           YEAR PLANNER
-      =================================================== */}
+      ================================================= */}
 
       <main className="dashboard-card large-card">
 
         <div className="section-header">
 
           <div>
+
             <p className="eyebrow">
               {text.planning}
             </p>
@@ -1510,6 +1546,7 @@ export default function DailyPlanner() {
             <h2>
               {text.yearPlanner}
             </h2>
+
           </div>
 
           <span className="year-count">
@@ -1523,6 +1560,7 @@ export default function DailyPlanner() {
           <span className="today-live-dot" />
 
           <div>
+
             <strong>
               {text.today}
             </strong>
@@ -1545,6 +1583,7 @@ export default function DailyPlanner() {
                 )
               }
             </span>
+
           </div>
 
         </div>
@@ -1570,7 +1609,10 @@ export default function DailyPlanner() {
                     monthIndex
                   )
                   .reduce(
-                    (sum, value) =>
+                    (
+                      sum,
+                      value
+                    ) =>
                       sum + value,
                     0
                   ) + 1;
@@ -1600,6 +1642,7 @@ export default function DailyPlanner() {
                   <div className="month-title">
 
                     <div>
+
                       <h3>
                         {monthName}
                       </h3>
@@ -1608,6 +1651,7 @@ export default function DailyPlanner() {
                         {monthDays}{" "}
                         {text.days}
                       </span>
+
                     </div>
 
                   </div>
@@ -1683,7 +1727,8 @@ export default function DailyPlanner() {
                           selectedDay;
 
                         const completed =
-                          totalItems > 0 &&
+                          totalItems >
+                            0 &&
                           completedItems ===
                             totalItems;
 
@@ -1693,26 +1738,24 @@ export default function DailyPlanner() {
                             key={
                               dayNumber
                             }
-                            className={[
+                            className={cx(
                               "day-box",
-                              hasData
-                                ? "has-data"
-                                : "",
-                              isToday
-                                ? "today-day"
-                                : "",
-                              isTomorrow
-                                ? "tomorrow-day"
-                                : "",
-                              isSelected
-                                ? "selected"
-                                : "",
-                              completed
-                                ? "day-completed"
-                                : "",
-                            ]
-                              .filter(Boolean)
-                              .join(" ")}
+
+                              hasData &&
+                                "has-data",
+
+                              isToday &&
+                                "today-day",
+
+                              isTomorrow &&
+                                "tomorrow-day",
+
+                              isSelected &&
+                                "selected",
+
+                              completed &&
+                                "day-completed"
+                            )}
                             onClick={() =>
                               openDay(
                                 dayNumber
@@ -1754,18 +1797,26 @@ export default function DailyPlanner() {
 
                             {hasData && (
                               <span className="day-indicators">
+
                                 <span className="task-dot">
                                   {
                                     dayPlans.length
                                   }
                                 </span>
+
                               </span>
                             )}
 
-                            {totalItems > 0 && (
+                            {totalItems >
+                              0 && (
                               <span className="day-progress">
-                                {completedItems}/
-                                {totalItems}
+                                {
+                                  completedItems
+                                }
+                                /
+                                {
+                                  totalItems
+                                }
                               </span>
                             )}
 
@@ -1785,11 +1836,12 @@ export default function DailyPlanner() {
 
       </main>
 
-      {/* ===================================================
+      {/* =================================================
           MODAL
-      =================================================== */}
+      ================================================= */}
 
       {selectedDay !== null && (
+
         <div
           className="day-modal-overlay"
           onMouseDown={(event) => {
@@ -1804,7 +1856,9 @@ export default function DailyPlanner() {
 
           <div className="day-modal">
 
-            {/* MODAL HEADER */}
+            {/* =================================================
+                MODAL HEADER
+            ================================================= */}
 
             <header className="day-modal-header">
 
@@ -1813,6 +1867,7 @@ export default function DailyPlanner() {
                 <div className="modal-day-label">
 
                   <p className="eyebrow">
+
                     {selectedDay ===
                     todayNumber
                       ? text.today.toUpperCase()
@@ -1820,6 +1875,7 @@ export default function DailyPlanner() {
                           tomorrowNumber
                         ? text.tomorrow.toUpperCase()
                         : `${text.day} ${selectedDay}`}
+
                   </p>
 
                   {selectedDay ===
@@ -1833,19 +1889,21 @@ export default function DailyPlanner() {
                     tomorrowNumber &&
                     selectedDay !==
                       todayNumber && (
-                    <span className="modal-tomorrow-badge">
-                      {text.tomorrow.toUpperCase()}
-                    </span>
-                  )}
+                      <span className="modal-tomorrow-badge">
+                        {text.tomorrow.toUpperCase()}
+                      </span>
+                    )}
 
                 </div>
 
                 <h2>
+
                   {
                     getEthiopianDate(
                       selectedDay
                     ).day
                   }{" "}
+
                   {
                     getMonthName(
                       t,
@@ -1854,13 +1912,16 @@ export default function DailyPlanner() {
                       ).monthIndex
                     )
                   }
+
                 </h2>
 
                 <p>
                   {plans.length}{" "}
+
                   {plans.length === 1
                     ? text.plan
                     : text.plans}{" "}
+
                   {text.scheduled}
                 </p>
 
@@ -1879,7 +1940,9 @@ export default function DailyPlanner() {
 
             </header>
 
-            {/* NAVIGATION */}
+            {/* =================================================
+                NAVIGATION
+            ================================================= */}
 
             <div className="modal-day-navigation">
 
@@ -1918,38 +1981,46 @@ export default function DailyPlanner() {
 
             <div className="planner-workspace">
 
-              {/* ===============================================
-                  LEFT: PLANS
-              =============================================== */}
+              {/* =================================================
+                  PLANS SIDEBAR
+              ================================================= */}
 
               <aside className="plans-sidebar">
 
                 <div className="plans-overview-header">
 
                   <div>
+
                     <p className="eyebrow">
                       {text.dailyPlans}
                     </p>
 
                     <h3>
                       {plans.length}{" "}
-                      {plans.length === 1
+
+                      {plans.length ===
+                      1
                         ? text.plan
                         : text.plans}
                     </h3>
+
                   </div>
 
                   <button
                     type="button"
                     className="add-plan-button"
-                    onClick={addPlan}
+                    onClick={
+                      addPlan
+                    }
                   >
                     {text.addPlan}
                   </button>
 
                 </div>
 
-                {plans.length === 0 ? (
+                {plans.length ===
+                0 ? (
+
                   <div className="plans-empty-state">
 
                     <div className="plans-empty-icon">
@@ -1961,34 +2032,46 @@ export default function DailyPlanner() {
                     </h3>
 
                     <p>
-                      {text.createFirstPlan}
+                      {
+                        text.createFirstPlan
+                      }
                     </p>
 
                     <button
                       type="button"
                       className="primary-button"
-                      onClick={addPlan}
+                      onClick={
+                        addPlan
+                      }
                     >
-                      {text.createPlan}
+                      {
+                        text.createPlan
+                      }
                     </button>
 
                   </div>
+
                 ) : (
+
                   <div className="plans-list">
 
                     {plans.map(
-                      (plan, index) => (
+                      (
+                        plan,
+                        index
+                      ) => (
+
                         <div
-                          className={[
+                          className={cx(
                             "plan-card",
+
                             selectedPlanId ===
+                              plan.id &&
+                              "active"
+                          )}
+                          key={
                             plan.id
-                              ? "active"
-                              : "",
-                          ]
-                            .filter(Boolean)
-                            .join(" ")}
-                          key={plan.id}
+                          }
                         >
 
                           <button
@@ -2002,7 +2085,8 @@ export default function DailyPlanner() {
                           >
 
                             <span className="plan-number">
-                              {index + 1}
+                              {index +
+                                1}
                             </span>
 
                             <div className="plan-card-content">
@@ -2010,10 +2094,8 @@ export default function DailyPlanner() {
                               <div className="plan-card-title-row">
 
                                 <h4>
-                                  {
-                                    plan.title ||
-                                    text.untitledPlan
-                                  }
+                                  {plan.title ||
+                                    text.untitledPlan}
                                 </h4>
 
                                 <span className="plan-progress-badge">
@@ -2035,6 +2117,7 @@ export default function DailyPlanner() {
                               </span>
 
                               <span className="plan-card-meta">
+
                                 ✓{" "}
                                 {
                                   (
@@ -2043,7 +2126,9 @@ export default function DailyPlanner() {
                                   ).length
                                 }{" "}
                                 {text.tasks}
+
                                 {" • "}
+
                                 ↻{" "}
                                 {
                                   (
@@ -2052,6 +2137,7 @@ export default function DailyPlanner() {
                                   ).length
                                 }{" "}
                                 {text.habits}
+
                               </span>
 
                             </div>
@@ -2074,21 +2160,24 @@ export default function DailyPlanner() {
                           </button>
 
                         </div>
+
                       )
                     )}
 
                   </div>
+
                 )}
 
               </aside>
 
-              {/* ===============================================
-                  RIGHT: EDITOR
-              =============================================== */}
+              {/* =================================================
+                  EDITOR
+              ================================================= */}
 
               <section className="plan-editor">
 
                 {!selectedPlan ? (
+
                   <div className="no-plan-details">
 
                     <div className="no-plan-icon">
@@ -2108,16 +2197,24 @@ export default function DailyPlanner() {
                     <button
                       type="button"
                       className="primary-button"
-                      onClick={addPlan}
+                      onClick={
+                        addPlan
+                      }
                     >
-                      {text.createPlan}
+                      {
+                        text.createPlan
+                      }
                     </button>
 
                   </div>
+
                 ) : (
+
                   <>
 
-                    {/* PLAN DETAILS */}
+                    {/* =================================================
+                        PLAN DETAILS
+                    ================================================= */}
 
                     <section className="planner-section">
 
@@ -2128,8 +2225,11 @@ export default function DailyPlanner() {
                         </div>
 
                         <div>
+
                           <h3>
-                            {text.planDetails}
+                            {
+                              text.planDetails
+                            }
                           </h3>
 
                           <p>
@@ -2137,6 +2237,7 @@ export default function DailyPlanner() {
                               text.planDetailsDescription
                             }
                           </p>
+
                         </div>
 
                       </div>
@@ -2144,8 +2245,11 @@ export default function DailyPlanner() {
                       <div className="planner-form-grid">
 
                         <div className="form-group full-width">
+
                           <label>
-                            {text.planTitle}
+                            {
+                              text.planTitle
+                            }
                           </label>
 
                           <input
@@ -2153,7 +2257,9 @@ export default function DailyPlanner() {
                               selectedPlan.title ||
                               ""
                             }
-                            onChange={(event) =>
+                            onChange={(
+                              event
+                            ) =>
                               updatePlan(
                                 "title",
                                 event.target.value
@@ -2163,11 +2269,15 @@ export default function DailyPlanner() {
                               text.titlePlaceholder
                             }
                           />
+
                         </div>
 
                         <div className="form-group">
+
                           <label>
-                            {text.startTime}
+                            {
+                              text.startTime
+                            }
                           </label>
 
                           <input
@@ -2176,7 +2286,9 @@ export default function DailyPlanner() {
                               selectedPlan.startTime ||
                               ""
                             }
-                            onChange={(event) =>
+                            onChange={(
+                              event
+                            ) =>
                               updatePlan(
                                 "startTime",
                                 event.target.value
@@ -2186,19 +2298,28 @@ export default function DailyPlanner() {
 
                           {selectedPlan.startTime && (
                             <small className="time-preview">
-                              {text.startsAt}{" "}
+
+                              {
+                                text.startsAt
+                              }{" "}
+
                               {
                                 formatTime(
                                   selectedPlan.startTime
                                 )
                               }
+
                             </small>
                           )}
+
                         </div>
 
                         <div className="form-group">
+
                           <label>
-                            {text.finishTime}
+                            {
+                              text.finishTime
+                            }
                           </label>
 
                           <input
@@ -2207,7 +2328,9 @@ export default function DailyPlanner() {
                               selectedPlan.endTime ||
                               ""
                             }
-                            onChange={(event) =>
+                            onChange={(
+                              event
+                            ) =>
                               updatePlan(
                                 "endTime",
                                 event.target.value
@@ -2217,19 +2340,28 @@ export default function DailyPlanner() {
 
                           {selectedPlan.endTime && (
                             <small className="time-preview">
-                              {text.finishesAt}{" "}
+
+                              {
+                                text.finishesAt
+                              }{" "}
+
                               {
                                 formatTime(
                                   selectedPlan.endTime
                                 )
                               }
+
                             </small>
                           )}
+
                         </div>
 
                         <div className="form-group">
+
                           <label>
-                            {text.priority}
+                            {
+                              text.priority
+                            }
                           </label>
 
                           <select
@@ -2237,13 +2369,16 @@ export default function DailyPlanner() {
                               selectedPlan.priority ||
                               "Medium"
                             }
-                            onChange={(event) =>
+                            onChange={(
+                              event
+                            ) =>
                               updatePlan(
                                 "priority",
                                 event.target.value
                               )
                             }
                           >
+
                             <option value="Low">
                               {text.low}
                             </option>
@@ -2259,12 +2394,17 @@ export default function DailyPlanner() {
                             <option value="Critical">
                               {text.critical}
                             </option>
+
                           </select>
+
                         </div>
 
                         <div className="form-group">
+
                           <label>
-                            {text.location}
+                            {
+                              text.location
+                            }
                           </label>
 
                           <input
@@ -2272,7 +2412,9 @@ export default function DailyPlanner() {
                               selectedPlan.location ||
                               ""
                             }
-                            onChange={(event) =>
+                            onChange={(
+                              event
+                            ) =>
                               updatePlan(
                                 "location",
                                 event.target.value
@@ -2282,9 +2424,11 @@ export default function DailyPlanner() {
                               text.locationPlaceholder
                             }
                           />
+
                         </div>
 
                         <div className="form-group full-width">
+
                           <label>
                             {text.notes}
                           </label>
@@ -2294,7 +2438,9 @@ export default function DailyPlanner() {
                               selectedPlan.notes ||
                               ""
                             }
-                            onChange={(event) =>
+                            onChange={(
+                              event
+                            ) =>
                               updatePlan(
                                 "notes",
                                 event.target.value
@@ -2304,17 +2450,21 @@ export default function DailyPlanner() {
                               text.notesPlaceholder
                             }
                           />
+
                         </div>
 
                       </div>
 
                       {(selectedPlan.startTime ||
                         selectedPlan.endTime) && (
+
                         <div className="plan-time-summary">
 
                           <span>
                             🕐{" "}
-                            {text.scheduledTime}
+                            {
+                              text.scheduledTime
+                            }
                           </span>
 
                           <strong>
@@ -2327,11 +2477,14 @@ export default function DailyPlanner() {
                           </strong>
 
                         </div>
+
                       )}
 
                     </section>
 
-                    {/* TASKS */}
+                    {/* =================================================
+                        TASKS
+                    ================================================= */}
 
                     <section className="planner-section">
 
@@ -2342,6 +2495,7 @@ export default function DailyPlanner() {
                         </div>
 
                         <div>
+
                           <div className="heading-with-count">
 
                             <h3>
@@ -2364,6 +2518,7 @@ export default function DailyPlanner() {
                               text.specificActions
                             }
                           </p>
+
                         </div>
 
                       </div>
@@ -2371,18 +2526,27 @@ export default function DailyPlanner() {
                       <div className="item-add-row">
 
                         <input
-                          value={taskInput}
-                          onChange={(event) =>
+                          value={
+                            taskInput
+                          }
+                          onChange={(
+                            event
+                          ) =>
                             setTaskInput(
                               event.target.value
                             )
                           }
-                          onKeyDown={(event) => {
+                          onKeyDown={(
+                            event
+                          ) => {
+
                             if (
                               event.key ===
                               "Enter"
                             ) {
+
                               event.preventDefault();
+
                               addTask();
                             }
                           }}
@@ -2394,9 +2558,13 @@ export default function DailyPlanner() {
                         <button
                           type="button"
                           className="add-button"
-                          onClick={addTask}
+                          onClick={
+                            addTask
+                          }
                         >
-                          {text.addTask}
+                          {
+                            text.addTask
+                          }
                         </button>
 
                       </div>
@@ -2406,35 +2574,38 @@ export default function DailyPlanner() {
                         {(
                           selectedPlan.tasks ||
                           []
-                        ).length === 0 ? (
+                        ).length ===
+                        0 ? (
+
                           <div className="modal-empty">
-                            {text.noTasks}
+                            {
+                              text.noTasks
+                            }
                           </div>
+
                         ) : (
+
                           selectedPlan.tasks.map(
                             (task) => (
+
                               <div
-                                className={[
+                                className={cx(
                                   "modal-item",
-                                  task.completed
-                                    ? "completed"
-                                    : "",
-                                ]
-                                  .filter(Boolean)
-                                  .join(" ")}
-                                key={task.id}
+                                  task.completed &&
+                                    "completed"
+                                )}
+                                key={
+                                  task.id
+                                }
                               >
 
                                 <button
                                   type="button"
-                                  className={[
+                                  className={cx(
                                     "modal-check",
-                                    task.completed
-                                      ? "checked"
-                                      : "",
-                                  ]
-                                    .filter(Boolean)
-                                    .join(" ")}
+                                    task.completed &&
+                                      "checked"
+                                  )}
                                   onClick={() =>
                                     toggleItem(
                                       "tasks",
@@ -2448,7 +2619,9 @@ export default function DailyPlanner() {
                                 </button>
 
                                 <span>
-                                  {task.text}
+                                  {
+                                    task.text
+                                  }
                                 </span>
 
                                 <button
@@ -2468,15 +2641,19 @@ export default function DailyPlanner() {
                                 </button>
 
                               </div>
+
                             )
                           )
+
                         )}
 
                       </div>
 
                     </section>
 
-                    {/* HABITS */}
+                    {/* =================================================
+                        HABITS
+                    ================================================= */}
 
                     <section className="planner-section">
 
@@ -2487,10 +2664,13 @@ export default function DailyPlanner() {
                         </div>
 
                         <div>
+
                           <div className="heading-with-count">
 
                             <h3>
-                              {text.habits}
+                              {
+                                text.habits
+                              }
                             </h3>
 
                             <span>
@@ -2509,6 +2689,7 @@ export default function DailyPlanner() {
                               text.habitsDescription
                             }
                           </p>
+
                         </div>
 
                       </div>
@@ -2516,18 +2697,27 @@ export default function DailyPlanner() {
                       <div className="item-add-row">
 
                         <input
-                          value={habitInput}
-                          onChange={(event) =>
+                          value={
+                            habitInput
+                          }
+                          onChange={(
+                            event
+                          ) =>
                             setHabitInput(
                               event.target.value
                             )
                           }
-                          onKeyDown={(event) => {
+                          onKeyDown={(
+                            event
+                          ) => {
+
                             if (
                               event.key ===
                               "Enter"
                             ) {
+
                               event.preventDefault();
+
                               addHabit();
                             }
                           }}
@@ -2539,9 +2729,13 @@ export default function DailyPlanner() {
                         <button
                           type="button"
                           className="add-button"
-                          onClick={addHabit}
+                          onClick={
+                            addHabit
+                          }
                         >
-                          {text.addHabit}
+                          {
+                            text.addHabit
+                          }
                         </button>
 
                       </div>
@@ -2551,35 +2745,38 @@ export default function DailyPlanner() {
                         {(
                           selectedPlan.habits ||
                           []
-                        ).length === 0 ? (
+                        ).length ===
+                        0 ? (
+
                           <div className="modal-empty">
-                            {text.noHabits}
+                            {
+                              text.noHabits
+                            }
                           </div>
+
                         ) : (
+
                           selectedPlan.habits.map(
                             (habit) => (
+
                               <div
-                                className={[
+                                className={cx(
                                   "modal-item",
-                                  habit.completed
-                                    ? "completed"
-                                    : "",
-                                ]
-                                  .filter(Boolean)
-                                  .join(" ")}
-                                key={habit.id}
+                                  habit.completed &&
+                                    "completed"
+                                )}
+                                key={
+                                  habit.id
+                                }
                               >
 
                                 <button
                                   type="button"
-                                  className={[
+                                  className={cx(
                                     "modal-check",
-                                    habit.completed
-                                      ? "checked"
-                                      : "",
-                                  ]
-                                    .filter(Boolean)
-                                    .join(" ")}
+                                    habit.completed &&
+                                      "checked"
+                                  )}
                                   onClick={() =>
                                     toggleItem(
                                       "habits",
@@ -2593,7 +2790,9 @@ export default function DailyPlanner() {
                                 </button>
 
                                 <span>
-                                  {habit.text}
+                                  {
+                                    habit.text
+                                  }
                                 </span>
 
                                 <button
@@ -2613,8 +2812,10 @@ export default function DailyPlanner() {
                                 </button>
 
                               </div>
+
                             )
                           )
+
                         )}
 
                       </div>
@@ -2622,18 +2823,23 @@ export default function DailyPlanner() {
                     </section>
 
                   </>
+
                 )}
 
               </section>
 
             </div>
 
-            {/* FOOTER */}
+            {/* =================================================
+                FOOTER
+            ================================================= */}
 
             <footer className="day-modal-footer">
 
               {selectedPlan ? (
+
                 <>
+
                   <button
                     type="button"
                     className="danger-button"
@@ -2643,7 +2849,9 @@ export default function DailyPlanner() {
                       )
                     }
                   >
-                    {text.deletePlan}
+                    {
+                      text.deletePlan
+                    }
                   </button>
 
                   <div className="footer-right">
@@ -2663,21 +2871,31 @@ export default function DailyPlanner() {
                     <button
                       type="button"
                       className="primary-button"
-                      onClick={savePlan}
+                      onClick={
+                        savePlan
+                      }
                     >
                       {text.save}
                     </button>
 
                   </div>
+
                 </>
+
               ) : (
+
                 <button
                   type="button"
                   className="primary-button"
-                  onClick={addPlan}
+                  onClick={
+                    addPlan
+                  }
                 >
-                  {text.createPlan}
+                  {
+                    text.createPlan
+                  }
                 </button>
+
               )}
 
             </footer>
@@ -2685,6 +2903,7 @@ export default function DailyPlanner() {
           </div>
 
         </div>
+
       )}
 
     </div>
