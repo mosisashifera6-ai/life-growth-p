@@ -1,18 +1,8 @@
-import {
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
-
-import {
-  Document,
-  Page,
-  pdfjs,
-} from "react-pdf";
+import { useEffect, useMemo, useState } from "react";
+import { Document, Page, pdfjs } from "react-pdf";
 
 import "react-pdf/dist/Page/TextLayer.css";
 import "react-pdf/dist/Page/AnnotationLayer.css";
-
 import "./Learning.css";
 
 import useLearning from "../hooks/useLearning";
@@ -20,22 +10,16 @@ import { useLanguage } from "../context/LanguageContext";
 
 /* =========================================================
    PDF WORKER
-   ========================================================= */
+========================================================= */
 
-pdfjs.GlobalWorkerOptions.workerSrc =
-  new URL(
-    "pdfjs-dist/build/pdf.worker.min.mjs",
-    import.meta.url
-  ).toString();
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
+).toString();
 
 /* =========================================================
    CONSTANTS
-   =========================================================
-   IMPORTANT:
-   These values remain in English internally so existing
-   LocalStorage data and filtering continue to work.
-   They are translated only when displayed.
-   ========================================================= */
+========================================================= */
 
 const CATEGORIES = [
   "Programming",
@@ -49,19 +33,14 @@ const CATEGORIES = [
   "Other",
 ];
 
-const PRIORITIES = [
-  "Low",
-  "Medium",
-  "High",
-];
+const PRIORITIES = ["Low", "Medium", "High"];
 
 /* =========================================================
    TRANSLATIONS
-   ========================================================= */
+========================================================= */
 
 const LEARNING_TRANSLATIONS = {
   en: {
-    /* HERO */
     grow: "GROW",
     learnDeeply: "Learn deeply.",
     becomeCapable: "Become capable.",
@@ -69,7 +48,6 @@ const LEARNING_TRANSLATIONS = {
       "Build a personal learning library, read your books, track exactly where you stopped, and turn focused study into lasting knowledge.",
     learning: "LEARNING",
 
-    /* STATS */
     learningItems: "LEARNING ITEMS",
     booksAndSkills: "Books and skills",
     active: "ACTIVE",
@@ -81,7 +59,6 @@ const LEARNING_TRANSLATIONS = {
     studyTime: "STUDY TIME",
     focusedLearning: "Focused learning",
 
-    /* ADD BOOK */
     newLearning: "NEW LEARNING",
     addBookTitle: "Add a book to your library",
     addBookDescription:
@@ -94,15 +71,11 @@ const LEARNING_TRANSLATIONS = {
     category: "Category",
     priority: "Priority",
     description: "Description",
-    whatLearn:
-      "What do you want to learn from this book?",
+    whatLearn: "What do you want to learn from this book?",
     addToLibrary: "Add to Library",
-    choosePdf:
-      "Please choose a PDF book first.",
-    couldNotSavePdf:
-      "Could not save the PDF.",
+    choosePdf: "Please choose a PDF book first.",
+    couldNotSavePdf: "Could not save the PDF.",
 
-    /* LIBRARY */
     knowledge: "KNOWLEDGE",
     myLearningLibrary: "My Learning Library",
     libraryDescription:
@@ -116,8 +89,7 @@ const LEARNING_TRANSLATIONS = {
     recentlyRead: "Recently read",
     title: "Title",
     progress: "Progress",
-    emptyLibraryTitle:
-      "Your learning library is empty.",
+    emptyLibraryTitle: "Your learning library is empty.",
     emptyLibraryDescription:
       "Add a PDF above and start building your personal knowledge system.",
     read: "Read",
@@ -127,22 +99,17 @@ const LEARNING_TRANSLATIONS = {
     readingProgress: "READING PROGRESS",
     studied: "studied",
 
-    /* DELETE */
     deleteBookConfirm:
       'Delete "{title}" from your learning library?',
 
-    /* READER */
-    reading: "READING",
     close: "Close",
     loadingBook: "Loading your book...",
-    couldNotLoadPdf:
-      "Could not load this PDF.",
+    couldNotLoadPdf: "Could not load this PDF.",
     readingPosition: "READING POSITION",
     continueReading: "Continue reading",
     readingPositionSaved:
       "Your reading position is saved automatically.",
 
-    /* POMODORO */
     focusSession: "FOCUS SESSION",
     pomodoro: "Pomodoro",
     deepFocus: "Deep focus",
@@ -153,21 +120,27 @@ const LEARNING_TRANSLATIONS = {
     completedFocusSessions:
       "Completed focus sessions are added to this book.",
 
-    /* NOTES */
-    readingNotes: "Reading Notes",
+    readingNotes: "Take Note",
     hide: "Hide",
     open: "Open",
+    saveNote: "Your notes are saved automatically.",
     notesPlaceholder:
-      "Capture ideas, questions, insights, and important lessons...",
+      "Write an idea, lesson, question, or important point...",
 
-    /* BOOK DETAILS */
     bookDetails: "BOOK DETAILS",
     studyTimeLabel: "Study time",
     sessions: "Sessions",
+
+    previousPage: "Previous page",
+    nextPage: "Next page",
+    mobileNotes: "Notes",
+    mobileTimer: "Timer",
+    focus: "Focus",
+    break: "Break",
+    sessionComplete: "Session complete",
   },
 
   om: {
-    /* HERO */
     grow: "GUDDADHU",
     learnDeeply: "Gadifageenyaan baradhu.",
     becomeCapable: "Dandeettii qabaadhu.",
@@ -175,7 +148,6 @@ const LEARNING_TRANSLATIONS = {
       "Kuusaa barnootaa dhuunfaa kee ijaari, kitaabota kee dubbisi, bakka itti dhaabde sirriitti hordofi, akkasumas barnoota xiyyeeffannoo qabu gara beekumsa yeroo dheeraa turutti jijjiiri.",
     learning: "BARNOOTA",
 
-    /* STATS */
     learningItems: "WANTOOTA BARNOOTAA",
     booksAndSkills: "Kitaabota fi dandeettiilee",
     active: "HOJII IRRA JIRA",
@@ -187,7 +159,6 @@ const LEARNING_TRANSLATIONS = {
     studyTime: "YEROO BARNOOTAA",
     focusedLearning: "Barnoota xiyyeeffannoo qabu",
 
-    /* ADD BOOK */
     newLearning: "BARNOOTA HAARAA",
     addBookTitle: "Kitaaba gara kuusaa keetti dabali",
     addBookDescription:
@@ -200,15 +171,11 @@ const LEARNING_TRANSLATIONS = {
     category: "Ramaddii",
     priority: "Dursa",
     description: "Ibsa",
-    whatLearn:
-      "Kitaaba kana irraa maal barachuu barbaadda?",
+    whatLearn: "Kitaaba kana irraa maal barachuu barbaadda?",
     addToLibrary: "Kuusaatti Dabali",
-    choosePdf:
-      "Mee dura kitaaba PDF filadhu.",
-    couldNotSavePdf:
-      "PDF kana kuusuu hin dandeenye.",
+    choosePdf: "Mee dura kitaaba PDF filadhu.",
+    couldNotSavePdf: "PDF kana kuusuu hin dandeenye.",
 
-    /* LIBRARY */
     knowledge: "BEEKUMSA",
     myLearningLibrary: "Kuusaa Barnootaa Koo",
     libraryDescription:
@@ -222,8 +189,7 @@ const LEARNING_TRANSLATIONS = {
     recentlyRead: "Dhiyeenya dubbifame",
     title: "Mata-duree",
     progress: "Guddina",
-    emptyLibraryTitle:
-      "Kuusaan barnootaa kee duwwaa dha.",
+    emptyLibraryTitle: "Kuusaan barnootaa kee duwwaa dha.",
     emptyLibraryDescription:
       "PDF armaan olitti jiru dabaliitii sirna beekumsa dhuunfaa kee ijaaruu jalqabi.",
     read: "Dubbisi",
@@ -233,22 +199,17 @@ const LEARNING_TRANSLATIONS = {
     readingProgress: "GUDDINA DUBBISAA",
     studied: "baratame",
 
-    /* DELETE */
     deleteBookConfirm:
       'Kitaaba "{title}" kuusaa barnootaa kee keessaa haqhuu barbaaddaa?',
 
-    /* READER */
-    reading: "DUBBISAA JIRA",
     close: "Cufi",
     loadingBook: "Kitaaba kee fe'aa jira...",
-    couldNotLoadPdf:
-      "PDF kana fe'uu hin dandeenye.",
+    couldNotLoadPdf: "PDF kana fe'uu hin dandeenye.",
     readingPosition: "BAKKA DUBBISAA JIRTU",
     continueReading: "Dubbisa itti fufi",
     readingPositionSaved:
       "Bakka dubbisaa jirtu ofumaan ni kuufama.",
 
-    /* POMODORO */
     focusSession: "YEROO XIYYEEFFANNAA",
     pomodoro: "Pomodoro",
     deepFocus: "Xiyyeeffannoo gadi fagoo",
@@ -259,21 +220,27 @@ const LEARNING_TRANSLATIONS = {
     completedFocusSessions:
       "Yeroon xiyyeeffannoo xumurame kitaaba kana irratti ni dabalama.",
 
-    /* NOTES */
-    readingNotes: "Yaadannoo Dubbisaa",
+    readingNotes: "Yaadannoo",
     hide: "Dhoki",
     open: "Bani",
+    saveNote: "Yaadannoon kee ofumaan ni kuufama.",
     notesPlaceholder:
-      "Yaada, gaaffii, hubannoo fi barumsa barbaachisaa asitti barreessi...",
+      "Yaada, barumsa, gaaffii ykn qabxii barbaachisaa barreessi...",
 
-    /* BOOK DETAILS */
     bookDetails: "BAL'INA KITAABAA",
     studyTimeLabel: "Yeroo barnootaa",
     sessions: "Yeroo xiyyeeffannoo",
+
+    previousPage: "Fuula darbe",
+    nextPage: "Fuula itti aanu",
+    mobileNotes: "Yaadannoo",
+    mobileTimer: "Sa'aatii",
+    focus: "Xiyyeeffannoo",
+    break: "Boqonnaa",
+    sessionComplete: "Yeroon xumurame",
   },
 
   am: {
-    /* HERO */
     grow: "እድገት",
     learnDeeply: "በጥልቀት ተማር።",
     becomeCapable: "ብቁ ሁን።",
@@ -281,7 +248,6 @@ const LEARNING_TRANSLATIONS = {
       "የግል የመማሪያ ቤተ-መጽሐፍት ይገንቡ፣ መጽሐፍትዎን ያንብቡ፣ ያቆሙበትን ቦታ በትክክል ይከታተሉ እና በትኩረት የሚደረግ ጥናትን ወደ ዘላቂ እውቀት ይቀይሩ።",
     learning: "ትምህርት",
 
-    /* STATS */
     learningItems: "የመማሪያ ነገሮች",
     booksAndSkills: "መጽሐፍት እና ክህሎቶች",
     active: "በመማር ላይ",
@@ -293,7 +259,6 @@ const LEARNING_TRANSLATIONS = {
     studyTime: "የጥናት ጊዜ",
     focusedLearning: "በትኩረት የሚደረግ ትምህርት",
 
-    /* ADD BOOK */
     newLearning: "አዲስ ትምህርት",
     addBookTitle: "መጽሐፍ ወደ ቤተ-መጽሐፍትዎ ያክሉ",
     addBookDescription:
@@ -306,15 +271,11 @@ const LEARNING_TRANSLATIONS = {
     category: "ምድብ",
     priority: "ቅድሚያ",
     description: "መግለጫ",
-    whatLearn:
-      "ከዚህ መጽሐፍ ምን መማር ይፈልጋሉ?",
+    whatLearn: "ከዚህ መጽሐፍ ምን መማር ይፈልጋሉ?",
     addToLibrary: "ወደ ቤተ-መጽሐፍት ያክሉ",
-    choosePdf:
-      "እባክዎ መጀመሪያ PDF መጽሐፍ ይምረጡ።",
-    couldNotSavePdf:
-      "PDF ማስቀመጥ አልተቻለም።",
+    choosePdf: "እባክዎ መጀመሪያ PDF መጽሐፍ ይምረጡ።",
+    couldNotSavePdf: "PDF ማስቀመጥ አልተቻለም።",
 
-    /* LIBRARY */
     knowledge: "እውቀት",
     myLearningLibrary: "የእኔ የመማሪያ ቤተ-መጽሐፍት",
     libraryDescription:
@@ -328,8 +289,7 @@ const LEARNING_TRANSLATIONS = {
     recentlyRead: "በቅርቡ የተነበበ",
     title: "ርዕስ",
     progress: "እድገት",
-    emptyLibraryTitle:
-      "የመማሪያ ቤተ-መጽሐፍትዎ ባዶ ነው።",
+    emptyLibraryTitle: "የመማሪያ ቤተ-መጽሐፍትዎ ባዶ ነው።",
     emptyLibraryDescription:
       "ከላይ ያለውን PDF ያክሉ እና የግል የእውቀት ስርዓትዎን መገንባት ይጀምሩ።",
     read: "አንብብ",
@@ -339,22 +299,17 @@ const LEARNING_TRANSLATIONS = {
     readingProgress: "የንባብ እድገት",
     studied: "ተምሯል",
 
-    /* DELETE */
     deleteBookConfirm:
       '“{title}” ከየመማሪያ ቤተ-መጽሐፍትዎ ማጥፋት ይፈልጋሉ?',
 
-    /* READER */
-    reading: "ንባብ",
     close: "ዝጋ",
     loadingBook: "መጽሐፍዎን በመጫን ላይ...",
-    couldNotLoadPdf:
-      "ይህን PDF መጫን አልተቻለም።",
+    couldNotLoadPdf: "ይህን PDF መጫን አልተቻለም።",
     readingPosition: "የንባብ ቦታ",
     continueReading: "ንባብዎን ይቀጥሉ",
     readingPositionSaved:
       "የንባብ ቦታዎ በራስ-ሰር ይቀመጣል።",
 
-    /* POMODORO */
     focusSession: "የትኩረት ክፍለ ጊዜ",
     pomodoro: "Pomodoro",
     deepFocus: "ጥልቅ ትኩረት",
@@ -365,23 +320,30 @@ const LEARNING_TRANSLATIONS = {
     completedFocusSessions:
       "የተጠናቀቁ የትኩረት ክፍለ ጊዜዎች ወደዚህ መጽሐፍ ይጨመራሉ።",
 
-    /* NOTES */
-    readingNotes: "የንባብ ማስታወሻዎች",
+    readingNotes: "ማስታወሻ",
     hide: "ደብቅ",
     open: "ክፈት",
+    saveNote: "ማስታወሻዎ በራስ-ሰር ይቀመጣል።",
     notesPlaceholder:
-      "ሀሳቦችን፣ ጥያቄዎችን፣ ግንዛቤዎችን እና አስፈላጊ ትምህርቶችን እዚህ ይመዝግቡ...",
+      "ሀሳብ፣ ትምህርት፣ ጥያቄ ወይም አስፈላጊ ነጥብ እዚህ ይጻፉ...",
 
-    /* BOOK DETAILS */
     bookDetails: "የመጽሐፍ ዝርዝሮች",
     studyTimeLabel: "የጥናት ጊዜ",
     sessions: "ክፍለ ጊዜዎች",
+
+    previousPage: "የቀድሞ ገጽ",
+    nextPage: "ቀጣይ ገጽ",
+    mobileNotes: "ማስታወሻ",
+    mobileTimer: "ሰዓት",
+    focus: "ትኩረት",
+    break: "እረፍት",
+    sessionComplete: "ክፍለ ጊዜው ተጠናቋል",
   },
 };
 
 /* =========================================================
    CATEGORY TRANSLATIONS
-   ========================================================= */
+========================================================= */
 
 const CATEGORY_TRANSLATIONS = {
   en: {
@@ -421,10 +383,6 @@ const CATEGORY_TRANSLATIONS = {
   },
 };
 
-/* =========================================================
-   PRIORITY TRANSLATIONS
-   ========================================================= */
-
 const PRIORITY_TRANSLATIONS = {
   en: {
     Low: "Low",
@@ -446,14 +404,11 @@ const PRIORITY_TRANSLATIONS = {
 };
 
 /* =========================================================
-   FORMAT HELPERS
-   ========================================================= */
+   HELPERS
+========================================================= */
 
 const getLanguageCode = (language) => {
-  if (
-    language === "om" ||
-    language === "am"
-  ) {
+  if (language === "om" || language === "am") {
     return language;
   }
 
@@ -462,16 +417,11 @@ const getLanguageCode = (language) => {
 
 /* =========================================================
    LEARNING
-   ========================================================= */
+========================================================= */
 
 function Learning() {
-  const languageContext =
-    useLanguage();
+  const languageContext = useLanguage();
 
-  /*
-   * Supports the common names used by the
-   * LanguageContext implementation.
-   */
   const language = getLanguageCode(
     languageContext?.language ||
       languageContext?.lang ||
@@ -480,30 +430,21 @@ function Learning() {
   );
 
   const dictionary =
-    LEARNING_TRANSLATIONS[
-      language
-    ] || LEARNING_TRANSLATIONS.en;
+    LEARNING_TRANSLATIONS[language] ||
+    LEARNING_TRANSLATIONS.en;
 
   const tr = (key) =>
     dictionary[key] ||
     LEARNING_TRANSLATIONS.en[key] ||
     key;
 
-  const translateCategory = (
-    value
-  ) =>
-    CATEGORY_TRANSLATIONS[
-      language
-    ]?.[value] ||
+  const translateCategory = (value) =>
+    CATEGORY_TRANSLATIONS[language]?.[value] ||
     CATEGORY_TRANSLATIONS.en[value] ||
     value;
 
-  const translatePriority = (
-    value
-  ) =>
-    PRIORITY_TRANSLATIONS[
-      language
-    ]?.[value] ||
+  const translatePriority = (value) =>
+    PRIORITY_TRANSLATIONS[language]?.[value] ||
     PRIORITY_TRANSLATIONS.en[value] ||
     value;
 
@@ -530,196 +471,193 @@ function Learning() {
 
   /* =======================================================
      FORM
-     ======================================================= */
+  ======================================================= */
 
-  const [file, setFile] =
-    useState(null);
-
-  const [title, setTitle] =
-    useState("");
-
-  const [author, setAuthor] =
-    useState("");
-
-  const [description, setDescription] =
-    useState("");
-
-  const [category, setCategory] =
-    useState("Programming");
-
-  const [priority, setPriority] =
-    useState("Medium");
+  const [file, setFile] = useState(null);
+  const [title, setTitle] = useState("");
+  const [author, setAuthor] = useState("");
+  const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("Programming");
+  const [priority, setPriority] = useState("Medium");
 
   /* =======================================================
      SEARCH
-     ======================================================= */
+  ======================================================= */
 
-  const [search, setSearch] =
-    useState("");
-
-  const [filter, setFilter] =
-    useState("All");
-
-  const [sort, setSort] =
-    useState("recent");
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("All");
+  const [sort, setSort] = useState("recent");
 
   /* =======================================================
      READER
-     ======================================================= */
+  ======================================================= */
 
-  const [pageNumber, setPageNumber] =
-    useState(1);
+  const [pageNumber, setPageNumber] = useState(1);
+  const [numPages, setNumPages] = useState(0);
 
-  const [numPages, setNumPages] =
-    useState(0);
+  /*
+   * IMPORTANT:
+   * Instead of fixed 720/850 width, mobile uses the
+   * actual reader container width.
+   */
+  const [readerWidth, setReaderWidth] = useState(700);
 
-  const [pageWidth, setPageWidth] =
-    useState(720);
-
-  const [showNotes, setShowNotes] =
-    useState(false);
+  const [showNotes, setShowNotes] = useState(false);
+  const [mobilePanel, setMobilePanel] = useState("notes");
 
   /* =======================================================
      POMODORO
-     ======================================================= */
+  ======================================================= */
 
-  const [pomodoroMode, setPomodoroMode] =
-    useState("focus");
-
-  const [secondsLeft, setSecondsLeft] =
-    useState(25 * 60);
-
-  const [timerRunning, setTimerRunning] =
-    useState(false);
+  const [pomodoroMode, setPomodoroMode] = useState("focus");
+  const [secondsLeft, setSecondsLeft] = useState(25 * 60);
+  const [timerRunning, setTimerRunning] = useState(false);
 
   /* =======================================================
-     RESPONSIVE PDF WIDTH
-     ======================================================= */
+     RESPONSIVE READER WIDTH
+  ======================================================= */
 
   useEffect(() => {
-    const updateWidth = () => {
-      setPageWidth(
-        Math.min(
-          850,
-          Math.max(
-            320,
-            window.innerWidth - 80
-          )
-        )
+    const calculateReaderWidth = () => {
+      const width = window.innerWidth;
+
+      if (width <= 480) {
+        setReaderWidth(Math.max(280, width - 24));
+        return;
+      }
+
+      if (width <= 768) {
+        setReaderWidth(Math.max(320, width - 32));
+        return;
+      }
+
+      setReaderWidth(
+        Math.min(900, Math.max(400, width - 420))
       );
     };
 
-    updateWidth();
+    calculateReaderWidth();
 
     window.addEventListener(
       "resize",
-      updateWidth
+      calculateReaderWidth
     );
 
     return () =>
       window.removeEventListener(
         "resize",
-        updateWidth
+        calculateReaderWidth
       );
   }, []);
 
   /* =======================================================
-     SYNC READER PAGE
-     ======================================================= */
+     PREVENT BODY SCROLL WHILE READER IS OPEN
+  ======================================================= */
+
+  useEffect(() => {
+    if (!selectedBook || !readerUrl) return;
+
+    const originalOverflow =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow =
+        originalOverflow;
+    };
+  }, [selectedBook, readerUrl]);
+
+  /* =======================================================
+     SYNC SELECTED BOOK
+  ======================================================= */
 
   useEffect(() => {
     if (!selectedBook) return;
 
     setPageNumber(
-      Number(
-        selectedBook.currentPage || 1
+      Math.max(
+        1,
+        Number(selectedBook.currentPage || 1)
       )
     );
 
     setNumPages(
-      Number(
-        selectedBook.totalPages || 0
-      )
+      Number(selectedBook.totalPages || 0)
     );
-  }, [selectedBook]);
+  }, [selectedBook?.id]);
 
   /* =======================================================
-     FILTERED BOOKS
-     ======================================================= */
+     RESET TIMER WHEN OPENING ANOTHER BOOK
+  ======================================================= */
+
+  useEffect(() => {
+    if (!selectedBook) return;
+
+    setTimerRunning(false);
+    setPomodoroMode("focus");
+    setSecondsLeft(25 * 60);
+    setMobilePanel("notes");
+  }, [selectedBook?.id]);
+
+  /* =======================================================
+     FILTER BOOKS
+  ======================================================= */
 
   const filteredBooks = useMemo(() => {
     let result = [...books];
 
-    const query =
-      search.trim().toLowerCase();
+    const query = search.trim().toLowerCase();
 
     if (query) {
       result = result.filter(
         (book) =>
-          book.title
-            ?.toLowerCase()
-            .includes(query) ||
-          book.author
-            ?.toLowerCase()
-            .includes(query) ||
-          book.category
-            ?.toLowerCase()
-            .includes(query)
+          book.title?.toLowerCase().includes(query) ||
+          book.author?.toLowerCase().includes(query) ||
+          book.category?.toLowerCase().includes(query)
       );
     }
 
     if (filter === "Reading") {
       result = result.filter(
-        (book) =>
-          book.status === "Reading"
+        (book) => book.status === "Reading"
       );
     }
 
     if (filter === "Completed") {
       result = result.filter(
-        (book) =>
-          book.status === "Completed"
+        (book) => book.status === "Completed"
       );
     }
 
     if (filter === "Not Started") {
       result = result.filter(
         (book) =>
-          Number(
-            book.currentPage || 1
-          ) <= 1 &&
-          Number(
-            book.progress || 0
-          ) === 0
+          Number(book.currentPage || 1) <= 1 &&
+          Number(book.progress || 0) === 0
       );
     }
 
     result.sort((a, b) => {
       if (sort === "title") {
-        return a.title.localeCompare(
-          b.title
+        return (a.title || "").localeCompare(
+          b.title || ""
         );
       }
 
       if (sort === "progress") {
         return (
-          Number(
-            b.progress || 0
-          ) -
-          Number(
-            a.progress || 0
-          )
+          Number(b.progress || 0) -
+          Number(a.progress || 0)
         );
       }
 
       return (
         new Date(
-          b.lastReadAt ||
-            b.createdAt
+          b.lastReadAt || b.createdAt
         ) -
         new Date(
-          a.lastReadAt ||
-            a.createdAt
+          a.lastReadAt || a.createdAt
         )
       );
     });
@@ -734,18 +672,13 @@ function Learning() {
 
   /* =======================================================
      ADD BOOK
-     ======================================================= */
+  ======================================================= */
 
-  const handleAddBook = async (
-    event
-  ) => {
+  const handleAddBook = async (event) => {
     event.preventDefault();
 
     if (!file) {
-      alert(
-        tr("choosePdf")
-      );
-
+      alert(tr("choosePdf"));
       return;
     }
 
@@ -767,101 +700,81 @@ function Learning() {
       setPriority("Medium");
 
       const input =
-        document.getElementById(
-          "learning-pdf"
-        );
+        document.getElementById("learning-pdf");
 
       if (input) {
         input.value = "";
       }
     } catch (error) {
       console.error(error);
-
-      alert(
-        tr("couldNotSavePdf")
-      );
+      alert(tr("couldNotSavePdf"));
     }
   };
 
   /* =======================================================
-     OPEN
-     ======================================================= */
+     OPEN BOOK
+  ======================================================= */
 
-  const handleOpenBook = async (
-    book
-  ) => {
+  const handleOpenBook = async (book) => {
     await openBook(book);
   };
 
   /* =======================================================
      DELETE
-     ======================================================= */
+  ======================================================= */
 
-  const handleDeleteBook = async (
-    book
-  ) => {
+  const handleDeleteBook = async (book) => {
     const message =
       tr("deleteBookConfirm").replace(
         "{title}",
         book.title
       );
 
-    const confirmed =
-      window.confirm(message);
-
-    if (!confirmed) return;
+    if (!window.confirm(message)) return;
 
     await deleteBook(book.id);
   };
 
   /* =======================================================
      PDF LOADED
-     ======================================================= */
+  ======================================================= */
 
   const handlePdfLoaded = ({
     numPages: pages,
   }) => {
     setNumPages(pages);
 
-    if (selectedBook) {
-      setTotalPages(
-        selectedBook.id,
+    if (!selectedBook) return;
+
+    setTotalPages(
+      selectedBook.id,
+      pages
+    );
+
+    const savedPage = Number(
+      selectedBook.currentPage || 1
+    );
+
+    setPageNumber(
+      Math.min(
+        Math.max(savedPage, 1),
         pages
-      );
-
-      const savedPage =
-        Number(
-          selectedBook.currentPage ||
-            1
-        );
-
-      setPageNumber(
-        Math.min(
-          Math.max(
-            savedPage,
-            1
-          ),
-          pages
-        )
-      );
-    }
+      )
+    );
   };
 
   /* =======================================================
      PAGE CHANGE
-     ======================================================= */
+  ======================================================= */
 
-  const handlePageChange = (
-    nextPage
-  ) => {
-    const safePage =
-      Math.min(
-        Math.max(
-          Number(nextPage) || 1,
-          1
-        ),
-        numPages || 1
-      );
+  const handlePageChange = (nextPage) => {
+    const safePage = Math.min(
+      Math.max(
+        Number(nextPage) || 1,
+        1
+      ),
+      numPages || 1
+    );
 
     setPageNumber(safePage);
 
@@ -876,103 +789,80 @@ function Learning() {
 
   /* =======================================================
      POMODORO
-     ======================================================= */
+  ======================================================= */
 
   useEffect(() => {
     if (!timerRunning) return;
 
-    const timer =
-      setInterval(() => {
-        setSecondsLeft(
-          (current) => {
-            if (current <= 1) {
-              clearInterval(timer);
+    const timer = window.setInterval(() => {
+      setSecondsLeft((current) => {
+        if (current <= 1) {
+          window.clearInterval(timer);
 
-              setTimerRunning(
-                false
-              );
+          setTimerRunning(false);
 
-              if (
-                selectedBook &&
-                pomodoroMode ===
-                  "focus"
-              ) {
-                addStudyMinutes(
-                  selectedBook.id,
-                  25
-                );
-              }
-
-              if (
-                pomodoroMode ===
-                "focus"
-              ) {
-                setPomodoroMode(
-                  "break"
-                );
-
-                return 5 * 60;
-              }
-
-              setPomodoroMode(
-                "focus"
-              );
-
-              return 25 * 60;
-            }
-
-            return current - 1;
+          if (
+            selectedBook &&
+            pomodoroMode === "focus"
+          ) {
+            addStudyMinutes(
+              selectedBook.id,
+              25
+            );
           }
-        );
-      }, 1000);
+
+          if (pomodoroMode === "focus") {
+            setPomodoroMode("break");
+            return 5 * 60;
+          }
+
+          setPomodoroMode("focus");
+          return 25 * 60;
+        }
+
+        return current - 1;
+      });
+    }, 1000);
 
     return () =>
-      clearInterval(timer);
+      window.clearInterval(timer);
   }, [
     timerRunning,
     pomodoroMode,
-    selectedBook,
+    selectedBook?.id,
     addStudyMinutes,
   ]);
 
   const formatTimer = () => {
-    const minutes =
-      Math.floor(
-        secondsLeft / 60
-      );
+    const minutes = Math.floor(
+      secondsLeft / 60
+    );
 
     const seconds =
       secondsLeft % 60;
 
-    return `${String(
-      minutes
-    ).padStart(2, "0")}:${String(
-      seconds
-    ).padStart(2, "0")}`;
+    return `${String(minutes).padStart(
+      2,
+      "0"
+    )}:${String(seconds).padStart(2, "0")}`;
   };
 
   const resetTimer = () => {
     setTimerRunning(false);
-
     setPomodoroMode("focus");
-
-    setSecondsLeft(
-      25 * 60
-    );
+    setSecondsLeft(25 * 60);
   };
 
   /* =======================================================
      FORMAT MINUTES
-     ======================================================= */
+  ======================================================= */
 
-  const formatMinutes = (
-    minutes
-  ) => {
-    const value =
-      Number(minutes || 0);
+  const formatMinutes = (minutes) => {
+    const value = Number(minutes || 0);
 
-    const hours =
-      Math.floor(value / 60);
+    const hours = Math.floor(
+      value / 60
+    );
 
     const mins = value % 60;
 
@@ -985,14 +875,14 @@ function Learning() {
 
   /* =======================================================
      UI
-     ======================================================= */
+  ======================================================= */
 
   return (
     <div className="learning-page">
 
       {/* ===================================================
           HERO
-          =================================================== */}
+      =================================================== */}
 
       <section className="learning-hero">
 
@@ -1030,45 +920,34 @@ function Learning() {
 
       </section>
 
-
       {/* ===================================================
           STATS
-          =================================================== */}
+      =================================================== */}
 
       <section className="learning-stats">
 
         <Stat
           label={tr("learningItems")}
           value={stats.total}
-          description={tr(
-            "booksAndSkills"
-          )}
+          description={tr("booksAndSkills")}
         />
 
         <Stat
           label={tr("active")}
           value={stats.active}
-          description={tr(
-            "currentlyLearning"
-          )}
+          description={tr("currentlyLearning")}
         />
 
         <Stat
           label={tr("completed")}
           value={stats.completed}
-          description={tr(
-            "finishedLearning"
-          )}
+          description={tr("finishedLearning")}
         />
 
         <Stat
-          label={tr(
-            "averageProgress"
-          )}
+          label={tr("averageProgress")}
           value={`${stats.progress}%`}
-          description={tr(
-            "acrossYourLibrary"
-          )}
+          description={tr("acrossYourLibrary")}
         />
 
         <Stat
@@ -1076,24 +955,20 @@ function Learning() {
           value={formatMinutes(
             stats.totalStudyMinutes
           )}
-          description={tr(
-            "focusedLearning"
-          )}
+          description={tr("focusedLearning")}
         />
 
       </section>
 
-
       {/* ===================================================
           ADD BOOK
-          =================================================== */}
+      =================================================== */}
 
       <section className="learning-builder dashboard-card">
 
         <div className="learning-builder-header">
 
           <div>
-
             <p className="eyebrow">
               {tr("newLearning")}
             </p>
@@ -1103,15 +978,11 @@ function Learning() {
             </h2>
 
             <p>
-              {tr(
-                "addBookDescription"
-              )}
+              {tr("addBookDescription")}
             </p>
-
           </div>
 
         </div>
-
 
         <form
           className="learning-form"
@@ -1131,7 +1002,7 @@ function Learning() {
               onChange={(event) =>
                 setFile(
                   event.target.files?.[0] ||
-                    null
+                  null
                 )
               }
             />
@@ -1144,118 +1015,79 @@ function Learning() {
 
           </div>
 
-
           <div className="learning-form-grid">
 
             <div className="form-group">
-
-              <label>
-                {tr("bookTitle")}
-              </label>
+              <label>{tr("bookTitle")}</label>
 
               <input
                 type="text"
                 value={title}
                 onChange={(event) =>
-                  setTitle(
-                    event.target.value
-                  )
+                  setTitle(event.target.value)
                 }
                 placeholder={tr(
                   "enterBookTitle"
                 )}
                 maxLength={150}
               />
-
             </div>
 
-
             <div className="form-group">
-
-              <label>
-                {tr("author")}
-              </label>
+              <label>{tr("author")}</label>
 
               <input
                 type="text"
                 value={author}
                 onChange={(event) =>
-                  setAuthor(
-                    event.target.value
-                  )
+                  setAuthor(event.target.value)
                 }
-                placeholder={tr(
-                  "authorName"
-                )}
+                placeholder={tr("authorName")}
                 maxLength={100}
               />
-
             </div>
 
-
             <div className="form-group">
-
-              <label>
-                {tr("category")}
-              </label>
+              <label>{tr("category")}</label>
 
               <select
                 value={category}
                 onChange={(event) =>
-                  setCategory(
-                    event.target.value
-                  )
+                  setCategory(event.target.value)
                 }
               >
-                {CATEGORIES.map(
-                  (item) => (
-                    <option
-                      key={item}
-                      value={item}
-                    >
-                      {translateCategory(
-                        item
-                      )}
-                    </option>
-                  )
-                )}
+                {CATEGORIES.map((item) => (
+                  <option
+                    key={item}
+                    value={item}
+                  >
+                    {translateCategory(item)}
+                  </option>
+                ))}
               </select>
-
             </div>
 
-
             <div className="form-group">
-
-              <label>
-                {tr("priority")}
-              </label>
+              <label>{tr("priority")}</label>
 
               <select
                 value={priority}
                 onChange={(event) =>
-                  setPriority(
-                    event.target.value
-                  )
+                  setPriority(event.target.value)
                 }
               >
-                {PRIORITIES.map(
-                  (item) => (
-                    <option
-                      key={item}
-                      value={item}
-                    >
-                      {translatePriority(
-                        item
-                      )}
-                    </option>
-                  )
-                )}
+                {PRIORITIES.map((item) => (
+                  <option
+                    key={item}
+                    value={item}
+                  >
+                    {translatePriority(item)}
+                  </option>
+                ))}
               </select>
-
             </div>
 
           </div>
-
 
           <div className="form-group">
 
@@ -1270,15 +1102,12 @@ function Learning() {
                   event.target.value
                 )
               }
-              placeholder={tr(
-                "whatLearn"
-              )}
+              placeholder={tr("whatLearn")}
               rows={3}
               maxLength={600}
             />
 
           </div>
-
 
           <div className="learning-form-actions">
 
@@ -1296,17 +1125,15 @@ function Learning() {
 
       </section>
 
-
       {/* ===================================================
           LIBRARY
-          =================================================== */}
+      =================================================== */}
 
       <section className="learning-library">
 
         <div className="library-header">
 
           <div>
-
             <p className="eyebrow">
               {tr("knowledge")}
             </p>
@@ -1316,11 +1143,8 @@ function Learning() {
             </h2>
 
             <p>
-              {tr(
-                "libraryDescription"
-              )}
+              {tr("libraryDescription")}
             </p>
-
           </div>
 
           <span className="library-count">
@@ -1336,23 +1160,16 @@ function Learning() {
 
         </div>
 
-
-        {/* FILTERS */}
-
         <div className="learning-controls">
 
           <div className="learning-search">
 
-            <span>
-              ⌕
-            </span>
+            <span>⌕</span>
 
             <input
               value={search}
               onChange={(event) =>
-                setSearch(
-                  event.target.value
-                )
+                setSearch(event.target.value)
               }
               placeholder={tr(
                 "searchLibrary"
@@ -1360,7 +1177,6 @@ function Learning() {
             />
 
           </div>
-
 
           <div className="learning-filter-tabs">
 
@@ -1391,9 +1207,7 @@ function Learning() {
                     : ""
                 }
                 onClick={() =>
-                  setFilter(
-                    item.value
-                  )
+                  setFilter(item.value)
                 }
               >
                 {item.label}
@@ -1402,14 +1216,11 @@ function Learning() {
 
           </div>
 
-
           <select
             className="learning-sort"
             value={sort}
             onChange={(event) =>
-              setSort(
-                event.target.value
-              )
+              setSort(event.target.value)
             }
           >
             <option value="recent">
@@ -1427,9 +1238,6 @@ function Learning() {
 
         </div>
 
-
-        {/* EMPTY */}
-
         {filteredBooks.length === 0 ? (
 
           <div className="learning-empty dashboard-card">
@@ -1439,9 +1247,7 @@ function Learning() {
             </div>
 
             <h3>
-              {tr(
-                "emptyLibraryTitle"
-              )}
+              {tr("emptyLibraryTitle")}
             </h3>
 
             <p>
@@ -1456,167 +1262,138 @@ function Learning() {
 
           <div className="learning-grid">
 
-            {filteredBooks.map(
-              (book) => (
+            {filteredBooks.map((book) => (
 
-                <article
-                  className={`learning-card dashboard-card ${
-                    book.status ===
-                    "Completed"
-                      ? "completed"
-                      : ""
-                  }`}
-                  key={book.id}
-                >
+              <article
+                className={`learning-card dashboard-card ${
+                  book.status === "Completed"
+                    ? "completed"
+                    : ""
+                }`}
+                key={book.id}
+              >
 
-                  <div className="learning-card-top">
+                <div className="learning-card-top">
 
-                    <div className="book-icon">
-                      PDF
-                    </div>
+                  <div className="book-icon">
+                    PDF
+                  </div>
 
-                    <div className="learning-card-actions">
+                  <div className="learning-card-actions">
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleOpenBook(
-                            book
-                          )
-                        }
-                      >
-                        {tr("read")}
-                      </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleOpenBook(book)
+                      }
+                    >
+                      {tr("read")}
+                    </button>
 
-                      <button
-                        type="button"
-                        className="danger-icon"
-                        onClick={() =>
-                          handleDeleteBook(
-                            book
-                          )
-                        }
-                      >
-                        ×
-                      </button>
-
-                    </div>
+                    <button
+                      type="button"
+                      className="danger-icon"
+                      onClick={() =>
+                        handleDeleteBook(book)
+                      }
+                    >
+                      ×
+                    </button>
 
                   </div>
 
+                </div>
 
-                  <span className="learning-category">
-                    {translateCategory(
-                      book.category
-                    )}
+                <span className="learning-category">
+                  {translateCategory(
+                    book.category
+                  )}
+                </span>
+
+                <h3>
+                  {book.title}
+                </h3>
+
+                <p className="book-author">
+                  {book.author}
+                </p>
+
+                {book.description && (
+                  <p className="book-description">
+                    {book.description}
+                  </p>
+                )}
+
+                <div className="book-status-row">
+
+                  <span
+                    className={`book-status ${
+                      book.status === "Completed"
+                        ? "completed"
+                        : "reading"
+                    }`}
+                  >
+                    {book.status === "Completed"
+                      ? tr("completedStatus")
+                      : tr("readingStatus")}
                   </span>
 
+                  <span>
+                    {tr("page")}{" "}
+                    {book.currentPage || 1}
 
-                  <h3>
-                    {book.title}
-                  </h3>
+                    {book.totalPages
+                      ? ` / ${book.totalPages}`
+                      : ""}
+                  </span>
 
+                </div>
 
-                  <p className="book-author">
-                    {book.author}
-                  </p>
+                <div className="book-progress">
 
-
-                  {book.description && (
-                    <p className="book-description">
-                      {book.description}
-                    </p>
-                  )}
-
-
-                  <div className="book-status-row">
-
-                    <span
-                      className={`book-status ${
-                        book.status ===
-                        "Completed"
-                          ? "completed"
-                          : "reading"
-                      }`}
-                    >
-                      {book.status ===
-                      "Completed"
-                        ? tr(
-                            "completedStatus"
-                          )
-                        : tr(
-                            "readingStatus"
-                          )}
-                    </span>
+                  <div className="book-progress-top">
 
                     <span>
-                      {tr("page")}{" "}
-                      {book.currentPage ||
-                        1}
-
-                      {book.totalPages
-                        ? ` / ${book.totalPages}`
-                        : ""}
+                      {tr("readingProgress")}
                     </span>
+
+                    <strong>
+                      {book.progress || 0}%
+                    </strong>
 
                   </div>
 
+                  <div className="book-progress-track">
 
-                  <div className="book-progress">
-
-                    <div className="book-progress-top">
-
-                      <span>
-                        {tr(
-                          "readingProgress"
-                        )}
-                      </span>
-
-                      <strong>
-                        {book.progress ||
-                          0}
-                        %
-                      </strong>
-
-                    </div>
-
-                    <div className="book-progress-track">
-
-                      <div
-                        style={{
-                          width: `${
-                            book.progress ||
-                            0
-                          }%`,
-                        }}
-                      />
-
-                    </div>
+                    <div
+                      style={{
+                        width: `${book.progress || 0}%`,
+                      }}
+                    />
 
                   </div>
 
+                </div>
 
-                  <div className="learning-card-footer">
+                <div className="learning-card-footer">
 
-                    <span>
-                      {formatMinutes(
-                        book.studyMinutes
-                      )}{" "}
-                      {tr("studied")}
-                    </span>
+                  <span>
+                    {formatMinutes(
+                      book.studyMinutes
+                    )}{" "}
+                    {tr("studied")}
+                  </span>
 
-                    <span>
-                      🍅{" "}
-                      {book.pomodoroSessions ||
-                        0}
-                    </span>
+                  <span>
+                    🍅{" "}
+                    {book.pomodoroSessions || 0}
+                  </span>
 
-                  </div>
+                </div>
 
-                </article>
+              </article>
 
-              )
-            )}
+            ))}
 
           </div>
 
@@ -1624,10 +1401,9 @@ function Learning() {
 
       </section>
 
-
       {/* ===================================================
-          READER
-          =================================================== */}
+          MOBILE / DESKTOP READER
+      =================================================== */}
 
       {selectedBook && readerUrl && (
 
@@ -1635,7 +1411,7 @@ function Learning() {
 
           <div className="reader-modal">
 
-            {/* READER HEADER */}
+            {/* HEADER */}
 
             <header className="reader-header">
 
@@ -1644,21 +1420,13 @@ function Learning() {
                 <button
                   type="button"
                   className="reader-close"
-                  onClick={
-                    closeReader
-                  }
-                  aria-label={tr(
-                    "close"
-                  )}
-                  title={tr(
-                    "close"
-                  )}
+                  onClick={closeReader}
+                  aria-label={tr("close")}
                 >
                   ×
                 </button>
 
                 <div>
-
                   <span>
                     {tr("reading")}
                   </span>
@@ -1670,23 +1438,18 @@ function Learning() {
                   <small>
                     {selectedBook.author}
                   </small>
-
                 </div>
 
               </div>
 
-
               <div className="reader-header-progress">
 
                 <strong>
-                  {selectedBook.progress ||
-                    0}
-                  %
+                  {selectedBook.progress || 0}%
                 </strong>
 
                 <span>
-                  {tr("page")}{" "}
-                  {pageNumber}
+                  {tr("page")} {pageNumber}
                   {numPages
                     ? ` / ${numPages}`
                     : ""}
@@ -1696,84 +1459,118 @@ function Learning() {
 
             </header>
 
-
             {/* READER BODY */}
 
             <div className="reader-layout">
 
+              {/* =================================================
+                  PDF
+              ================================================= */}
+
               <main className="pdf-reader">
 
-                <Document
-                  file={readerUrl}
-                  onLoadSuccess={
-                    handlePdfLoaded
-                  }
-                  loading={
-                    <div className="pdf-loading">
-                      {tr(
-                        "loadingBook"
-                      )}
-                    </div>
-                  }
-                  error={
-                    <div className="pdf-loading">
-                      {tr(
-                        "couldNotLoadPdf"
-                      )}
-                    </div>
-                  }
-                >
+                <div className="pdf-reader-inner">
 
-                  <Page
-                    pageNumber={
-                      pageNumber
+                  <Document
+                    file={readerUrl}
+                    onLoadSuccess={
+                      handlePdfLoaded
                     }
-                    width={
-                      pageWidth
+                    loading={
+                      <div className="pdf-loading">
+                        {tr("loadingBook")}
+                      </div>
                     }
-                    renderTextLayer
-                    renderAnnotationLayer
-                  />
+                    error={
+                      <div className="pdf-loading">
+                        {tr("couldNotLoadPdf")}
+                      </div>
+                    }
+                  >
 
-                </Document>
+                    <Page
+                      pageNumber={pageNumber}
+                      width={readerWidth}
+                      renderTextLayer
+                      renderAnnotationLayer
+                    />
+
+                  </Document>
+
+                </div>
+
+                {/* MOBILE PAGE NAVIGATION */}
+
+                <div className="mobile-page-controls">
+
+                  <button
+                    type="button"
+                    disabled={pageNumber <= 1}
+                    onClick={() =>
+                      handlePageChange(
+                        pageNumber - 1
+                      )
+                    }
+                  >
+                    ←
+                  </button>
+
+                  <span>
+                    {pageNumber}
+                    {numPages
+                      ? ` / ${numPages}`
+                      : ""}
+                  </span>
+
+                  <button
+                    type="button"
+                    disabled={
+                      numPages > 0 &&
+                      pageNumber >= numPages
+                    }
+                    onClick={() =>
+                      handlePageChange(
+                        pageNumber + 1
+                      )
+                    }
+                  >
+                    →
+                  </button>
+
+                </div>
 
               </main>
 
-
-              {/* READER SIDEBAR */}
+              {/* =================================================
+                  DESKTOP SIDEBAR
+              ================================================= */}
 
               <aside className="reader-sidebar">
 
-                {/* PAGE NAVIGATION */}
+                {/* READING POSITION */}
 
                 <div className="reader-panel">
 
                   <p className="eyebrow">
-                    {tr(
-                      "readingPosition"
-                    )}
+                    {tr("readingPosition")}
                   </p>
 
                   <h3>
-                    {tr(
-                      "continueReading"
-                    )}
+                    {tr("continueReading")}
                   </h3>
 
                   <div className="page-navigation">
 
                     <button
                       type="button"
+                      disabled={
+                        pageNumber <= 1
+                      }
                       onClick={() =>
                         handlePageChange(
                           pageNumber - 1
                         )
                       }
-                      disabled={
-                        pageNumber <=
-                        1
-                      }
-                      aria-label="Previous page"
                     >
                       ←
                     </button>
@@ -1782,37 +1579,27 @@ function Learning() {
                       type="number"
                       min="1"
                       max={
-                        numPages ||
-                        undefined
+                        numPages || undefined
                       }
-                      value={
-                        pageNumber
-                      }
-                      onChange={(
-                        event
-                      ) =>
+                      value={pageNumber}
+                      onChange={(event) =>
                         handlePageChange(
-                          event
-                            .target
-                            .value
+                          event.target.value
                         )
                       }
                     />
 
                     <button
                       type="button"
+                      disabled={
+                        numPages > 0 &&
+                        pageNumber >= numPages
+                      }
                       onClick={() =>
                         handlePageChange(
                           pageNumber + 1
                         )
                       }
-                      disabled={
-                        numPages >
-                          0 &&
-                        pageNumber >=
-                          numPages
-                      }
-                      aria-label="Next page"
                     >
                       →
                     </button>
@@ -1824,8 +1611,7 @@ function Learning() {
                     <div
                       style={{
                         width: `${
-                          selectedBook.progress ||
-                          0
+                          selectedBook.progress || 0
                         }%`,
                       }}
                     />
@@ -1840,195 +1626,101 @@ function Learning() {
 
                 </div>
 
-
                 {/* POMODORO */}
 
-                <div className="reader-panel pomodoro-panel">
-
-                  <p className="eyebrow">
-                    {tr(
-                      "focusSession"
-                    )}
-                  </p>
-
-                  <h3>
-                    {tr("pomodoro")}
-                  </h3>
-
-                  <span className="pomodoro-mode">
-                    {pomodoroMode ===
-                    "focus"
-                      ? tr(
-                          "deepFocus"
-                        )
-                      : tr(
-                          "shortBreak"
-                        )}
-                  </span>
-
-                  <div className="pomodoro-time">
-                    {formatTimer()}
-                  </div>
-
-                  <div className="pomodoro-actions">
-
-                    <button
-                      type="button"
-                      className="pomodoro-main"
-                      onClick={() =>
-                        setTimerRunning(
-                          (current) =>
-                            !current
-                        )
-                      }
-                    >
-                      {timerRunning
-                        ? tr("pause")
-                        : tr("start")}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={
-                        resetTimer
-                      }
-                    >
-                      {tr("reset")}
-                    </button>
-
-                  </div>
-
-                  <small>
-                    {tr(
-                      "completedFocusSessions"
-                    )}
-                  </small>
-
-                </div>
-
+                <PomodoroPanel
+                  tr={tr}
+                  pomodoroMode={pomodoroMode}
+                  timerRunning={timerRunning}
+                  secondsLeft={secondsLeft}
+                  formatTimer={formatTimer}
+                  setTimerRunning={
+                    setTimerRunning
+                  }
+                  resetTimer={resetTimer}
+                />
 
                 {/* NOTES */}
 
-                <div className="reader-panel">
-
-                  <div className="notes-heading">
-
-                    <div>
-
-                      <p className="eyebrow">
-                        {tr(
-                          "knowledge"
-                        )}
-                      </p>
-
-                      <h3>
-                        {tr(
-                          "readingNotes"
-                        )}
-                      </h3>
-
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setShowNotes(
-                          (current) =>
-                            !current
-                        )
-                      }
-                    >
-                      {showNotes
-                        ? tr("hide")
-                        : tr("open")}
-                    </button>
-
-                  </div>
-
-                  {showNotes && (
-                    <textarea
-                      value={
-                        selectedBook.notes ||
-                        ""
-                      }
-                      onChange={(event) =>
-                        updateNotes(
-                          selectedBook.id,
-                          event.target.value
-                        )
-                      }
-                      placeholder={tr(
-                        "notesPlaceholder"
-                      )}
-                      rows={8}
-                    />
-                  )}
-
-                </div>
-
-
-                {/* BOOK INFO */}
-
-                <div className="reader-panel reader-info">
-
-                  <p className="eyebrow">
-                    {tr("bookDetails")}
-                  </p>
-
-                  <div>
-                    <span>
-                      {tr("category")}
-                    </span>
-
-                    <strong>
-                      {translateCategory(
-                        selectedBook.category
-                      )}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>
-                      {tr("priority")}
-                    </span>
-
-                    <strong>
-                      {translatePriority(
-                        selectedBook.priority
-                      )}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>
-                      {tr(
-                        "studyTimeLabel"
-                      )}
-                    </span>
-
-                    <strong>
-                      {formatMinutes(
-                        selectedBook.studyMinutes
-                      )}
-                    </strong>
-                  </div>
-
-                  <div>
-                    <span>
-                      {tr("sessions")}
-                    </span>
-
-                    <strong>
-                      {
-                        selectedBook.pomodoroSessions ||
-                        0
-                      }
-                    </strong>
-                  </div>
-
-                </div>
+                <NotesPanel
+                  tr={tr}
+                  selectedBook={selectedBook}
+                  showNotes={showNotes}
+                  setShowNotes={setShowNotes}
+                  updateNotes={updateNotes}
+                />
 
               </aside>
+
+            </div>
+
+            {/* =================================================
+                MOBILE TOOLS
+            ================================================= */}
+
+            <div className="mobile-reader-tools">
+
+              <div className="mobile-tool-tabs">
+
+                <button
+                  type="button"
+                  className={
+                    mobilePanel === "notes"
+                      ? "active"
+                      : ""
+                  }
+                  onClick={() =>
+                    setMobilePanel("notes")
+                  }
+                >
+                  📝 {tr("mobileNotes")}
+                </button>
+
+                <button
+                  type="button"
+                  className={
+                    mobilePanel === "timer"
+                      ? "active"
+                      : ""
+                  }
+                  onClick={() =>
+                    setMobilePanel("timer")
+                  }
+                >
+                  ⏱ {tr("mobileTimer")}
+                </button>
+
+              </div>
+
+              {mobilePanel === "notes" && (
+
+                <NotesPanel
+                  tr={tr}
+                  selectedBook={selectedBook}
+                  showNotes={true}
+                  setShowNotes={() => {}}
+                  updateNotes={updateNotes}
+                  mobile
+                />
+
+              )}
+
+              {mobilePanel === "timer" && (
+
+                <PomodoroPanel
+                  tr={tr}
+                  pomodoroMode={pomodoroMode}
+                  timerRunning={timerRunning}
+                  secondsLeft={secondsLeft}
+                  formatTimer={formatTimer}
+                  setTimerRunning={
+                    setTimerRunning
+                  }
+                  resetTimer={resetTimer}
+                  mobile
+                />
+
+              )}
 
             </div>
 
@@ -2043,8 +1735,160 @@ function Learning() {
 }
 
 /* =========================================================
+   NOTES PANEL
+========================================================= */
+
+function NotesPanel({
+  tr,
+  selectedBook,
+  showNotes,
+  setShowNotes,
+  updateNotes,
+  mobile = false,
+}) {
+  return (
+    <div
+      className={`reader-panel notes-panel ${
+        mobile ? "mobile-panel" : ""
+      }`}
+    >
+
+      {!mobile && (
+        <div className="notes-heading">
+
+          <div>
+
+            <p className="eyebrow">
+              {tr("knowledge")}
+            </p>
+
+            <h3>
+              {tr("readingNotes")}
+            </h3>
+
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              setShowNotes(
+                (current) => !current
+              )
+            }
+          >
+            {showNotes
+              ? tr("hide")
+              : tr("open")}
+          </button>
+
+        </div>
+      )}
+
+      {showNotes && (
+
+        <>
+
+          <textarea
+            value={selectedBook.notes || ""}
+            onChange={(event) =>
+              updateNotes(
+                selectedBook.id,
+                event.target.value
+              )
+            }
+            placeholder={tr(
+              "notesPlaceholder"
+            )}
+            rows={mobile ? 7 : 8}
+          />
+
+          <small className="notes-saved">
+            ✓ {tr("saveNote")}
+          </small>
+
+        </>
+
+      )}
+
+    </div>
+  );
+}
+
+/* =========================================================
+   POMODORO PANEL
+========================================================= */
+
+function PomodoroPanel({
+  tr,
+  pomodoroMode,
+  timerRunning,
+  secondsLeft,
+  formatTimer,
+  setTimerRunning,
+  resetTimer,
+  mobile = false,
+}) {
+  return (
+    <div
+      className={`reader-panel pomodoro-panel ${
+        mobile ? "mobile-panel" : ""
+      }`}
+    >
+
+      <p className="eyebrow">
+        {tr("focusSession")}
+      </p>
+
+      <h3>
+        {tr("pomodoro")}
+      </h3>
+
+      <span className="pomodoro-mode">
+        {pomodoroMode === "focus"
+          ? tr("deepFocus")
+          : tr("shortBreak")}
+      </span>
+
+      <div className="pomodoro-time">
+        {formatTimer()}
+      </div>
+
+      <div className="pomodoro-actions">
+
+        <button
+          type="button"
+          className="pomodoro-main"
+          onClick={() =>
+            setTimerRunning(
+              (current) => !current
+            )
+          }
+        >
+          {timerRunning
+            ? tr("pause")
+            : tr("start")}
+        </button>
+
+        <button
+          type="button"
+          onClick={resetTimer}
+        >
+          {tr("reset")}
+        </button>
+
+      </div>
+
+      <small>
+        {tr("completedFocusSessions")}
+      </small>
+
+    </div>
+  );
+}
+
+/* =========================================================
    STAT
-   ========================================================= */
+========================================================= */
 
 function Stat({
   label,
@@ -2054,13 +1898,9 @@ function Stat({
   return (
     <div className="learning-stat">
 
-      <span>
-        {label}
-      </span>
+      <span>{label}</span>
 
-      <strong>
-        {value}
-      </strong>
+      <strong>{value}</strong>
 
       <small>
         {description}
